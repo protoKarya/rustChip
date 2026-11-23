@@ -6,6 +6,7 @@ members = [
     "crates/akida-models",
     "crates/akida-bench",
     "crates/akida-cli",
+    "crates/flint-silicon",
 ]
 
 [workspace.package]

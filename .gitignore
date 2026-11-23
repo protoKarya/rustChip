@@ -1,2 +1,4 @@
 target/
 .zoo-venv/
+__pycache__/
+*.pyc

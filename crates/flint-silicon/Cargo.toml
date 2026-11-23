@@ -1,0 +1,14 @@
+[package]
+name         = "flint-silicon"
+version      = "0.1.0"
+edition      = "2021"
+license      = "AGPL-3.0-or-later"
+description  = "Silicon enumerator for GL-MT6000 (MediaTek MT7986a) — maps peripherals, radios, BT, thermal, eFuse identity"
+
+[[bin]]
+name = "flint-silicon"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
