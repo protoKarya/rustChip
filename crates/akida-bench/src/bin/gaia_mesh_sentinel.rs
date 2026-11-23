@@ -18,18 +18,16 @@ const LEAK: f32 = 0.85;
 const LABELS: &[&str] = &["HEALTHY", "DEGRADED", "GATE_DOWN", "ANOMALY", "INTRUSION"];
 
 const GATES: &[(&str, &str)] = &[
-    ("eastGate",  "192.168.4.244"),
+    ("eastGate", "192.168.4.244"),
     ("northGate", "192.168.4.147"),
     ("sporeGate", "192.168.4.3"),
-    ("ironGate",  "192.168.4.237"),
-    ("router",    "192.168.4.1"),
-    ("mikrotik",  "192.168.4.2"),
+    ("ironGate", "192.168.4.237"),
+    ("router", "192.168.4.1"),
+    ("mikrotik", "192.168.4.2"),
 ];
 
 fn ping_ms(ip: &str) -> f32 {
-    let out = Command::new("ping")
-        .args(["-c1", "-W1", ip])
-        .output();
+    let out = Command::new("ping").args(["-c1", "-W1", ip]).output();
     match out {
         Ok(o) => {
             let s = String::from_utf8_lossy(&o.stdout);
@@ -72,15 +70,23 @@ fn cpu_load() -> f32 {
 
 fn socket_count() -> f32 {
     std::fs::read_dir("/run/membrane/")
-        .map(|entries| entries.flatten().filter(|e| {
-            e.path().extension().map_or(false, |ext| ext == "sock")
-        }).count() as f32)
+        .map(|entries| {
+            entries
+                .flatten()
+                .filter(|e| e.path().extension().map_or(false, |ext| ext == "sock"))
+                .count() as f32
+        })
         .unwrap_or(0.0)
 }
 
 fn ollama_model_count(port: u16) -> f32 {
     let out = Command::new("curl")
-        .args(["-s", "-m", "2", &format!("http://localhost:{port}/api/tags")])
+        .args([
+            "-s",
+            "-m",
+            "2",
+            &format!("http://localhost:{port}/api/tags"),
+        ])
         .output();
     match out {
         Ok(o) => {
@@ -96,7 +102,13 @@ fn collect_features() -> Vec<f32> {
 
     for (i, (_name, ip)) in GATES.iter().enumerate().take(6) {
         let ms = ping_ms(ip);
-        features[i] = if ms < 0.0 { 1.0 } else { (ms / 10.0).min(1.0) };
+        // Reserve exactly 1.0 for an unreachable gate. Live latency is
+        // normalized over 100 ms and capped below the down sentinel.
+        features[i] = if ms < 0.0 {
+            1.0
+        } else {
+            (ms / 100.0).min(0.99)
+        };
     }
     features[6] = mem_used_pct();
     features[7] = (cpu_load() / 24.0).min(1.0);
@@ -106,7 +118,10 @@ fn collect_features() -> Vec<f32> {
     let alive = (0..6).filter(|&i| features[i] < 1.0).count();
     features[10] = alive as f32 / 6.0;
 
-    let secs = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs();
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs();
     let hour = ((secs % 86400) as f32) / 86400.0;
     features[11] = (hour * std::f32::consts::TAU).sin() * 0.5 + 0.5;
 
@@ -122,46 +137,55 @@ fn build_weights() -> (Vec<f32>, Vec<f32>, Vec<f32>) {
     let mut w_out = vec![0.0f32; OS * RS];
 
     // HEALTHY: all gates alive, normal mem/cpu, good socket ratio
-    w_out[0 * RS + 10] = 2.0;   // gates_alive_ratio high
-    w_out[0 * RS + 6] = -0.5;   // mem not maxed
-    w_out[0 * RS + 7] = -0.3;   // cpu not maxed
+    w_out[0 * RS + 10] = 2.0; // gates_alive_ratio high
+    w_out[0 * RS + 6] = -0.5; // mem not maxed
+    w_out[0 * RS + 7] = -0.3; // cpu not maxed
 
     // DEGRADED: some gates slow
-    w_out[1 * RS + 0] = 0.5;    // eastGate slow
-    w_out[1 * RS + 1] = 0.5;    // northGate slow
-    w_out[1 * RS + 6] = 0.8;    // high memory
+    w_out[1 * RS + 0] = 0.5; // eastGate slow
+    w_out[1 * RS + 1] = 0.5; // northGate slow
+    w_out[1 * RS + 6] = 0.8; // high memory
 
     // GATE_DOWN: gate ping = 1.0 (down)
     for g in 0..6 {
         w_out[2 * RS + g] = 1.2;
     }
-    w_out[2 * RS + 10] = -2.0;  // gates_alive ratio low
+    w_out[2 * RS + 10] = -2.0; // gates_alive ratio low
 
     // ANOMALY: unexpected patterns
-    w_out[3 * RS + 8] = -1.5;   // sockets disappeared
-    w_out[3 * RS + 9] = -1.0;   // ollama models gone
-    w_out[3 * RS + 7] = 1.5;    // cpu spike
+    w_out[3 * RS + 8] = -1.5; // sockets disappeared
+    w_out[3 * RS + 9] = -1.0; // ollama models gone
+    w_out[3 * RS + 7] = 1.5; // cpu spike
 
     // INTRUSION: abnormal at night, high cpu, gates acting weird
-    w_out[4 * RS + 7] = 1.2;    // cpu spike
-    w_out[4 * RS + 11] = -1.0;  // night time
-    w_out[4 * RS + 8] = -1.5;   // sockets changed
+    w_out[4 * RS + 7] = 1.2; // cpu spike
+    w_out[4 * RS + 11] = -1.0; // night time
+    w_out[4 * RS + 8] = -1.5; // sockets changed
 
     (w_in, w_res, w_out)
 }
 
 fn write_state(label: &str, confidence: f32, features: &[f32], latency_us: u64, cycle: u64) {
-    let ts = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs();
+    let ts = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs();
 
-    let gates_json: String = GATES.iter().enumerate()
+    let gates_json: String = GATES
+        .iter()
+        .enumerate()
         .map(|(i, (name, _))| {
             let status = if features[i] >= 1.0 { "DOWN" } else { "ALIVE" };
-            format!("    \"{name}\": {{\"ping_norm\": {:.3}, \"status\": \"{status}\"}}", features[i])
+            format!(
+                "    \"{name}\": {{\"ping_norm\": {:.3}, \"status\": \"{status}\"}}",
+                features[i]
+            )
         })
-        .collect::<Vec<_>>().join(",\n");
+        .collect::<Vec<_>>()
+        .join(",\n");
 
     let json = format!(
-r#"{{
+        r#"{{
   "ts": {ts},
   "cycle": {cycle},
   "classification": "{label}",
@@ -180,7 +204,9 @@ r#"{{
   }},
   "backend": "Software",
   "model": "ESN({IS}→{RS}→{OS})"
-}}"#, features[6], features[7], features[8], features[9], features[10], features[11]);
+}}"#,
+        features[6], features[7], features[8], features[9], features[10], features[11]
+    );
 
     let _ = std::fs::write("/opt/Gaia/data/gut/npu-sentinel.json", &json);
 }
@@ -209,7 +235,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let output = npu.infer(&features)?;
         let latency = t0.elapsed();
 
-        let (best_idx, best_val) = output.iter().enumerate()
+        let (best_idx, best_val) = output
+            .iter()
+            .enumerate()
             .max_by(|a, b| a.1.partial_cmp(b.1).unwrap())
             .unwrap_or((0, &0.0));
         let total: f32 = output.iter().map(|v| v.exp()).sum();
@@ -218,10 +246,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         println!(
             "  [{cycle:6}] {label} (conf={confidence:.2}) lat={}µs  alive={:.0}%  mem={:.0}%  cpu={:.1}",
-            latency.as_micros(), features[10] * 100.0, features[6] * 100.0, features[7] * 24.0
+            latency.as_micros(),
+            features[10] * 100.0,
+            features[6] * 100.0,
+            features[7] * 24.0
         );
 
-        write_state(label, confidence, &features, latency.as_micros() as u64, cycle);
+        write_state(
+            label,
+            confidence,
+            &features,
+            latency.as_micros() as u64,
+            cycle,
+        );
         cycle += 1;
         std::thread::sleep(Duration::from_secs(10));
     }

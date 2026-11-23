@@ -6,6 +6,7 @@
 //! Writes to /opt/Gaia/data/gut/npu-antenna.json
 
 use akida_driver::{NpuBackend, SoftwareBackend, pack_software_model};
+use std::env;
 use std::process::Command;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -14,29 +15,52 @@ const IS: usize = 8;
 const OS: usize = 5;
 const LEAK: f32 = 0.8;
 
-const LABELS: &[&str] = &["HOUSE1_ONLY", "HOUSE2_ONLY", "TRANSITIONING", "BOTH_ACTIVE", "QUIET"];
+const LABELS: &[&str] = &[
+    "HOUSE1_ONLY",
+    "HOUSE2_ONLY",
+    "TRANSITIONING",
+    "BOTH_ACTIVE",
+    "QUIET",
+];
 
 fn router_wifi_count(iface: &str) -> f32 {
     let cmd = format!("iwinfo {iface} assoclist 2>/dev/null | grep -c 'dBm' || echo 0");
-    let out = Command::new("sshpass")
-        .args(["-p", "ExoticPanda714!!", "ssh", "-o", "ConnectTimeout=3",
-               "-o", "StrictHostKeyChecking=no", "root@192.168.4.1", &cmd])
+    let router = env::var("GAIA_ROUTER_SSH").unwrap_or_else(|_| "root@192.168.4.1".to_owned());
+    let out = Command::new("ssh")
+        .args([
+            "-o",
+            "BatchMode=yes",
+            "-o",
+            "ConnectTimeout=3",
+            "-o",
+            "StrictHostKeyChecking=yes",
+            &router,
+            &cmd,
+        ])
         .output();
     out.ok()
-        .map(|o| String::from_utf8_lossy(&o.stdout).trim().parse().unwrap_or(0.0))
+        .map(|o| {
+            String::from_utf8_lossy(&o.stdout)
+                .trim()
+                .parse()
+                .unwrap_or(0.0)
+        })
         .unwrap_or(0.0)
 }
 
 fn ping_alive(ip: &str) -> f32 {
     let out = Command::new("ping").args(["-c1", "-W1", ip]).output();
-    match out { Ok(o) if o.status.success() => 1.0, _ => 0.0 }
+    match out {
+        Ok(o) if o.status.success() => 1.0,
+        _ => 0.0,
+    }
 }
 
 fn collect_features() -> Vec<f32> {
     let mut f = vec![0.0f32; IS];
 
-    let c1 = router_wifi_count("wlan1");   // 5GHz "Black Mesa"
-    let c2 = router_wifi_count("wlan0");   // 2.4GHz "Aperture Science"
+    let c1 = router_wifi_count("wlan1"); // 5GHz "Black Mesa"
+    let c2 = router_wifi_count("wlan0"); // 2.4GHz "Aperture Science"
     f[0] = (c1 / 10.0).min(1.0);
     f[1] = (c2 / 10.0).min(1.0);
     f[2] = if c1 + c2 > 0.0 { c1 / (c1 + c2) } else { 0.5 };
@@ -54,10 +78,15 @@ fn collect_features() -> Vec<f32> {
         }
     }
 
-    f[5] = ping_alive("192.168.9.217");  // Pixel
-    f[6] = ping_alive("192.168.9.111");  // JetStream bridge
+    let pixel_ip = env::var("GAIA_PIXEL_IP").unwrap_or_else(|_| "192.168.4.202".to_owned());
+    let bridge_ip = env::var("GAIA_BRIDGE_IP").unwrap_or_else(|_| "192.168.4.111".to_owned());
+    f[5] = ping_alive(&pixel_ip);
+    f[6] = ping_alive(&bridge_ip);
 
-    let secs = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs();
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs();
     f[7] = (((secs % 86400) as f32 / 86400.0) * std::f32::consts::TAU).sin() * 0.5 + 0.5;
 
     f
@@ -65,21 +94,23 @@ fn collect_features() -> Vec<f32> {
 
 fn build_weights() -> (Vec<f32>, Vec<f32>, Vec<f32>) {
     let mut w_in = vec![0.0f32; RS * IS];
-    for j in 0..IS.min(RS) { w_in[j * IS + j] = 1.5; }
+    for j in 0..IS.min(RS) {
+        w_in[j * IS + j] = 1.5;
+    }
     let w_res = vec![0.0f32; RS * RS];
     let mut w_out = vec![0.0f32; OS * RS];
 
     // HOUSE1_ONLY: LAN1 active, LAN2 quiet
-    w_out[0 * RS + 0] = 1.5;    // 5GHz clients
-    w_out[0 * RS + 5] = -1.5;   // no pixel
-    w_out[0 * RS + 6] = -1.0;   // no bridge
+    w_out[0 * RS + 0] = 1.5; // 5GHz clients
+    w_out[0 * RS + 5] = -1.5; // no pixel
+    w_out[0 * RS + 6] = -1.0; // no bridge
 
     // HOUSE2_ONLY: pixel alive, low LAN1
-    w_out[1 * RS + 5] = 2.0;    // pixel alive
-    w_out[1 * RS + 0] = -1.0;   // low 5GHz
+    w_out[1 * RS + 5] = 2.0; // pixel alive
+    w_out[1 * RS + 0] = -1.0; // low 5GHz
 
     // TRANSITIONING: both partially active
-    w_out[2 * RS + 2] = -1.5;   // ratio shifting (not 0 or 1)
+    w_out[2 * RS + 2] = -1.5; // ratio shifting (not 0 or 1)
     w_out[2 * RS + 5] = 0.5;
     w_out[2 * RS + 0] = 0.5;
 
@@ -93,15 +124,18 @@ fn build_weights() -> (Vec<f32>, Vec<f32>, Vec<f32>) {
     w_out[4 * RS + 0] = -1.0;
     w_out[4 * RS + 1] = -1.0;
     w_out[4 * RS + 5] = -1.0;
-    w_out[4 * RS + 7] = -0.5;   // nighttime bias
+    w_out[4 * RS + 7] = -0.5; // nighttime bias
 
     (w_in, w_res, w_out)
 }
 
 fn write_state(label: &str, confidence: f32, features: &[f32], latency_us: u64, cycle: u64) {
-    let ts = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs();
+    let ts = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs();
     let json = format!(
-r#"{{
+        r#"{{
   "ts": {ts},
   "cycle": {cycle},
   "spatial_state": "{label}",
@@ -119,8 +153,16 @@ r#"{{
   }},
   "backend": "Software",
   "model": "ESN({IS}→{RS}→{OS})"
-}}"#, features[0], features[1], features[2], features[3], features[4],
-     features[5], features[6], features[7]);
+}}"#,
+        features[0],
+        features[1],
+        features[2],
+        features[3],
+        features[4],
+        features[5],
+        features[6],
+        features[7]
+    );
 
     let _ = std::fs::write("/opt/Gaia/data/gut/npu-antenna.json", &json);
 }
@@ -146,20 +188,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let output = npu.infer(&features)?;
         let latency = t0.elapsed();
 
-        let (best_idx, best_val) = output.iter().enumerate()
+        let (best_idx, best_val) = output
+            .iter()
+            .enumerate()
             .max_by(|a, b| a.1.partial_cmp(b.1).unwrap())
             .unwrap_or((0, &0.0));
         let total: f32 = output.iter().map(|v| v.exp()).sum();
         let confidence = best_val.exp() / total;
         let label = LABELS[best_idx];
 
-        println!("  [{cycle:4}] {label} (conf={confidence:.2}) 5g={:.0} 2.4g={:.0} pixel={} bridge={} lat={}µs",
-            features[0] * 10.0, features[1] * 10.0,
+        println!(
+            "  [{cycle:4}] {label} (conf={confidence:.2}) 5g={:.0} 2.4g={:.0} pixel={} bridge={} lat={}µs",
+            features[0] * 10.0,
+            features[1] * 10.0,
             if features[5] > 0.5 { "UP" } else { "DOWN" },
             if features[6] > 0.5 { "UP" } else { "DOWN" },
-            latency.as_micros());
+            latency.as_micros()
+        );
 
-        write_state(label, confidence, &features, latency.as_micros() as u64, cycle);
+        write_state(
+            label,
+            confidence,
+            &features,
+            latency.as_micros() as u64,
+            cycle,
+        );
         cycle += 1;
         std::thread::sleep(Duration::from_secs(60));
     }
