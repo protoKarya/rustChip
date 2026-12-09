@@ -1,7 +1,8 @@
 //! What can Akida do for AI inference? Live demo on eastGate AKD1000.
 //!
-//! Honest scope: neuromorphic edge inference (CNN/SNN/ESN) — NOT LLM tokens.
-//! Paths: SoftwareBackend ESN (CPU twin) + KernelBackend HW (DS-CNN / FC).
+//! Stance: MEDULLA under cortex — watch / route / prep. Capabilities OPEN.
+//! Measured paths today: SoftwareBackend ESN + KernelBackend HW (DS-CNN / FC).
+//! Ceilings are not declared from one burst.
 use akida_driver::backends::kernel::KernelBackend;
 use akida_driver::{NpuBackend, SoftwareBackend};
 use std::fs;
@@ -19,21 +20,19 @@ fn argmax(v: &[f32]) -> (usize, f32) {
 fn main() {
     println!("╔══════════════════════════════════════════════════════════╗");
     println!("║  AKIDA AI INFERENCE PLAY · AKD1000 · eastGate            ║");
-    println!("║  Edge neuromorphic — not an LLM. CNN / SNN / ESN.        ║");
+    println!("║  Medulla under cortex — watch · route · prep · OPEN      ║");
     println!("╚══════════════════════════════════════════════════════════╝\n");
 
-    // ── 1. Software ESN: chaotic time-series (reservoir computing) ──
     println!("─── 1) SoftwareBackend ESN (CPU twin of NP mesh) ───");
-    let rs = 80usize; // match AKD1000 NP count
+    let rs = 80usize;
     let is = 4usize;
-    let os = 3usize; // 3-class regime label
+    let os = 3usize;
     let mut esn = SoftwareBackend::new(rs, is, os);
     let w_in: Vec<f32> = (0..rs * is)
         .map(|i| ((i % 19) as f32) * 0.02 - 0.18)
         .collect();
     let w_res: Vec<f32> = (0..rs * rs)
         .map(|i| {
-            // sparse-ish recurrent: diagonal-ish coupling
             let r = i / rs;
             let c = i % rs;
             if r == c {
@@ -58,7 +57,6 @@ fn main() {
         .collect();
     esn.load_weights(&w_in, &w_res, &w_out).expect("esn weights");
 
-    // drive with a simple Lorenz-ish fake trajectory (x,y,z,t)
     let mut x = 1.0f32;
     let mut y = 1.0f32;
     let mut z = 1.0f32;
@@ -67,7 +65,6 @@ fn main() {
     let mut last_out = vec![0.0f32; os];
     let wall = Instant::now();
     for step in 0..200 {
-        // crude Euler Lorenz
         let dx = 10.0 * (y - x);
         let dy = x * (28.0 - z) - y;
         let dz = x * y - (8.0 / 3.0) * z;
@@ -82,16 +79,13 @@ fn main() {
     let hz = 200.0 / wall.elapsed().as_secs_f64();
     latencies.sort_unstable();
     let (cls, score) = argmax(&last_out);
-    println!(
-        "  200 Lorenz steps → class={cls} score={score:.4} out={last_out:?}"
-    );
+    println!("  200 Lorenz steps → class={cls} score={score:.4} out={last_out:?}");
     println!(
         "  ESN throughput={hz:.0} Hz  p50={}µs  p95={}µs  (CPU f32 twin)",
         latencies[latencies.len() / 2],
         latencies[(latencies.len() as f64 * 0.95) as usize]
     );
 
-    // ── 2. Hardware: real DS-CNN keyword-spotting program ──
     println!("\n─── 2) KernelBackend · DS-CNN KWS (real .fbz on silicon) ───");
     let dscnn = "baseCamp/zoo-artifacts/ds_cnn_kws.fbz";
     if Path::new(dscnn).exists() {
@@ -105,7 +99,6 @@ fn main() {
             handle,
             t_load.elapsed()
         );
-        // mel-ish random frames (honest: not calibrated audio — pipeline latency only)
         let frame: Vec<f32> = (0..490).map(|i| ((i % 23) as f32) * 0.01 - 0.1).collect();
         for _ in 0..10 {
             let _ = hw.infer(&frame);
@@ -124,18 +117,18 @@ fn main() {
         println!(
             "  HW burst {iters}×490-feat → out_len={}  {hz:.0} Hz  p50={}µs  p99={}µs",
             last.len(),
+            hz,
             hw_lat[hw_lat.len() / 2],
             hw_lat[(hw_lat.len() as f64 * 0.99) as usize]
         );
         println!(
-            "  power≈{} mW (driver typical)  ·  note: random frame ≠ labeled audio accuracy",
+            "  power≈{} mW (driver typical)  ·  random frame = latency probe, not labeled accuracy",
             hw.measure_power().unwrap_or(1.5)
         );
     } else {
         println!("  missing {dscnn}");
     }
 
-    // ── 3. Hardware: minimal FC smoke (validated program_external path) ──
     println!("\n─── 3) KernelBackend · minimal_fc smoke ───");
     let fc = "baseCamp/zoo-artifacts/minimal_fc.fbz";
     if Path::new(fc).exists() {
@@ -160,14 +153,12 @@ fn main() {
         );
     }
 
-    // ── 4. What this means for Gaia AI ──
-    println!("\n─── 4) Where Akida fits Gaia AI ───");
-    println!("  ✓ Keyword spotting / wake-word (DS-CNN)");
-    println!("  ✓ Visual wake words / tiny CNNs (when real .fbz present)");
-    println!("  ✓ Reservoir / ESN time-series (SW now; HW via converted programs)");
-    println!("  ✓ FootPrint membrane RTT classification (live path)");
-    println!("  ✓ On-chip weight mutation / learning (WeightMut Full)");
-    println!("  ✗ NOT a drop-in for Ollama/LLM token generation");
-    println!("  ✗ Zoo MetaTF models here are mostly Git-LFS stubs (~130B) — need fetch");
+    println!("\n─── 4) Medulla stance (not a closed ceiling) ───");
+    println!("  ✓ Present — watch ingress before cortex (CPU/GPU) wakes");
+    println!("  ✓ Route hints — east_fast / north_heavy / edge_akida / defer_prep");
+    println!("  ✓ Prep — ingress reshape + egress tags for model traffic");
+    println!("  ✓ Live silicon — DS-CNN / FC / FootPrint membrane / WeightMut");
+    println!("  ? Deeper LLM co-steer / token coupling — UNKNOWN · still open");
+    println!("  → see play_medulla + data/fleet/akida-medulla.json");
     println!("\nPLAY_AI_INFERENCE_DONE");
 }
