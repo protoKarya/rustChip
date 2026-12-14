@@ -61,7 +61,7 @@ dispatch queue. The VFIO patterns in rustChip's driver mirror coralReef's
 rustChip/
 │
 ├── crates/                     Rust source — the primary deliverable
-│   ├── akida-chip/             silicon model: register map, NP mesh, BAR layout, SRAM model
+│   ├── akida-chip/             pointer. The silicon model is ecoPrimals/toadStool akida-chip
 │   │   └── src/sram.rs         BAR1 address layout, per-NP SRAM offsets, probe points
 │   ├── akida-driver/           full driver: VFIO, kernel, userspace, software, SRAM access
 │   │   ├── src/hybrid.rs       HybridEsn: substrate-agnostic ESN executor (tanh + hardware)

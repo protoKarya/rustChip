@@ -60,19 +60,27 @@ pub mod backends;
 mod capabilities;
 mod device;
 mod discovery;
+// These modules are the toadStool copies. rustChip keeps the modules that diverged.
+#[path = "../../../../../ecoPrimals/toadStool/crates/neuromorphic/akida-driver/src/error.rs"]
 mod error;
+#[path = "../../../../../ecoPrimals/toadStool/crates/neuromorphic/akida-driver/src/evolution.rs"]
 pub mod evolution;
 pub mod glowplug;
 pub mod hybrid;
+#[path = "../../../../../ecoPrimals/toadStool/crates/neuromorphic/akida-driver/src/inference.rs"]
 mod inference;
 mod io;
+#[path = "../../../../../ecoPrimals/toadStool/crates/neuromorphic/akida-driver/src/loading.rs"]
 mod loading;
 pub mod mmio;
 pub mod puf;
 pub mod sentinel;
+#[path = "../../../../../ecoPrimals/toadStool/crates/neuromorphic/akida-driver/src/setup.rs"]
 pub mod setup;
+#[path = "../../../../../ecoPrimals/toadStool/crates/neuromorphic/akida-driver/src/sram.rs"]
 pub mod sram;
 mod synthetic;
+#[path = "../../../../../ecoPrimals/toadStool/crates/neuromorphic/akida-driver/src/tenancy.rs"]
 pub mod tenancy;
 pub mod vfio;
 

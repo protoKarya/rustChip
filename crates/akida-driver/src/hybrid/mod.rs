@@ -85,6 +85,7 @@ use crate::error::{AkidaError, Result};
 use tracing::{debug, info};
 
 mod hardware;
+#[path = "../../../../../../ecoPrimals/toadStool/crates/neuromorphic/akida-driver/src/hybrid/software.rs"]
 mod software;
 
 use hardware::HardwareEsnExecutor;

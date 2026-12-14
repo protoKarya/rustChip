@@ -1,7 +1,6 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/akida-chip",
     "crates/akida-driver",
     "crates/akida-models",
     "crates/akida-bench",
@@ -68,7 +67,7 @@ branches_sharing_code = "allow"
 # ── shared dependencies ──────────────────────────────────────────────────────
 [workspace.dependencies]
 # internal
-akida-chip   = { path = "crates/akida-chip" }
+akida-chip   = { path = "../../ecoPrimals/toadStool/crates/neuromorphic/akida-chip" }
 akida-driver = { path = "crates/akida-driver" }
 akida-models = { path = "crates/akida-models" }
 
