@@ -14,8 +14,9 @@ For the broader project, see [primals.eco](https://primals.eco).
 
 | Directory | Contents |
 |-----------|----------|
-| [`outreach/akida/`](outreach/akida/) | Technical brief and benchmark datasheet for BrainChip team |
+| [`outreach/akida/`](outreach/akida/) | Technical brief, benchmark datasheet, and silicon comparison for BrainChip team |
 | [`explorations/`](explorations/) | Deep technical analyses of specific questions |
+| [`data/`](data/) | eastGate measurement plates and the compact silicon summary |
 
 ---
 

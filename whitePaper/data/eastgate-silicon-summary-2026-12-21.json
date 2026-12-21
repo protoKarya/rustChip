@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-21",
+  "host": "eastGate i9-12900K controller + AKD1000 + RTX 4070",
+  "method": {
+    "controller": "CPU host submits every job and timestamps wall",
+    "npu_silicon": "inference_clk / 300 MHz",
+    "npu_lag": "wall - silicon (PCIe Gen2 x1 + driver)",
+    "npu_ondie": "silicon, as if seated on the CPU or GPU die",
+    "gpu_silicon": "CUDA event kernel time, tensors already on device"
+  },
+  "link": {
+    "path": "CPU DMI -> PCH 00:1d.0 -> AKD1000 07:00.0",
+    "speed": "5.0 GT/s PCIe",
+    "width": 1,
+    "max_width": 2,
+    "clock_hz": 300000000
+  },
+  "batch1_akida_graph": {
+    "kws": {
+      "cpu_ms": 0.867,
+      "npu_wall_ms": 1.090,
+      "lag_ms": 0.810,
+      "npu_ondie_ms": 0.280,
+      "ondie_speedup_vs_cpu": 3.1
+    },
+    "mnist": {
+      "cpu_ms": 0.254,
+      "npu_wall_ms": 1.523,
+      "lag_ms": 0.869,
+      "npu_ondie_ms": 0.654
+    },
+    "mobilenet": {
+      "cpu_ms": 20.90,
+      "npu_wall_ms": 22.40,
+      "lag_ms": 6.38,
+      "npu_ondie_ms": 16.03,
+      "ondie_speedup_vs_cpu": 1.3
+    },
+    "plantvillage": {
+      "cpu_ms": 49.11,
+      "npu_wall_ms": 54.53,
+      "lag_ms": 5.27,
+      "npu_ondie_ms": 49.26
+    }
+  },
+  "stream_hz": {
+    "kws": { "cpu": 1290, "npu_wall": 943, "npu_ondie": 3571 },
+    "mobilenet": { "cpu": 55.4, "npu_wall": 44.5, "npu_ondie": 62.4 }
+  },
+  "live_ear": {
+    "npu_hz": 49.99,
+    "gpu_w": 7.4,
+    "gpu_pstate": "P8"
+  },
+  "lag": {
+    "kws_tiny_frame_ms": 0.81,
+    "frame_224_ms": 5.5,
+    "large_frame_MBps": 33,
+    "large_frame_of_gen2_x1_pct": 6.7
+  },
+  "clock_proof": {
+    "model": "plantvillage",
+    "from_mhz": 300,
+    "to_mhz": 100,
+    "silicon_delta_ms": 98.2,
+    "lag_ms": 5.5
+  },
+  "energy": {
+    "npu_classify_w": [1.00, 1.07],
+    "kws_npu_mJ": 1.16
+  },
+  "torch_gpu_kernel_ms": {
+    "kws": 0.434,
+    "mobilenet": 0.328,
+    "plantvillage": 0.397
+  },
+  "plates": [
+    "eastgate-ondie-silicon-2026-12-21.json",
+    "eastgate-pcie-lag-2026-12-21.json"
+  ],
+  "papers": [
+    "whitePaper/explorations/SILICON_COMPARISON.md",
+    "whitePaper/explorations/NPU_ON_GPU_DIE.md",
+    "whitePaper/outreach/akida/SILICON_COMPARISON.md"
+  ],
+  "note": "February rustChip VFIO 54 us ESN rows are a different model and driver stack. Do not mix them with these DS-CNN / MobileNet rows."
+}

@@ -62,5 +62,7 @@ the one that matches the clocks we measured.
 
 Reproduction plates:
 
+- `whitePaper/data/README.md`
+- `whitePaper/data/eastgate-silicon-summary-2026-12-21.json`
 - `whitePaper/data/eastgate-ondie-silicon-2026-12-21.json`
 - `whitePaper/data/eastgate-pcie-lag-2026-12-21.json`

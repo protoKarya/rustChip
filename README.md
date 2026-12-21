@@ -115,7 +115,12 @@ rustChip/
 │
 ├── whitePaper/                 Analysis and outreach
 │   ├── README.md               index
-│   ├── explorations/           deep-dive technical writeups (8 documents)
+│   ├── data/                   eastGate measurement plates
+│   │   ├── README.md           key numbers and plate index
+│   │   ├── eastgate-silicon-summary-2026-12-21.json
+│   │   ├── eastgate-ondie-silicon-2026-12-21.json
+│   │   └── eastgate-pcie-lag-2026-12-21.json
+│   ├── explorations/           deep-dive technical writeups
 │   │   ├── TANH_CONSTRAINT.md  the bounded ReLU finding — impact on hotSpring
 │   │   ├── VFIO_VS_KMOD.md     why VFIO beats the C kernel module
 │   │   ├── GPU_NPU_PCIE.md     P2P DMA: GPU → NPU without CPU copy
@@ -124,10 +129,12 @@ rustChip/
 │   │   ├── SPRINGS_ON_SILICON.md  5 NPU patterns × 3 science domains
 │   │   ├── NPU_FRONTIERS.md    10 creative frontiers for neuromorphic hardware
 │   │   ├── NPU_ON_GPU_DIE.md   NPU as a GPU functional unit — area/power analysis
+│   │   ├── SILICON_COMPARISON.md  Dec 2026 CPU/GPU/NPU silicon, lag stripped
 │   │   └── MEMBRANE_IMMUNITY_GATE.md  NPU as hardware-level adaptive immune gate (NEW)
 │   └── outreach/akida/         material for BrainChip engineering team
 │       ├── TECHNICAL_BRIEF.md  10 discoveries + production use + novel systems
 │       ├── BENCHMARK_DATASHEET.md  full measurement dataset
+│       ├── SILICON_COMPARISON.md  Dec 2026 silicon comparison brief
 │       └── README.md           outreach index
 │
 ├── docs/                       Stable docs (also accessible from whitePaper/outreach/)

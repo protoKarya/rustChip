@@ -4,7 +4,7 @@
 **Status:** Measured
 **License:** CC-BY-SA 4.0
 **Host:** eastGate, Intel i9-12900K controller, AKD1000, RTX 4070
-**Data:** [`../data/eastgate-ondie-silicon-2026-12-21.json`](../data/eastgate-ondie-silicon-2026-12-21.json), [`../data/eastgate-pcie-lag-2026-12-21.json`](../data/eastgate-pcie-lag-2026-12-21.json)
+**Data:** [`../data/README.md`](../data/README.md), [`../data/eastgate-silicon-summary-2026-12-21.json`](../data/eastgate-silicon-summary-2026-12-21.json), [`../data/eastgate-ondie-silicon-2026-12-21.json`](../data/eastgate-ondie-silicon-2026-12-21.json), [`../data/eastgate-pcie-lag-2026-12-21.json`](../data/eastgate-pcie-lag-2026-12-21.json)
 
 This is the measured follow-on to [`NPU_ON_GPU_DIE.md`](NPU_ON_GPU_DIE.md).
 The April paper asked what would change if the NP mesh sat on a GPU die.
@@ -152,6 +152,8 @@ would make the hide unnecessary.
 
 ```
 # plates
+whitePaper/data/README.md
+whitePaper/data/eastgate-silicon-summary-2026-12-21.json
 whitePaper/data/eastgate-ondie-silicon-2026-12-21.json
 whitePaper/data/eastgate-pcie-lag-2026-12-21.json
 ```

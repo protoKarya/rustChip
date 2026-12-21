@@ -81,6 +81,28 @@ module required — and published it as this repository.
 
 ---
 
+## Key Numbers (AKD1000, eastGate, 21 Dec 2026)
+
+CPU controller, PCIe lag stripped, NPU scored on-die. Full brief:
+[`SILICON_COMPARISON.md`](SILICON_COMPARISON.md). Compact plate:
+[`../../data/eastgate-silicon-summary-2026-12-21.json`](../../data/eastgate-silicon-summary-2026-12-21.json).
+
+| Model | CPU ms | NPU wall ms | NPU on-die ms | Lag ms |
+|-------|-------:|------------:|--------------:|-------:|
+| DS-CNN KWS | 0.867 | 1.090 | **0.280** | 0.810 |
+| MNIST | **0.254** | 1.523 | 0.654 | 0.869 |
+| MobileNet | 20.90 | 22.40 | **16.03** | 6.38 |
+| PlantVillage | 49.11 | 54.53 | 49.26 | 5.27 |
+
+| Metric | Value |
+|--------|------:|
+| KWS on-die stream | **3571 Hz** |
+| MobileNet on-die stream | **62.4 Hz** |
+| Live KWS ear | **49.99 Hz**, GPU **7.4 W P8** |
+| Tiny-frame lag | **~0.81 ms** |
+| 224×224 lag | **~5.5 ms** |
+| NPU classify power | **1.00–1.07 W** |
+
 ## Key Numbers (AKD1000, PCIe x1 Gen2, Feb 2026)
 
 | Metric | Value |

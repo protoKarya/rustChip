@@ -13,7 +13,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   Papers: `whitePaper/explorations/SILICON_COMPARISON.md`, BrainChip brief
   `whitePaper/outreach/akida/SILICON_COMPARISON.md`. `NPU_ON_GPU_DIE.md`
   now carries the December clock-scored numbers. Plates live in
-  `whitePaper/data/eastgate-*-2026-12-21.json`.
+  `whitePaper/data/eastgate-*-2026-12-21.json`. Compact summary:
+  `whitePaper/data/eastgate-silicon-summary-2026-12-21.json`.
 
 - **Membrane Immunity Gate exploration** — new exploration document
   (`whitePaper/explorations/MEMBRANE_IMMUNITY_GATE.md`) proposing AKD1500 as
