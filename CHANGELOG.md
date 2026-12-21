@@ -8,6 +8,13 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **Silicon comparison, eastGate 21 Dec 2026** — measured CPU / GPU / NPU
+  comparison with PCIe lag stripped so the AKD1000 is scored on-die.
+  Papers: `whitePaper/explorations/SILICON_COMPARISON.md`, BrainChip brief
+  `whitePaper/outreach/akida/SILICON_COMPARISON.md`. `NPU_ON_GPU_DIE.md`
+  now carries the December clock-scored numbers. Plates live in
+  `whitePaper/data/eastgate-*-2026-12-21.json`.
+
 - **Membrane Immunity Gate exploration** — new exploration document
   (`whitePaper/explorations/MEMBRANE_IMMUNITY_GATE.md`) proposing AKD1500 as
   a hardware-level HTTP traffic classifier for the ecoPrimals membrane defense.

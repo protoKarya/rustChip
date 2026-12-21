@@ -1,0 +1,162 @@
+# Silicon Comparison — CPU, GPU, and NPU Dies on eastGate
+
+**Date:** 2026-12-21
+**Status:** Measured
+**License:** CC-BY-SA 4.0
+**Host:** eastGate, Intel i9-12900K controller, AKD1000, RTX 4070
+**Data:** [`../data/eastgate-ondie-silicon-2026-12-21.json`](../data/eastgate-ondie-silicon-2026-12-21.json), [`../data/eastgate-pcie-lag-2026-12-21.json`](../data/eastgate-pcie-lag-2026-12-21.json)
+
+This is the measured follow-on to [`NPU_ON_GPU_DIE.md`](NPU_ON_GPU_DIE.md).
+The April paper asked what would change if the NP mesh sat on a GPU die.
+On 21 December 2026 we reran the eastGate suite, kept the CPU as the
+controller, and stripped PCIe lag so the NPU is scored as silicon.
+
+---
+
+## Method
+
+The i9 submits every job and timestamps wall time.
+
+| Die | Silicon score | What is stripped |
+|-----|---------------|------------------|
+| CPU | Akida software wall on the i9, already on-package | nothing |
+| NPU | `inference_clk / 300 MHz` in Performance mode | PCIe Gen2 x1 + driver lag |
+| GPU | CUDA event kernel time, tensors already on the 4070 | H2D + D2H copies |
+
+Two lanes stay separate:
+
+1. **Same Akida graph** — compiled `.fbz` on CPU software and NPU hardware.
+2. **Same torch float32 graph** — identical weights on i9 and RTX 4070.
+
+NPU lag is proven by clock: PlantVillage at 300 MHz → 100 MHz moved silicon
+by **+98.2 ms** and left lag near **5.5 ms**. Host memcpy of that 150 KB
+frame is **3.2 µs**. The tax sits on the driver and the chipset path
+(`CPU DMI → PCH 00:1d.0 → AKD1000 07:00.0`, Gen2 x1 of max x2).
+
+```
+T_wall = T_silicon + T_lag
+T_silicon = inference_clk / 300e6
+T_npu_ondie = T_silicon
+```
+
+---
+
+## Same Akida graph, batch-1
+
+| Model | CPU ms | NPU wall ms | Lag ms | NPU on-die ms | On-die read |
+|-------|-------:|------------:|-------:|--------------:|-------------|
+| DS-CNN KWS | 0.867 | 1.090 | 0.810 | **0.280** | NPU 3.1× CPU |
+| MNIST | **0.254** | 1.523 | 0.869 | 0.654 | CPU 2.6× NPU |
+| MobileNet α0.25 | 20.90 | 22.40 | 6.38 | **16.03** | NPU 1.3× CPU |
+| PlantVillage | 49.11 | 54.53 | 5.27 | 49.26 | tie |
+
+Seated on PCIe, the NPU wall loses to the i9 on every one of these graphs.
+On-die, KWS and MobileNet flip to the NPU. MNIST stays with the i9.
+PlantVillage is a tie.
+
+---
+
+## Stream, lag stripped
+
+| Path | CPU /s | NPU wall /s | NPU on-die /s |
+|------|-------:|------------:|--------------:|
+| KWS batch-1 stream | 1290 | 943 | **3571** |
+| MobileNet batch-1 stream | 55.4 | 44.5 | **62.4** |
+
+Live 20 ms ear, seated card: NPU **49.99 Hz**, 1 miss, GPU **7.4 W P8**.
+CPU ear **49.71 Hz**. Live p50 includes MFCC on the controller, so live
+lag is MFCC + PCIe + driver, not silicon.
+
+---
+
+## Same torch graph, batch-1
+
+| Model | Torch CPU ms | GPU kernel ms | GPU wall ms |
+|-------|-------------:|--------------:|------------:|
+| KWS | 2.201 | **0.434** | 0.514 |
+| MobileNet | 2.257 | **0.328** | 0.442 |
+| PlantVillage | 2.303 | **0.397** | 0.518 |
+
+The 4070 remains the raw throughput die on float32 nets. Gen4 x16 copies
+add about 0.08–0.12 ms. That GPU PCIe tax is already small beside the
+NPU's chipset Gen2 x1 tax.
+
+---
+
+## What the seated NPU already does
+
+These wins do not need on-die integration:
+
+- **Always-on sense.** Live KWS at 50 Hz with the 4070 asleep in P8.
+- **Energy.** NPU classify power **1.00–1.07 W**. KWS energy about
+  **1.16 mJ** on the NPU path.
+- **Concert.** KWS stayed **1.18 ms** while the 4070 drew **168 W**.
+  MobileNet silicon stayed **16.03 ms** under GPU load; wall lag grew
+  because the controller and DMI were busy.
+- **Bulk amortization.** KWS batch-100 lag falls from 0.91 ms to
+  0.13 ms per class. MobileNet batch-100 reaches 154.5 class/s on the
+  seated card.
+
+Bulk classifications-per-second still belong to the i9 on the Akida
+graphs (KWS batch-100: CPU **8049/s**, NPU wall **2845/s**, NPU on-die
+**4568/s**) or to the awake 4070.
+
+---
+
+## What on-die seating unlocks
+
+April 2026 estimated a 500 ns PCIe round-trip. December measurement on
+the Python Akida path shows the real seated tax:
+
+| Frame | Ideal Gen2 x1 wire | Measured lag | Ratio |
+|-------|-------------------:|-------------:|------:|
+| KWS 490 B | 1.24 µs | 810–910 µs | ~700× |
+| 224×224×3 150528 B | 301 µs | 5.3–6.4 ms | ~18× |
+
+Effective large-frame path: **~33 MB/s**, **6.7%** of Gen2 x1. Tiny-frame
+lag is latency. Large-frame lag is a slow path, not the 500 MB/s wire.
+
+If the same NP mesh sat on the CPU die or the GPU die:
+
+- KWS batch-1 becomes **0.28 ms**, ahead of the i9 Akida path.
+- MobileNet batch-1 becomes **16.0 ms**, ahead of the i9 Akida path.
+- KWS stream becomes **3571 Hz**.
+- MobileNet stream becomes **62.4 Hz**.
+- The 4070 can stay in P8 while the NPU hears, because the NPU no longer
+  needs a chipset round-trip to be useful — and today it already leaves
+  the GPU asleep.
+
+The mesh, int4 weights, and SRAM budget stay the same. What changes is
+that silicon time becomes wall time.
+
+---
+
+## Capability of the silicon NPU
+
+On this box the AKD1000 is a 300 MHz, ~1 W, 80-NP mesh. Its die already:
+
+1. Beats the i9 on KWS and MobileNet once the bus is removed.
+2. Holds a 50 Hz live ear without waking the 4070.
+3. Keeps classifying while the GPU is in a 168 W generate.
+4. Pays almost all of its current latency to the chipset seat, not to
+   the NP clocks.
+
+The April question stands, now with numbers: neuromorphic compute on
+this silicon is already faster than the desktop CPU on the graphs that
+fit the mesh. The discrete PCIe card hides that. A die or chiplet seat
+would make the hide unnecessary.
+
+---
+
+## Reproduce
+
+```
+# plates
+whitePaper/data/eastgate-ondie-silicon-2026-12-21.json
+whitePaper/data/eastgate-pcie-lag-2026-12-21.json
+```
+
+Host path used for the December rerun: Python Akida 2.19.1, Performance
+clock 300 MHz, `/dev/akida0`, eastGate. rustChip VFIO 54 µs ESN numbers
+from February remain a different model and a different driver stack.
+Do not mix those 54 µs rows with the DS-CNN / MobileNet rows above.

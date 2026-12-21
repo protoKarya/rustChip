@@ -399,6 +399,7 @@ placeholders until you ship silicon. When you do, the driver extends naturally.
 Start here:
 1. [`docs/BEYOND_SDK.md`](docs/BEYOND_SDK.md) — the 10 discoveries
 2. [`whitePaper/outreach/akida/TECHNICAL_BRIEF.md`](whitePaper/outreach/akida/TECHNICAL_BRIEF.md) — what the hardware actually does
+   · [`whitePaper/outreach/akida/SILICON_COMPARISON.md`](whitePaper/outreach/akida/SILICON_COMPARISON.md) — Dec 2026 CPU/GPU/NPU silicon comparison
 3. [`baseCamp/systems/README.md`](baseCamp/systems/README.md) — what more it can do
 4. [`whitePaper/explorations/TANH_CONSTRAINT.md`](whitePaper/explorations/TANH_CONSTRAINT.md) — the one thing to fix in hardware
 5. `crates/akida-chip/src/pcie.rs` — **NEW**: AKD2500 + Pico variants, generation enum

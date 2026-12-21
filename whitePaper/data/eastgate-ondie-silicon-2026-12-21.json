@@ -1,0 +1,2379 @@
+{
+  "ts": "2026-12-21T12:17:44-0500",
+  "host": "eastGate i9-12900K controller + AKD1000 + RTX 4070",
+  "method": {
+    "controller": "CPU host submits every job and timestamps wall",
+    "npu_silicon": "inference_clk / 300 MHz",
+    "npu_lag": "wall - silicon  (PCIe Gen2 x1 + driver)",
+    "npu_ondie": "silicon, as if seated on the CPU or GPU die",
+    "gpu_silicon": "CUDA event kernel time, tensors already on device",
+    "gpu_pcie": "H2D + D2H CUDA events",
+    "gpu_ondie": "kernel time",
+    "cpu_silicon": "Akida software wall on the i9, already on-package"
+  },
+  "npu_link": {
+    "speed": "5.0 GT/s PCIe",
+    "width": 1,
+    "max_width": 2,
+    "path": "CPU DMI -> PCH 00:1d.0 -> AKD1000 07:00.0",
+    "ideal_MBps": 500.0,
+    "clock_hz": 300000000
+  },
+  "gpu_before": {
+    "w": 7.28,
+    "util": 13.0,
+    "pstate": "P8",
+    "mem_mib": 337.0,
+    "pcie_gen": 1,
+    "pcie_width": 16
+  },
+  "cpu_npu": {
+    "models": [
+      {
+        "name": "kws",
+        "input_shape": [
+          49,
+          10,
+          1
+        ],
+        "input_bytes": 490,
+        "output_shape": [
+          1,
+          1,
+          33
+        ],
+        "cpu_b1": {
+          "n": 50,
+          "batch": 1,
+          "wall_ms_batch": 0.8674,
+          "wall_ms_cls": 0.8674,
+          "p50_ms_batch": 0.8716,
+          "cls_per_s": 1152.8,
+          "gpu": {
+            "w": 7.23,
+            "util": 1.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b1": {
+          "n": 50,
+          "batch": 1,
+          "wall_ms_batch": 1.0904,
+          "wall_ms_cls": 1.0904,
+          "p50_ms_batch": 1.0853,
+          "cls_per_s": 917.1,
+          "gpu": {
+            "w": 7.2,
+            "util": 1.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 84002,
+          "frames": 1,
+          "silicon_ms_batch": 0.28,
+          "silicon_ms_cls": 0.28,
+          "lag_ms_batch": 0.8104,
+          "lag_ms_cls": 0.8104,
+          "ondie_ms_cls": 0.28,
+          "seq": "BackendType.Hardware"
+        },
+        "cpu_b8": {
+          "n": 25,
+          "batch": 8,
+          "wall_ms_batch": 1.1576,
+          "wall_ms_cls": 0.1447,
+          "p50_ms_batch": 1.0901,
+          "cls_per_s": 6911.1,
+          "gpu": {
+            "w": 7.22,
+            "util": 1.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b8": {
+          "n": 25,
+          "batch": 8,
+          "wall_ms_batch": 3.3081,
+          "wall_ms_cls": 0.4135,
+          "p50_ms_batch": 3.2212,
+          "cls_per_s": 2418.3,
+          "gpu": {
+            "w": 7.28,
+            "util": 1.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 537070,
+          "frames": 8,
+          "silicon_ms_batch": 1.7902,
+          "silicon_ms_cls": 0.2238,
+          "lag_ms_batch": 1.5179,
+          "lag_ms_cls": 0.1897,
+          "ondie_ms_cls": 0.2238,
+          "seq": "BackendType.Hardware"
+        },
+        "cpu_b32": {
+          "n": 25,
+          "batch": 32,
+          "wall_ms_batch": 5.3584,
+          "wall_ms_cls": 0.1674,
+          "p50_ms_batch": 5.4301,
+          "cls_per_s": 5972.0,
+          "gpu": {
+            "w": 7.26,
+            "util": 1.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b32": {
+          "n": 25,
+          "batch": 32,
+          "wall_ms_batch": 11.7535,
+          "wall_ms_cls": 0.3673,
+          "p50_ms_batch": 11.6529,
+          "cls_per_s": 2722.6,
+          "gpu": {
+            "w": 7.18,
+            "util": 2.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 2177227,
+          "frames": 32,
+          "silicon_ms_batch": 7.2574,
+          "silicon_ms_cls": 0.2268,
+          "lag_ms_batch": 4.4961,
+          "lag_ms_cls": 0.1405,
+          "ondie_ms_cls": 0.2268,
+          "seq": "BackendType.Hardware"
+        }
+      },
+      {
+        "name": "mnist",
+        "input_shape": [
+          28,
+          28,
+          1
+        ],
+        "input_bytes": 784,
+        "output_shape": [
+          1,
+          1,
+          10
+        ],
+        "cpu_b1": {
+          "n": 50,
+          "batch": 1,
+          "wall_ms_batch": 0.2539,
+          "wall_ms_cls": 0.2539,
+          "p50_ms_batch": 0.251,
+          "cls_per_s": 3938.7,
+          "gpu": {
+            "w": 7.19,
+            "util": 2.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b1": {
+          "n": 50,
+          "batch": 1,
+          "wall_ms_batch": 1.5225,
+          "wall_ms_cls": 1.5225,
+          "p50_ms_batch": 1.4955,
+          "cls_per_s": 656.8,
+          "gpu": {
+            "w": 7.28,
+            "util": 2.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 196197,
+          "frames": 1,
+          "silicon_ms_batch": 0.654,
+          "silicon_ms_cls": 0.654,
+          "lag_ms_batch": 0.8685,
+          "lag_ms_cls": 0.8685,
+          "ondie_ms_cls": 0.654,
+          "seq": "BackendType.Hardware"
+        },
+        "cpu_b8": {
+          "n": 25,
+          "batch": 8,
+          "wall_ms_batch": 0.3986,
+          "wall_ms_cls": 0.0498,
+          "p50_ms_batch": 0.4084,
+          "cls_per_s": 20068.9,
+          "gpu": {
+            "w": 7.28,
+            "util": 2.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b8": {
+          "n": 25,
+          "batch": 8,
+          "wall_ms_batch": 5.6959,
+          "wall_ms_cls": 0.712,
+          "p50_ms_batch": 5.5116,
+          "cls_per_s": 1404.5,
+          "gpu": {
+            "w": 7.23,
+            "util": 2.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 1342477,
+          "frames": 8,
+          "silicon_ms_batch": 4.4749,
+          "silicon_ms_cls": 0.5594,
+          "lag_ms_batch": 1.221,
+          "lag_ms_cls": 0.1526,
+          "ondie_ms_cls": 0.5594,
+          "seq": "BackendType.Hardware"
+        },
+        "cpu_b32": {
+          "n": 25,
+          "batch": 32,
+          "wall_ms_batch": 5.6396,
+          "wall_ms_cls": 0.1762,
+          "p50_ms_batch": 5.9914,
+          "cls_per_s": 5674.2,
+          "gpu": {
+            "w": 7.2,
+            "util": 0.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b32": {
+          "n": 25,
+          "batch": 32,
+          "wall_ms_batch": 18.7354,
+          "wall_ms_cls": 0.5855,
+          "p50_ms_batch": 18.6453,
+          "cls_per_s": 1708.0,
+          "gpu": {
+            "w": 7.25,
+            "util": 0.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 5273146,
+          "frames": 32,
+          "silicon_ms_batch": 17.5772,
+          "silicon_ms_cls": 0.5493,
+          "lag_ms_batch": 1.1582,
+          "lag_ms_cls": 0.0362,
+          "ondie_ms_cls": 0.5493,
+          "seq": "BackendType.Hardware"
+        }
+      },
+      {
+        "name": "mobilenet",
+        "input_shape": [
+          224,
+          224,
+          3
+        ],
+        "input_bytes": 150528,
+        "output_shape": [
+          1,
+          1,
+          1000
+        ],
+        "cpu_b1": {
+          "n": 16,
+          "batch": 1,
+          "wall_ms_batch": 20.8989,
+          "wall_ms_cls": 20.8989,
+          "p50_ms_batch": 20.9418,
+          "cls_per_s": 47.8,
+          "gpu": {
+            "w": 7.58,
+            "util": 0.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b1": {
+          "n": 16,
+          "batch": 1,
+          "wall_ms_batch": 22.4029,
+          "wall_ms_cls": 22.4029,
+          "p50_ms_batch": 22.0311,
+          "cls_per_s": 44.6,
+          "gpu": {
+            "w": 7.56,
+            "util": 0.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 4807518,
+          "frames": 1,
+          "silicon_ms_batch": 16.0251,
+          "silicon_ms_cls": 16.0251,
+          "lag_ms_batch": 6.3778,
+          "lag_ms_cls": 6.3778,
+          "ondie_ms_cls": 16.0251,
+          "seq": "BackendType.Hardware"
+        },
+        "cpu_b8": {
+          "n": 8,
+          "batch": 8,
+          "wall_ms_batch": 22.7082,
+          "wall_ms_cls": 2.8385,
+          "p50_ms_batch": 22.6941,
+          "cls_per_s": 352.3,
+          "gpu": {
+            "w": 7.32,
+            "util": 0.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b8": {
+          "n": 8,
+          "batch": 8,
+          "wall_ms_batch": 66.1868,
+          "wall_ms_cls": 8.2733,
+          "p50_ms_batch": 66.1361,
+          "cls_per_s": 120.9,
+          "gpu": {
+            "w": 6.9,
+            "util": 1.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 17801784,
+          "frames": 8,
+          "silicon_ms_batch": 59.3393,
+          "silicon_ms_cls": 7.4174,
+          "lag_ms_batch": 6.8475,
+          "lag_ms_cls": 0.8559,
+          "ondie_ms_cls": 7.4174,
+          "seq": "BackendType.Hardware"
+        },
+        "cpu_b32": {
+          "n": 8,
+          "batch": 32,
+          "wall_ms_batch": 72.8198,
+          "wall_ms_cls": 2.2756,
+          "p50_ms_batch": 73.0629,
+          "cls_per_s": 439.4,
+          "gpu": {
+            "w": 6.83,
+            "util": 5.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b32": {
+          "n": 8,
+          "batch": 32,
+          "wall_ms_batch": 216.9727,
+          "wall_ms_cls": 6.7804,
+          "p50_ms_batch": 217.0057,
+          "cls_per_s": 147.5,
+          "gpu": {
+            "w": 7.05,
+            "util": 16.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 61460815,
+          "frames": 32,
+          "silicon_ms_batch": 204.8694,
+          "silicon_ms_cls": 6.4022,
+          "lag_ms_batch": 12.1033,
+          "lag_ms_cls": 0.3782,
+          "ondie_ms_cls": 6.4022,
+          "seq": "BackendType.Hardware"
+        }
+      },
+      {
+        "name": "plant",
+        "input_shape": [
+          224,
+          224,
+          3
+        ],
+        "input_bytes": 150528,
+        "output_shape": [
+          1,
+          1,
+          38
+        ],
+        "cpu_b1": {
+          "n": 16,
+          "batch": 1,
+          "wall_ms_batch": 49.1138,
+          "wall_ms_cls": 49.1138,
+          "p50_ms_batch": 47.8773,
+          "cls_per_s": 20.4,
+          "gpu": {
+            "w": 7.23,
+            "util": 1.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b1": {
+          "n": 16,
+          "batch": 1,
+          "wall_ms_batch": 54.531,
+          "wall_ms_cls": 54.531,
+          "p50_ms_batch": 54.4363,
+          "cls_per_s": 18.3,
+          "gpu": {
+            "w": 8.07,
+            "util": 0.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 14778994,
+          "frames": 1,
+          "silicon_ms_batch": 49.2633,
+          "silicon_ms_cls": 49.2633,
+          "lag_ms_batch": 5.2677,
+          "lag_ms_cls": 5.2677,
+          "ondie_ms_cls": 49.2633,
+          "seq": "BackendType.Hardware"
+        },
+        "cpu_b8": {
+          "n": 8,
+          "batch": 8,
+          "wall_ms_batch": 58.8699,
+          "wall_ms_cls": 7.3587,
+          "p50_ms_batch": 58.378,
+          "cls_per_s": 135.9,
+          "gpu": {
+            "w": 8.14,
+            "util": 21.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b8": {
+          "n": 8,
+          "batch": 8,
+          "wall_ms_batch": 153.3856,
+          "wall_ms_cls": 19.1732,
+          "p50_ms_batch": 153.2095,
+          "cls_per_s": 52.2,
+          "gpu": {
+            "w": 7.8,
+            "util": 1.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 43878832,
+          "frames": 8,
+          "silicon_ms_batch": 146.2628,
+          "silicon_ms_cls": 18.2828,
+          "lag_ms_batch": 7.1228,
+          "lag_ms_cls": 0.8904,
+          "ondie_ms_cls": 18.2828,
+          "seq": "BackendType.Hardware"
+        },
+        "cpu_b32": {
+          "n": 8,
+          "batch": 32,
+          "wall_ms_batch": 177.3473,
+          "wall_ms_cls": 5.5421,
+          "p50_ms_batch": 175.367,
+          "cls_per_s": 180.4,
+          "gpu": {
+            "w": 7.14,
+            "util": 3.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          }
+        },
+        "npu_b32": {
+          "n": 8,
+          "batch": 32,
+          "wall_ms_batch": 490.5333,
+          "wall_ms_cls": 15.3292,
+          "p50_ms_batch": 490.0666,
+          "cls_per_s": 65.2,
+          "gpu": {
+            "w": 6.93,
+            "util": 0.0,
+            "pstate": "P8",
+            "mem_mib": 337.0,
+            "pcie_gen": 1,
+            "pcie_width": 16
+          },
+          "inference_clk": 143523344,
+          "frames": 32,
+          "silicon_ms_batch": 478.4111,
+          "silicon_ms_cls": 14.9503,
+          "lag_ms_batch": 12.1222,
+          "lag_ms_cls": 0.3788,
+          "ondie_ms_cls": 14.9503,
+          "seq": "BackendType.Hardware"
+        }
+      }
+    ],
+    "clock_proof": [
+      {
+        "model": "kws",
+        "mode": "Performance",
+        "hz": 300000000,
+        "wall_ms": 1.0608,
+        "silicon_ms": 0.28,
+        "lag_ms": 0.7808,
+        "inference_clk": 84008
+      },
+      {
+        "model": "kws",
+        "mode": "Economy",
+        "hz": 100000000,
+        "wall_ms": 1.85,
+        "silicon_ms": 0.8395,
+        "lag_ms": 1.0105,
+        "inference_clk": 83950
+      },
+      {
+        "model": "kws",
+        "mode": "Performance",
+        "hz": 300000000,
+        "wall_ms": 1.0958,
+        "silicon_ms": 0.2802,
+        "lag_ms": 0.8156,
+        "inference_clk": 84073
+      },
+      {
+        "model": "plant",
+        "mode": "Performance",
+        "hz": 300000000,
+        "wall_ms": 54.5317,
+        "silicon_ms": 49.2639,
+        "lag_ms": 5.2678,
+        "inference_clk": 14779161
+      },
+      {
+        "model": "plant",
+        "mode": "Economy",
+        "hz": 100000000,
+        "wall_ms": 153.9056,
+        "silicon_ms": 147.4771,
+        "lag_ms": 6.4285,
+        "inference_clk": 14747710
+      },
+      {
+        "model": "plant",
+        "mode": "Performance",
+        "hz": 300000000,
+        "wall_ms": 54.7461,
+        "silicon_ms": 49.2642,
+        "lag_ms": 5.4819,
+        "inference_clk": 14779274
+      }
+    ],
+    "bulk": [
+      {
+        "name": "kws",
+        "backend": "cpu",
+        "n": 16,
+        "batch": 1,
+        "wall_ms_batch": 0.7324,
+        "wall_ms_cls": 0.7324,
+        "p50_ms_batch": 0.7306,
+        "cls_per_s": 1365.3,
+        "gpu": {
+          "w": 6.94,
+          "util": 5.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "kws",
+        "backend": "cpu",
+        "n": 16,
+        "batch": 8,
+        "wall_ms_batch": 1.1597,
+        "wall_ms_cls": 0.145,
+        "p50_ms_batch": 1.1135,
+        "cls_per_s": 6898.6,
+        "gpu": {
+          "w": 6.94,
+          "util": 5.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "kws",
+        "backend": "cpu",
+        "n": 8,
+        "batch": 32,
+        "wall_ms_batch": 4.1462,
+        "wall_ms_cls": 0.1296,
+        "p50_ms_batch": 4.797,
+        "cls_per_s": 7718.0,
+        "gpu": {
+          "w": 6.91,
+          "util": 5.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "kws",
+        "backend": "cpu",
+        "n": 8,
+        "batch": 100,
+        "wall_ms_batch": 12.4246,
+        "wall_ms_cls": 0.1242,
+        "p50_ms_batch": 12.32,
+        "cls_per_s": 8048.6,
+        "gpu": {
+          "w": 7.02,
+          "util": 5.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "kws",
+        "backend": "npu",
+        "n": 16,
+        "batch": 1,
+        "wall_ms_batch": 2.0706,
+        "wall_ms_cls": 1.1943,
+        "p50_ms_batch": 1.5464,
+        "cls_per_s": 837.3,
+        "gpu": {
+          "w": 7.07,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        },
+        "inference_clk": 84008,
+        "frames": 1,
+        "silicon_ms_batch": 0.28,
+        "silicon_ms_cls": 0.2798,
+        "lag_ms_batch": 1.7906,
+        "lag_ms_cls": 0.9145,
+        "ondie_ms_cls": 0.2798,
+        "seq": "BackendType.Hardware",
+        "ondie_cls_per_s": 3574.5,
+        "remeasured": true
+      },
+      {
+        "name": "kws",
+        "backend": "npu",
+        "n": 16,
+        "batch": 8,
+        "wall_ms_batch": 4.5123,
+        "wall_ms_cls": 0.4176,
+        "p50_ms_batch": 3.9533,
+        "cls_per_s": 2394.7,
+        "gpu": {
+          "w": 7.25,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        },
+        "inference_clk": 615006,
+        "frames": 8,
+        "silicon_ms_batch": 2.05,
+        "silicon_ms_cls": 0.2306,
+        "lag_ms_batch": 2.4623,
+        "lag_ms_cls": 0.1869,
+        "ondie_ms_cls": 0.2306,
+        "seq": "BackendType.Hardware",
+        "ondie_cls_per_s": 4335.7,
+        "remeasured": true
+      },
+      {
+        "name": "kws",
+        "backend": "npu",
+        "n": 8,
+        "batch": 32,
+        "wall_ms_batch": 14.7522,
+        "wall_ms_cls": 0.3562,
+        "p50_ms_batch": 12.3942,
+        "cls_per_s": 2807.4,
+        "gpu": {
+          "w": 7.14,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        },
+        "inference_clk": 2195476,
+        "frames": 32,
+        "silicon_ms_batch": 7.3183,
+        "silicon_ms_cls": 0.2229,
+        "lag_ms_batch": 7.4339,
+        "lag_ms_cls": 0.1333,
+        "ondie_ms_cls": 0.2229,
+        "seq": "BackendType.Hardware",
+        "ondie_cls_per_s": 4485.9,
+        "remeasured": true
+      },
+      {
+        "name": "kws",
+        "backend": "npu",
+        "n": 8,
+        "batch": 100,
+        "wall_ms_batch": 674.9916,
+        "wall_ms_cls": 0.3515,
+        "p50_ms_batch": 37.3139,
+        "cls_per_s": 2845.2,
+        "gpu": {
+          "w": 7.16,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        },
+        "inference_clk": 6637456,
+        "frames": 100,
+        "silicon_ms_batch": 22.1249,
+        "silicon_ms_cls": 0.2189,
+        "lag_ms_batch": 652.8667,
+        "lag_ms_cls": 0.1326,
+        "ondie_ms_cls": 0.2189,
+        "seq": "BackendType.Hardware",
+        "ondie_cls_per_s": 4568.4,
+        "remeasured": true
+      },
+      {
+        "name": "mobilenet",
+        "backend": "cpu",
+        "n": 8,
+        "batch": 1,
+        "wall_ms_batch": 17.7299,
+        "wall_ms_cls": 17.7299,
+        "p50_ms_batch": 17.2975,
+        "cls_per_s": 56.4,
+        "gpu": {
+          "w": 7.01,
+          "util": 2.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "backend": "cpu",
+        "n": 8,
+        "batch": 8,
+        "wall_ms_batch": 24.5665,
+        "wall_ms_cls": 3.0708,
+        "p50_ms_batch": 22.5192,
+        "cls_per_s": 325.6,
+        "gpu": {
+          "w": 7.04,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "backend": "cpu",
+        "n": 8,
+        "batch": 32,
+        "wall_ms_batch": 72.3194,
+        "wall_ms_cls": 2.26,
+        "p50_ms_batch": 73.4704,
+        "cls_per_s": 442.5,
+        "gpu": {
+          "w": 7.09,
+          "util": 2.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "backend": "cpu",
+        "n": 8,
+        "batch": 100,
+        "wall_ms_batch": 176.5394,
+        "wall_ms_cls": 1.7654,
+        "p50_ms_batch": 175.9061,
+        "cls_per_s": 566.4,
+        "gpu": {
+          "w": 6.99,
+          "util": 2.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "backend": "npu",
+        "n": 8,
+        "batch": 1,
+        "wall_ms_batch": 21.2595,
+        "wall_ms_cls": 21.2595,
+        "p50_ms_batch": 21.2578,
+        "cls_per_s": 47.0,
+        "gpu": {
+          "w": 7.01,
+          "util": 5.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        },
+        "inference_clk": 4808415,
+        "frames": 1,
+        "silicon_ms_batch": 16.028,
+        "silicon_ms_cls": 16.028,
+        "lag_ms_batch": 5.2315,
+        "lag_ms_cls": 5.2315,
+        "ondie_ms_cls": 16.028,
+        "seq": "BackendType.Hardware"
+      },
+      {
+        "name": "mobilenet",
+        "backend": "npu",
+        "n": 8,
+        "batch": 8,
+        "wall_ms_batch": 76.2554,
+        "wall_ms_cls": 9.5319,
+        "p50_ms_batch": 67.6341,
+        "cls_per_s": 104.9,
+        "gpu": {
+          "w": 7.09,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        },
+        "inference_clk": 18327337,
+        "frames": 8,
+        "silicon_ms_batch": 61.0911,
+        "silicon_ms_cls": 7.6364,
+        "lag_ms_batch": 15.1643,
+        "lag_ms_cls": 1.8955,
+        "ondie_ms_cls": 7.6364,
+        "seq": "BackendType.Hardware"
+      },
+      {
+        "name": "mobilenet",
+        "backend": "npu",
+        "n": 8,
+        "batch": 32,
+        "wall_ms_batch": 218.1371,
+        "wall_ms_cls": 6.8168,
+        "p50_ms_batch": 217.873,
+        "cls_per_s": 146.7,
+        "gpu": {
+          "w": 8.53,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        },
+        "inference_clk": 61494765,
+        "frames": 32,
+        "silicon_ms_batch": 204.9826,
+        "silicon_ms_cls": 6.4057,
+        "lag_ms_batch": 13.1546,
+        "lag_ms_cls": 0.4111,
+        "ondie_ms_cls": 6.4057,
+        "seq": "BackendType.Hardware"
+      },
+      {
+        "name": "mobilenet",
+        "backend": "npu",
+        "n": 8,
+        "batch": 100,
+        "wall_ms_batch": 647.4559,
+        "wall_ms_cls": 6.4746,
+        "p50_ms_batch": 643.7145,
+        "cls_per_s": 154.5,
+        "gpu": {
+          "w": 7.11,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        },
+        "inference_clk": 185261130,
+        "frames": 100,
+        "silicon_ms_batch": 617.5371,
+        "silicon_ms_cls": 6.1754,
+        "lag_ms_batch": 29.9188,
+        "lag_ms_cls": 0.2992,
+        "ondie_ms_cls": 6.1754,
+        "seq": "BackendType.Hardware"
+      }
+    ],
+    "stream": [
+      {
+        "name": "kws",
+        "backend": "cpu",
+        "mode": "stream-max",
+        "classifications": 3872,
+        "seconds": 3.001,
+        "cls_per_s": 1290.4,
+        "wall_ms_cls": 0.775,
+        "gpu": {
+          "w": 7.07,
+          "util": 7.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "kws",
+        "backend": "npu",
+        "mode": "stream-max",
+        "classifications": 2829,
+        "seconds": 3.001,
+        "cls_per_s": 942.7,
+        "wall_ms_cls": 1.0607,
+        "gpu": {
+          "w": 6.87,
+          "util": 6.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        },
+        "silicon_ms_cls": 0.28,
+        "ondie_cls_per_s": 3571.4,
+        "lag_ms_cls": 0.7807,
+        "wall_cls_per_s": 942.7
+      },
+      {
+        "name": "mobilenet",
+        "backend": "cpu",
+        "mode": "stream-max",
+        "classifications": 111,
+        "seconds": 2.003,
+        "cls_per_s": 55.4,
+        "wall_ms_cls": 18.049,
+        "gpu": {
+          "w": 7.02,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "backend": "npu",
+        "mode": "stream-max",
+        "classifications": 90,
+        "seconds": 2.022,
+        "cls_per_s": 44.5,
+        "wall_ms_cls": 22.4639,
+        "gpu": {
+          "w": 7.07,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        },
+        "silicon_ms_cls": 16.0286,
+        "ondie_cls_per_s": 62.4,
+        "lag_ms_cls": 6.4353,
+        "wall_cls_per_s": 44.5
+      }
+    ],
+    "power": {
+      "kws": {
+        "n": 1637,
+        "mW_avg": 1070.2,
+        "mW_min": 928.0,
+        "mW_max": 1215.0,
+        "events": 100,
+        "gpu": {
+          "w": 7.18,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      "mobilenet": {
+        "n": 90,
+        "mW_avg": 1006.9,
+        "mW_min": 928.0,
+        "mW_max": 1213.0,
+        "events": 100,
+        "gpu": {
+          "w": 6.99,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      "plant": {
+        "n": 39,
+        "mW_avg": 978.0,
+        "mW_min": 892.0,
+        "mW_max": 1017.0,
+        "events": 100,
+        "gpu": {
+          "w": 6.87,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      }
+    },
+    "live": []
+  },
+  "gpu": {
+    "gpu_before": {
+      "w": 8.43,
+      "util": 1.0,
+      "pstate": "P8",
+      "mem_mib": 520.0,
+      "pcie_gen": 4,
+      "pcie_width": 16
+    },
+    "models": [
+      {
+        "name": "kws",
+        "shape": [
+          1,
+          49,
+          10
+        ],
+        "b1": {
+          "batch": 1,
+          "n": 40,
+          "kernel_ms_batch": 0.1126,
+          "kernel_ms_cls": 0.1126,
+          "h2d_ms_batch": 0.013,
+          "d2h_ms_batch": 0.0149,
+          "pcie_ms_batch": 0.0279,
+          "wall_ms_batch": 0.1312,
+          "wall_ms_cls": 0.1312,
+          "ondie_ms_cls": 0.1126,
+          "cls_per_s_wall": 7620.2,
+          "cls_per_s_ondie": 8877.8,
+          "gpu": {
+            "w": 12.39,
+            "util": 3.0,
+            "pstate": "P8",
+            "mem_mib": 558.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        },
+        "b8": {
+          "batch": 8,
+          "n": 20,
+          "kernel_ms_batch": 0.1338,
+          "kernel_ms_cls": 0.0167,
+          "h2d_ms_batch": 0.0154,
+          "d2h_ms_batch": 0.0172,
+          "pcie_ms_batch": 0.0326,
+          "wall_ms_batch": 0.1513,
+          "wall_ms_cls": 0.0189,
+          "ondie_ms_cls": 0.0167,
+          "cls_per_s_wall": 52866.2,
+          "cls_per_s_ondie": 59787.2,
+          "gpu": {
+            "w": 14.63,
+            "util": 3.0,
+            "pstate": "P8",
+            "mem_mib": 558.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        },
+        "b32": {
+          "batch": 32,
+          "n": 13,
+          "kernel_ms_batch": 0.1738,
+          "kernel_ms_cls": 0.0054,
+          "h2d_ms_batch": 0.0228,
+          "d2h_ms_batch": 0.0175,
+          "pcie_ms_batch": 0.0403,
+          "wall_ms_batch": 0.2032,
+          "wall_ms_cls": 0.0064,
+          "ondie_ms_cls": 0.0054,
+          "cls_per_s_wall": 157459.3,
+          "cls_per_s_ondie": 184094.3,
+          "gpu": {
+            "w": 14.63,
+            "util": 3.0,
+            "pstate": "P8",
+            "mem_mib": 558.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        }
+      },
+      {
+        "name": "mnist",
+        "shape": [
+          1,
+          28,
+          28
+        ],
+        "b1": {
+          "batch": 1,
+          "n": 40,
+          "kernel_ms_batch": 0.0996,
+          "kernel_ms_cls": 0.0996,
+          "h2d_ms_batch": 0.0148,
+          "d2h_ms_batch": 0.0172,
+          "pcie_ms_batch": 0.032,
+          "wall_ms_batch": 0.1203,
+          "wall_ms_cls": 0.1203,
+          "ondie_ms_cls": 0.0996,
+          "cls_per_s_wall": 8312.4,
+          "cls_per_s_ondie": 10040.2,
+          "gpu": {
+            "w": 51.09,
+            "util": 49.0,
+            "pstate": "P2",
+            "mem_mib": 558.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        },
+        "b8": {
+          "batch": 8,
+          "n": 20,
+          "kernel_ms_batch": 0.1184,
+          "kernel_ms_cls": 0.0148,
+          "h2d_ms_batch": 0.0175,
+          "d2h_ms_batch": 0.0182,
+          "pcie_ms_batch": 0.0357,
+          "wall_ms_batch": 0.1296,
+          "wall_ms_cls": 0.0162,
+          "ondie_ms_cls": 0.0148,
+          "cls_per_s_wall": 61740.7,
+          "cls_per_s_ondie": 67558.4,
+          "gpu": {
+            "w": 50.37,
+            "util": 46.0,
+            "pstate": "P2",
+            "mem_mib": 558.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        },
+        "b32": {
+          "batch": 32,
+          "n": 13,
+          "kernel_ms_batch": 0.1198,
+          "kernel_ms_cls": 0.0037,
+          "h2d_ms_batch": 0.0234,
+          "d2h_ms_batch": 0.0198,
+          "pcie_ms_batch": 0.0432,
+          "wall_ms_batch": 0.1516,
+          "wall_ms_cls": 0.0047,
+          "ondie_ms_cls": 0.0037,
+          "cls_per_s_wall": 211067.3,
+          "cls_per_s_ondie": 267094.0,
+          "gpu": {
+            "w": 50.37,
+            "util": 46.0,
+            "pstate": "P2",
+            "mem_mib": 558.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        }
+      },
+      {
+        "name": "mobilenet",
+        "shape": [
+          3,
+          224,
+          224
+        ],
+        "b1": {
+          "batch": 1,
+          "n": 20,
+          "kernel_ms_batch": 0.2303,
+          "kernel_ms_cls": 0.2303,
+          "h2d_ms_batch": 0.0757,
+          "d2h_ms_batch": 0.0187,
+          "pcie_ms_batch": 0.0945,
+          "wall_ms_batch": 0.3238,
+          "wall_ms_cls": 0.3238,
+          "ondie_ms_cls": 0.2303,
+          "cls_per_s_wall": 3088.6,
+          "cls_per_s_ondie": 4341.5,
+          "gpu": {
+            "w": 33.56,
+            "util": 31.0,
+            "pstate": "P2",
+            "mem_mib": 564.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        },
+        "b8": {
+          "batch": 8,
+          "n": 10,
+          "kernel_ms_batch": 0.4762,
+          "kernel_ms_cls": 0.0595,
+          "h2d_ms_batch": 0.4661,
+          "d2h_ms_batch": 0.0217,
+          "pcie_ms_batch": 0.4878,
+          "wall_ms_batch": 0.9608,
+          "wall_ms_cls": 0.1201,
+          "ondie_ms_cls": 0.0595,
+          "cls_per_s_wall": 8326.7,
+          "cls_per_s_ondie": 16801.1,
+          "gpu": {
+            "w": 34.05,
+            "util": 31.0,
+            "pstate": "P2",
+            "mem_mib": 622.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        },
+        "b32": {
+          "batch": 32,
+          "n": 6,
+          "kernel_ms_batch": 2.1682,
+          "kernel_ms_cls": 0.0678,
+          "h2d_ms_batch": 1.7789,
+          "d2h_ms_batch": 0.0409,
+          "pcie_ms_batch": 1.8198,
+          "wall_ms_batch": 3.9975,
+          "wall_ms_cls": 0.1249,
+          "ondie_ms_cls": 0.0678,
+          "cls_per_s_wall": 8005.0,
+          "cls_per_s_ondie": 14759.1,
+          "gpu": {
+            "w": 37.17,
+            "util": 70.0,
+            "pstate": "P2",
+            "mem_mib": 756.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        }
+      },
+      {
+        "name": "plant",
+        "shape": [
+          3,
+          224,
+          224
+        ],
+        "b1": {
+          "batch": 1,
+          "n": 20,
+          "kernel_ms_batch": 0.3693,
+          "kernel_ms_cls": 0.3693,
+          "h2d_ms_batch": 0.0748,
+          "d2h_ms_batch": 0.0176,
+          "pcie_ms_batch": 0.0924,
+          "wall_ms_batch": 0.3164,
+          "wall_ms_cls": 0.3164,
+          "ondie_ms_cls": 0.3693,
+          "cls_per_s_wall": 3160.4,
+          "cls_per_s_ondie": 2707.7,
+          "gpu": {
+            "w": 57.73,
+            "util": 47.0,
+            "pstate": "P2",
+            "mem_mib": 1202.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        },
+        "b8": {
+          "batch": 8,
+          "n": 10,
+          "kernel_ms_batch": 2.8504,
+          "kernel_ms_cls": 0.3563,
+          "h2d_ms_batch": 0.4624,
+          "d2h_ms_batch": 0.0184,
+          "pcie_ms_batch": 0.4807,
+          "wall_ms_batch": 0.897,
+          "wall_ms_cls": 0.1121,
+          "ondie_ms_cls": 0.3563,
+          "cls_per_s_wall": 8918.2,
+          "cls_per_s_ondie": 2806.6,
+          "gpu": {
+            "w": 57.73,
+            "util": 47.0,
+            "pstate": "P2",
+            "mem_mib": 1202.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        },
+        "b32": {
+          "batch": 32,
+          "n": 6,
+          "kernel_ms_batch": 2.1604,
+          "kernel_ms_cls": 0.0675,
+          "h2d_ms_batch": 1.7748,
+          "d2h_ms_batch": 0.0174,
+          "pcie_ms_batch": 1.7921,
+          "wall_ms_batch": 3.9543,
+          "wall_ms_cls": 0.1236,
+          "ondie_ms_cls": 0.0675,
+          "cls_per_s_wall": 8092.4,
+          "cls_per_s_ondie": 14811.9,
+          "gpu": {
+            "w": 58.86,
+            "util": 47.0,
+            "pstate": "P2",
+            "mem_mib": 1202.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        }
+      }
+    ],
+    "bulk": [
+      {
+        "name": "kws",
+        "batch": 1,
+        "n": 6,
+        "kernel_ms_batch": 0.7095,
+        "kernel_ms_cls": 0.7095,
+        "h2d_ms_batch": 0.0344,
+        "d2h_ms_batch": 0.0378,
+        "pcie_ms_batch": 0.0722,
+        "wall_ms_batch": 0.393,
+        "wall_ms_cls": 0.393,
+        "ondie_ms_cls": 0.7095,
+        "cls_per_s_wall": 2544.5,
+        "cls_per_s_ondie": 1409.5,
+        "gpu": {
+          "w": 14.63,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 558.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "kws",
+        "batch": 8,
+        "n": 6,
+        "kernel_ms_batch": 0.2766,
+        "kernel_ms_cls": 0.0346,
+        "h2d_ms_batch": 0.0251,
+        "d2h_ms_batch": 0.0275,
+        "pcie_ms_batch": 0.0526,
+        "wall_ms_batch": 0.2174,
+        "wall_ms_cls": 0.0272,
+        "ondie_ms_cls": 0.0346,
+        "cls_per_s_wall": 36800.5,
+        "cls_per_s_ondie": 28926.8,
+        "gpu": {
+          "w": 17.07,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 558.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "kws",
+        "batch": 32,
+        "n": 6,
+        "kernel_ms_batch": 0.2563,
+        "kernel_ms_cls": 0.008,
+        "h2d_ms_batch": 0.0363,
+        "d2h_ms_batch": 0.0451,
+        "pcie_ms_batch": 0.0814,
+        "wall_ms_batch": 0.4031,
+        "wall_ms_cls": 0.0126,
+        "ondie_ms_cls": 0.008,
+        "cls_per_s_wall": 79392.5,
+        "cls_per_s_ondie": 124851.7,
+        "gpu": {
+          "w": 17.07,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 558.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "kws",
+        "batch": 100,
+        "n": 6,
+        "kernel_ms_batch": 0.4055,
+        "kernel_ms_cls": 0.0041,
+        "h2d_ms_batch": 0.065,
+        "d2h_ms_batch": 0.0437,
+        "pcie_ms_batch": 0.1087,
+        "wall_ms_batch": 0.3947,
+        "wall_ms_cls": 0.0039,
+        "ondie_ms_cls": 0.0041,
+        "cls_per_s_wall": 253374.7,
+        "cls_per_s_ondie": 246606.7,
+        "gpu": {
+          "w": 19.73,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 578.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mnist",
+        "batch": 1,
+        "n": 6,
+        "kernel_ms_batch": 0.1039,
+        "kernel_ms_cls": 0.1039,
+        "h2d_ms_batch": 0.0153,
+        "d2h_ms_batch": 0.0192,
+        "pcie_ms_batch": 0.0344,
+        "wall_ms_batch": 0.1281,
+        "wall_ms_cls": 0.1281,
+        "ondie_ms_cls": 0.1039,
+        "cls_per_s_wall": 7807.3,
+        "cls_per_s_ondie": 9624.3,
+        "gpu": {
+          "w": 50.37,
+          "util": 46.0,
+          "pstate": "P2",
+          "mem_mib": 558.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mnist",
+        "batch": 8,
+        "n": 6,
+        "kernel_ms_batch": 0.135,
+        "kernel_ms_cls": 0.0169,
+        "h2d_ms_batch": 0.0192,
+        "d2h_ms_batch": 0.0198,
+        "pcie_ms_batch": 0.039,
+        "wall_ms_batch": 0.1525,
+        "wall_ms_cls": 0.0191,
+        "ondie_ms_cls": 0.0169,
+        "cls_per_s_wall": 52476.2,
+        "cls_per_s_ondie": 59255.7,
+        "gpu": {
+          "w": 50.37,
+          "util": 46.0,
+          "pstate": "P2",
+          "mem_mib": 558.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mnist",
+        "batch": 32,
+        "n": 6,
+        "kernel_ms_batch": 0.3608,
+        "kernel_ms_cls": 0.0113,
+        "h2d_ms_batch": 0.0455,
+        "d2h_ms_batch": 0.042,
+        "pcie_ms_batch": 0.0875,
+        "wall_ms_batch": 0.2841,
+        "wall_ms_cls": 0.0089,
+        "ondie_ms_cls": 0.0113,
+        "cls_per_s_wall": 112647.9,
+        "cls_per_s_ondie": 88687.9,
+        "gpu": {
+          "w": 49.74,
+          "util": 46.0,
+          "pstate": "P2",
+          "mem_mib": 558.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mnist",
+        "batch": 100,
+        "n": 6,
+        "kernel_ms_batch": 0.1638,
+        "kernel_ms_cls": 0.0016,
+        "h2d_ms_batch": 0.0414,
+        "d2h_ms_batch": 0.0168,
+        "pcie_ms_batch": 0.0581,
+        "wall_ms_batch": 0.2193,
+        "wall_ms_cls": 0.0022,
+        "ondie_ms_cls": 0.0016,
+        "cls_per_s_wall": 456012.0,
+        "cls_per_s_ondie": 610351.6,
+        "gpu": {
+          "w": 49.74,
+          "util": 46.0,
+          "pstate": "P2",
+          "mem_mib": 578.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "batch": 1,
+        "n": 6,
+        "kernel_ms_batch": 0.7316,
+        "kernel_ms_cls": 0.7316,
+        "h2d_ms_batch": 0.0828,
+        "d2h_ms_batch": 0.0225,
+        "pcie_ms_batch": 0.1053,
+        "wall_ms_batch": 0.3745,
+        "wall_ms_cls": 0.3745,
+        "ondie_ms_cls": 0.7316,
+        "cls_per_s_wall": 2670.2,
+        "cls_per_s_ondie": 1366.8,
+        "gpu": {
+          "w": 42.67,
+          "util": 70.0,
+          "pstate": "P2",
+          "mem_mib": 760.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "batch": 8,
+        "n": 6,
+        "kernel_ms_batch": 1.1453,
+        "kernel_ms_cls": 0.1432,
+        "h2d_ms_batch": 0.6451,
+        "d2h_ms_batch": 0.0804,
+        "pcie_ms_batch": 0.7254,
+        "wall_ms_batch": 1.0319,
+        "wall_ms_cls": 0.129,
+        "ondie_ms_cls": 0.1432,
+        "cls_per_s_wall": 7752.4,
+        "cls_per_s_ondie": 6984.8,
+        "gpu": {
+          "w": 42.67,
+          "util": 70.0,
+          "pstate": "P2",
+          "mem_mib": 760.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "batch": 32,
+        "n": 6,
+        "kernel_ms_batch": 2.209,
+        "kernel_ms_cls": 0.069,
+        "h2d_ms_batch": 1.8975,
+        "d2h_ms_batch": 0.0412,
+        "pcie_ms_batch": 1.9386,
+        "wall_ms_batch": 4.0473,
+        "wall_ms_cls": 0.1265,
+        "ondie_ms_cls": 0.069,
+        "cls_per_s_wall": 7906.5,
+        "cls_per_s_ondie": 14486.4,
+        "gpu": {
+          "w": 46.56,
+          "util": 70.0,
+          "pstate": "P2",
+          "mem_mib": 760.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "batch": 100,
+        "n": 6,
+        "kernel_ms_batch": 8.6108,
+        "kernel_ms_cls": 0.0861,
+        "h2d_ms_batch": 5.8289,
+        "d2h_ms_batch": 0.0815,
+        "pcie_ms_batch": 5.9104,
+        "wall_ms_batch": 14.5096,
+        "wall_ms_cls": 0.1451,
+        "ondie_ms_cls": 0.0861,
+        "cls_per_s_wall": 6892.0,
+        "cls_per_s_ondie": 11613.3,
+        "gpu": {
+          "w": 78.25,
+          "util": 70.0,
+          "pstate": "P2",
+          "mem_mib": 1198.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "plant",
+        "batch": 1,
+        "n": 6,
+        "kernel_ms_batch": 0.8011,
+        "kernel_ms_cls": 0.8011,
+        "h2d_ms_batch": 0.1423,
+        "d2h_ms_batch": 0.0407,
+        "pcie_ms_batch": 0.183,
+        "wall_ms_batch": 0.3201,
+        "wall_ms_cls": 0.3201,
+        "ondie_ms_cls": 0.8011,
+        "cls_per_s_wall": 3124.5,
+        "cls_per_s_ondie": 1248.4,
+        "gpu": {
+          "w": 61.37,
+          "util": 47.0,
+          "pstate": "P2",
+          "mem_mib": 1202.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "plant",
+        "batch": 8,
+        "n": 6,
+        "kernel_ms_batch": 1.436,
+        "kernel_ms_cls": 0.1795,
+        "h2d_ms_batch": 0.8127,
+        "d2h_ms_batch": 0.0923,
+        "pcie_ms_batch": 0.905,
+        "wall_ms_batch": 1.4207,
+        "wall_ms_cls": 0.1776,
+        "ondie_ms_cls": 0.1795,
+        "cls_per_s_wall": 5630.9,
+        "cls_per_s_ondie": 5570.9,
+        "gpu": {
+          "w": 61.37,
+          "util": 47.0,
+          "pstate": "P2",
+          "mem_mib": 1202.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "plant",
+        "batch": 32,
+        "n": 6,
+        "kernel_ms_batch": 2.2779,
+        "kernel_ms_cls": 0.0712,
+        "h2d_ms_batch": 1.8471,
+        "d2h_ms_batch": 0.0193,
+        "pcie_ms_batch": 1.8664,
+        "wall_ms_batch": 4.0735,
+        "wall_ms_cls": 0.1273,
+        "ondie_ms_cls": 0.0712,
+        "cls_per_s_wall": 7855.7,
+        "cls_per_s_ondie": 14048.2,
+        "gpu": {
+          "w": 63.1,
+          "util": 47.0,
+          "pstate": "P2",
+          "mem_mib": 1202.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "plant",
+        "batch": 100,
+        "n": 6,
+        "kernel_ms_batch": 8.6145,
+        "kernel_ms_cls": 0.0861,
+        "h2d_ms_batch": 5.8202,
+        "d2h_ms_batch": 0.0238,
+        "pcie_ms_batch": 5.8439,
+        "wall_ms_batch": 14.3511,
+        "wall_ms_cls": 0.1435,
+        "ondie_ms_cls": 0.0861,
+        "cls_per_s_wall": 6968.1,
+        "cls_per_s_ondie": 11608.4,
+        "gpu": {
+          "w": 77.69,
+          "util": 47.0,
+          "pstate": "P2",
+          "mem_mib": 1202.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      }
+    ],
+    "stream": [
+      {
+        "name": "kws",
+        "cls_per_s_wall": 6426.7,
+        "wall_ms_cls": 0.1556,
+        "kernel_ms_cls": 0.1178,
+        "ondie_cls_per_s": 8489.5,
+        "gpu": {
+          "w": 51.09,
+          "util": 49.0,
+          "pstate": "P2",
+          "mem_mib": 578.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mnist",
+        "cls_per_s_wall": 7708.6,
+        "wall_ms_cls": 0.1297,
+        "kernel_ms_cls": 0.0922,
+        "ondie_cls_per_s": 10850.7,
+        "gpu": {
+          "w": 33.7,
+          "util": 31.0,
+          "pstate": "P2",
+          "mem_mib": 578.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "cls_per_s_wall": 2828.7,
+        "wall_ms_cls": 0.3535,
+        "kernel_ms_cls": 0.2476,
+        "ondie_cls_per_s": 4039.0,
+        "gpu": {
+          "w": 58.26,
+          "util": 47.0,
+          "pstate": "P2",
+          "mem_mib": 1202.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "plant",
+        "cls_per_s_wall": 2873.3,
+        "wall_ms_cls": 0.348,
+        "kernel_ms_cls": 0.2423,
+        "ondie_cls_per_s": 4127.6,
+        "gpu": {
+          "w": 58.21,
+          "util": 47.0,
+          "pstate": "P2",
+          "mem_mib": 1202.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      }
+    ],
+    "gpu_after": {
+      "w": 58.21,
+      "util": 47.0,
+      "pstate": "P2",
+      "mem_mib": 1202.0,
+      "pcie_gen": 4,
+      "pcie_width": 16
+    }
+  },
+  "concert": {
+    "gpu_during_start": {
+      "w": 139.12,
+      "util": 47.0,
+      "pstate": "P2",
+      "mem_mib": 1210.0,
+      "pcie_gen": 4,
+      "pcie_width": 16
+    },
+    "runs": [
+      {
+        "name": "kws",
+        "wall_ms": 1.0899,
+        "silicon_ms": 0.2801,
+        "lag_ms": 0.8097,
+        "ondie_ms": 0.2801,
+        "gpu": {
+          "w": 141.66,
+          "util": 99.0,
+          "pstate": "P2",
+          "mem_mib": 1210.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "wall_ms": 21.2515,
+        "silicon_ms": 16.0269,
+        "lag_ms": 5.2246,
+        "ondie_ms": 16.0269,
+        "gpu": {
+          "w": 124.74,
+          "util": 1.0,
+          "pstate": "P2",
+          "mem_mib": 1210.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      }
+    ],
+    "gpu_iters": 648,
+    "gpu_after": {
+      "w": 124.74,
+      "util": 1.0,
+      "pstate": "P2",
+      "mem_mib": 1210.0,
+      "pcie_gen": 4,
+      "pcie_width": 16
+    }
+  },
+  "live": [
+    {
+      "backend": "npu",
+      "windows": 199,
+      "stream_hz": 49.99,
+      "misses": 1,
+      "infer_p50_ms": 9.697,
+      "gpu": {
+        "w": 7.5,
+        "util": 2.0,
+        "pstate": "P8",
+        "mem_mib": 4158.0
+      },
+      "gpu_mean_w": 7.4,
+      "pstates": [
+        "P8"
+      ],
+      "silicon_ms": 0.2913,
+      "lag_ms": 9.4057
+    },
+    {
+      "backend": "cpu",
+      "windows": 200,
+      "stream_hz": 49.71,
+      "misses": 0,
+      "infer_p50_ms": 7.193,
+      "gpu": {
+        "w": 7.3,
+        "util": 0.0,
+        "pstate": "P8",
+        "mem_mib": 4158.0
+      },
+      "gpu_mean_w": 7.25,
+      "pstates": [
+        "P8"
+      ]
+    }
+  ],
+  "ondie_scoreboard": [
+    {
+      "name": "kws",
+      "cpu_ms": 0.8674,
+      "npu_wall_ms": 1.0904,
+      "npu_lag_ms": 0.8104,
+      "npu_ondie_ms": 0.28,
+      "gpu_wall_ms": 0.1312,
+      "gpu_pcie_ms": 0.0279,
+      "gpu_ondie_ms": 0.1126,
+      "ondie_winner": "gpu",
+      "wall_winner": "gpu",
+      "npu_ondie_vs_cpu": 3.1,
+      "npu_ondie_vs_gpu": 0.4
+    },
+    {
+      "name": "mnist",
+      "cpu_ms": 0.2539,
+      "npu_wall_ms": 1.5225,
+      "npu_lag_ms": 0.8685,
+      "npu_ondie_ms": 0.654,
+      "gpu_wall_ms": 0.1203,
+      "gpu_pcie_ms": 0.032,
+      "gpu_ondie_ms": 0.0996,
+      "ondie_winner": "gpu",
+      "wall_winner": "gpu",
+      "npu_ondie_vs_cpu": 0.39,
+      "npu_ondie_vs_gpu": 0.15
+    },
+    {
+      "name": "mobilenet",
+      "cpu_ms": 20.8989,
+      "npu_wall_ms": 22.4029,
+      "npu_lag_ms": 6.3778,
+      "npu_ondie_ms": 16.0251,
+      "gpu_wall_ms": 0.3238,
+      "gpu_pcie_ms": 0.0945,
+      "gpu_ondie_ms": 0.2303,
+      "ondie_winner": "gpu",
+      "wall_winner": "gpu",
+      "npu_ondie_vs_cpu": 1.3,
+      "npu_ondie_vs_gpu": 0.01
+    },
+    {
+      "name": "plant",
+      "cpu_ms": 49.1138,
+      "npu_wall_ms": 54.531,
+      "npu_lag_ms": 5.2677,
+      "npu_ondie_ms": 49.2633,
+      "gpu_wall_ms": 0.3164,
+      "gpu_pcie_ms": 0.0924,
+      "gpu_ondie_ms": 0.3693,
+      "ondie_winner": "gpu",
+      "wall_winner": "gpu",
+      "npu_ondie_vs_cpu": 1.0,
+      "npu_ondie_vs_gpu": 0.01
+    }
+  ],
+  "gpu_after": {
+    "w": 28.22,
+    "util": 0.0,
+    "pstate": "P2",
+    "mem_mib": 10338.0,
+    "pcie_gen": 4,
+    "pcie_width": 16
+  },
+  "ts_done": "2026-12-21T12:19:11-0500",
+  "fixups": {
+    "ts": "2026-12-21T12:19:38-0500",
+    "npu_kws_bulk": [
+      {
+        "batch": 1,
+        "n": 20,
+        "cls_per_s": 837.3,
+        "wall_ms_cls": 1.1943,
+        "silicon_ms_cls": 0.2798,
+        "lag_ms_cls": 0.9145,
+        "ondie_cls_per_s": 3574.5,
+        "gpu": {
+          "w": 7.14,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "batch": 8,
+        "n": 20,
+        "cls_per_s": 2394.7,
+        "wall_ms_cls": 0.4176,
+        "silicon_ms_cls": 0.2306,
+        "lag_ms_cls": 0.1869,
+        "ondie_cls_per_s": 4335.7,
+        "gpu": {
+          "w": 7.2,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "batch": 32,
+        "n": 20,
+        "cls_per_s": 2807.4,
+        "wall_ms_cls": 0.3562,
+        "silicon_ms_cls": 0.2229,
+        "lag_ms_cls": 0.1333,
+        "ondie_cls_per_s": 4485.9,
+        "gpu": {
+          "w": 7.19,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      },
+      {
+        "batch": 100,
+        "n": 12,
+        "cls_per_s": 2845.2,
+        "wall_ms_cls": 0.3515,
+        "silicon_ms_cls": 0.2189,
+        "lag_ms_cls": 0.1326,
+        "ondie_cls_per_s": 4568.4,
+        "gpu": {
+          "w": 7.17,
+          "util": 12.0,
+          "pstate": "P8",
+          "mem_mib": 337.0,
+          "pcie_gen": 1,
+          "pcie_width": 16
+        }
+      }
+    ],
+    "torch_same_graph": [
+      {
+        "name": "kws",
+        "torch_cpu_ms": 2.2013,
+        "gpu_kernel_ms": 0.4337,
+        "gpu_wall_ms": 0.5136,
+        "gpu": {
+          "w": 12.58,
+          "util": 2.0,
+          "pstate": "P2",
+          "mem_mib": 554.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "mobilenet",
+        "torch_cpu_ms": 2.257,
+        "gpu_kernel_ms": 0.3278,
+        "gpu_wall_ms": 0.4424,
+        "gpu": {
+          "w": 16.55,
+          "util": 2.0,
+          "pstate": "P2",
+          "mem_mib": 560.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      },
+      {
+        "name": "plant",
+        "torch_cpu_ms": 2.3032,
+        "gpu_kernel_ms": 0.3968,
+        "gpu_wall_ms": 0.5177,
+        "gpu": {
+          "w": 18.66,
+          "util": 2.0,
+          "pstate": "P2",
+          "mem_mib": 562.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      }
+    ],
+    "concert": {
+      "runs": [
+        {
+          "name": "kws",
+          "wall_ms": 1.1784,
+          "silicon_ms": 0.28,
+          "lag_ms": 0.8984,
+          "gpu": {
+            "w": 168.35,
+            "util": 99.0,
+            "pstate": "P2",
+            "mem_mib": 618.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        },
+        {
+          "name": "mobilenet",
+          "wall_ms": 21.9195,
+          "silicon_ms": 16.0259,
+          "lag_ms": 5.8936,
+          "gpu": {
+            "w": 107.74,
+            "util": 2.0,
+            "pstate": "P2",
+            "mem_mib": 618.0,
+            "pcie_gen": 4,
+            "pcie_width": 16
+          }
+        }
+      ],
+      "gpu_iters": 806
+    },
+    "live": [
+      {
+        "backend": "npu",
+        "hop_ms": 20,
+        "windows": 200,
+        "stream_s": 4.003,
+        "stream_hz": 49.97,
+        "need_hz": 50.0,
+        "misses": 1,
+        "infer_p50_ms": 9.283,
+        "gpu": {
+          "w": 28.42,
+          "util": 1.0,
+          "pstate": "P2",
+          "mem_mib": 10338.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        },
+        "silicon_ms": 0.2913,
+        "lag_ms": 8.9917,
+        "ondie_ms": 0.2913
+      },
+      {
+        "backend": "cpu",
+        "hop_ms": 20,
+        "windows": 200,
+        "stream_s": 3.993,
+        "stream_hz": 50.09,
+        "need_hz": 50.0,
+        "misses": 0,
+        "infer_p50_ms": 7.665,
+        "gpu": {
+          "w": 28.41,
+          "util": 0.0,
+          "pstate": "P2",
+          "mem_mib": 10338.0,
+          "pcie_gen": 4,
+          "pcie_width": 16
+        }
+      }
+    ],
+    "gpu_after": {
+      "w": 28.41,
+      "util": 0.0,
+      "pstate": "P2",
+      "mem_mib": 10338.0,
+      "pcie_gen": 4,
+      "pcie_width": 16
+    }
+  },
+  "live_p8": [
+    {
+      "backend": "npu",
+      "windows": 199,
+      "stream_hz": 49.99,
+      "misses": 1,
+      "infer_p50_ms": 9.697,
+      "gpu": {
+        "w": 7.5,
+        "util": 2.0,
+        "pstate": "P8",
+        "mem_mib": 4158.0
+      },
+      "gpu_mean_w": 7.4,
+      "pstates": [
+        "P8"
+      ],
+      "silicon_ms": 0.2913,
+      "lag_ms": 9.4057
+    },
+    {
+      "backend": "cpu",
+      "windows": 200,
+      "stream_hz": 49.71,
+      "misses": 0,
+      "infer_p50_ms": 7.193,
+      "gpu": {
+        "w": 7.3,
+        "util": 0.0,
+        "pstate": "P8",
+        "mem_mib": 4158.0
+      },
+      "gpu_mean_w": 7.25,
+      "pstates": [
+        "P8"
+      ]
+    }
+  ],
+  "concert_mobilenet_loaded": {
+    "n": 76,
+    "wall_ms": 26.8601,
+    "silicon_ms": 16.0272,
+    "lag_ms": 10.8329,
+    "gpu_mean_w": 122.83,
+    "gpu_mean_util": 59.5,
+    "pstates": [
+      "P2"
+    ],
+    "iters": 222,
+    "gpu_after": {
+      "w": 96.11,
+      "util": 23.0,
+      "pstate": "P2",
+      "mem_mib": 4565.0
+    }
+  },
+  "live_invalid_hop_spawn": [
+    {
+      "backend": "npu",
+      "hop_ms": 20,
+      "windows": 35,
+      "seconds": 4.02,
+      "stream_hz": 8.71,
+      "need_hz": 50.0,
+      "misses": 35,
+      "infer_p50_ms": 7.628,
+      "gpu": {
+        "w": 27.88,
+        "util": 0.0,
+        "pstate": "P2",
+        "mem_mib": 10338.0,
+        "pcie_gen": 4,
+        "pcie_width": 16
+      },
+      "silicon_ms": 0.2845,
+      "lag_ms": 7.3435
+    },
+    {
+      "backend": "cpu",
+      "hop_ms": 20,
+      "windows": 36,
+      "seconds": 4.095,
+      "stream_hz": 8.79,
+      "need_hz": 50.0,
+      "misses": 36,
+      "infer_p50_ms": 8.114,
+      "gpu": {
+        "w": 28.22,
+        "util": 0.0,
+        "pstate": "P2",
+        "mem_mib": 10338.0,
+        "pcie_gen": 4,
+        "pcie_width": 16
+      }
+    }
+  ],
+  "torch_same_graph": [
+    {
+      "name": "kws",
+      "torch_cpu_ms": 2.2013,
+      "gpu_kernel_ms": 0.4337,
+      "gpu_wall_ms": 0.5136,
+      "gpu": {
+        "w": 12.58,
+        "util": 2.0,
+        "pstate": "P2",
+        "mem_mib": 554.0,
+        "pcie_gen": 4,
+        "pcie_width": 16
+      }
+    },
+    {
+      "name": "mobilenet",
+      "torch_cpu_ms": 2.257,
+      "gpu_kernel_ms": 0.3278,
+      "gpu_wall_ms": 0.4424,
+      "gpu": {
+        "w": 16.55,
+        "util": 2.0,
+        "pstate": "P2",
+        "mem_mib": 560.0,
+        "pcie_gen": 4,
+        "pcie_width": 16
+      }
+    },
+    {
+      "name": "plant",
+      "torch_cpu_ms": 2.3032,
+      "gpu_kernel_ms": 0.3968,
+      "gpu_wall_ms": 0.5177,
+      "gpu": {
+        "w": 18.66,
+        "util": 2.0,
+        "pstate": "P2",
+        "mem_mib": 562.0,
+        "pcie_gen": 4,
+        "pcie_width": 16
+      }
+    }
+  ],
+  "summary": {
+    "equation": "NPU_ondie = inference_clk/300e6; lag = wall - NPU_ondie",
+    "kws_cpu_ms": 0.8674,
+    "kws_npu_wall_ms": 1.0904,
+    "kws_npu_ondie_ms": 0.28,
+    "kws_npu_lag_ms": 0.8104,
+    "kws_ondie_speedup_vs_cpu": 3.1,
+    "mobilenet_cpu_ms": 20.8989,
+    "mobilenet_npu_wall_ms": 22.4029,
+    "mobilenet_npu_ondie_ms": 16.0251,
+    "mobilenet_ondie_speedup_vs_cpu": 1.3,
+    "kws_stream_npu_wall_hz": 942.7,
+    "kws_stream_npu_ondie_hz": 3571.4,
+    "kws_stream_cpu_hz": 1290.4,
+    "mobilenet_stream_npu_wall_hz": 44.5,
+    "mobilenet_stream_npu_ondie_hz": 62.4,
+    "mobilenet_stream_cpu_hz": 55.4,
+    "live_npu_hz": 49.99,
+    "live_npu_gpu_w": 7.4,
+    "npu_power_w": 1.07
+  },
+  "ts_full": "2026-12-21T12:20:47-0500"
+}

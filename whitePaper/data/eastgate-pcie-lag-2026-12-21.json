@@ -1,0 +1,1806 @@
+{
+  "ts": "2026-12-21T12:04:10-0500",
+  "host": "eastGate i9-12900K + AKD1000 + RTX 4070",
+  "link": {
+    "npu_bdf": "0000:07:00.0",
+    "root_port": "0000:00:1d.0",
+    "path": "CPU DMI -> PCH root port 00:1d.0 -> AKD1000 07:00.0",
+    "current_speed": "5.0 GT/s PCIe",
+    "current_width": 1,
+    "max_speed": "5.0 GT/s PCIe",
+    "max_width": 2,
+    "aspm_device": "on",
+    "aspm_root": "auto",
+    "aspm_policy": "[default] performance powersave powersupersave",
+    "gen2_x1_MBps": 500.0,
+    "gen2_x2_MBps": 1000.0,
+    "clock_hz": 300000000,
+    "clock_mode": "Performance"
+  },
+  "gpu_before": {
+    "w": 6.88,
+    "util": 3.0,
+    "pstate": "P8",
+    "mem_mib": 4160.0
+  },
+  "models": [
+    {
+      "name": "ffn8",
+      "file": "ffn-hw-8x8x32-v1.fbz",
+      "input_shape": [
+        8,
+        8,
+        1
+      ],
+      "input_bytes": 64,
+      "output_shape": [
+        1,
+        1,
+        32
+      ],
+      "pcie_x1_us": 0.128,
+      "pcie_x2_us": 0.064,
+      "cpu_b1": {
+        "n": 60,
+        "wall_ms": 0.0235,
+        "wall_p50_ms": 0.0232,
+        "wall_p95_ms": 0.0239,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          32
+        ],
+        "gpu": {
+          "w": 6.98,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b1": {
+        "n": 60,
+        "wall_ms": 0.8118,
+        "wall_p50_ms": 0.7314,
+        "wall_p95_ms": 1.3936,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          32
+        ],
+        "gpu": {
+          "w": 7.06,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 8876,
+        "inference_frames": 1,
+        "program_clk": 35393,
+        "silicon_ms_batch": 0.0296,
+        "silicon_ms": 0.0296,
+        "overhead_ms_batch": 0.7822,
+        "overhead_ms": 0.7822,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b8": {
+        "n": 20,
+        "wall_ms": 0.0369,
+        "wall_p50_ms": 0.0345,
+        "wall_p95_ms": 0.043,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          32
+        ],
+        "gpu": {
+          "w": 7.11,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b8": {
+        "n": 20,
+        "wall_ms": 3.6806,
+        "wall_p50_ms": 3.5109,
+        "wall_p95_ms": 4.8896,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          32
+        ],
+        "gpu": {
+          "w": 7.1,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 71115,
+        "inference_frames": 8,
+        "program_clk": 35393,
+        "silicon_ms_batch": 0.237,
+        "silicon_ms": 0.0296,
+        "overhead_ms_batch": 3.4436,
+        "overhead_ms": 0.4304,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b32": {
+        "n": 20,
+        "wall_ms": 5.226,
+        "wall_p50_ms": 5.398,
+        "wall_p95_ms": 6.6474,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          32
+        ],
+        "gpu": {
+          "w": 7.09,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b32": {
+        "n": 20,
+        "wall_ms": 12.4021,
+        "wall_p50_ms": 12.168,
+        "wall_p95_ms": 14.953,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          32
+        ],
+        "gpu": {
+          "w": 7.37,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 284486,
+        "inference_frames": 32,
+        "program_clk": 35393,
+        "silicon_ms_batch": 0.9483,
+        "silicon_ms": 0.0296,
+        "overhead_ms_batch": 11.4538,
+        "overhead_ms": 0.3579,
+        "seq_backend": "BackendType.Hardware"
+      }
+    },
+    {
+      "name": "charlm",
+      "file": "charlm-conv-v1.fbz",
+      "input_shape": [
+        8,
+        28,
+        1
+      ],
+      "input_bytes": 224,
+      "output_shape": [
+        1,
+        1,
+        28
+      ],
+      "pcie_x1_us": 0.448,
+      "pcie_x2_us": 0.224,
+      "cpu_b1": {
+        "n": 60,
+        "wall_ms": 0.1169,
+        "wall_p50_ms": 0.1189,
+        "wall_p95_ms": 0.13,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          28
+        ],
+        "gpu": {
+          "w": 7.58,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b1": {
+        "n": 60,
+        "wall_ms": 1.3647,
+        "wall_p50_ms": 1.2475,
+        "wall_p95_ms": 1.8287,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          28
+        ],
+        "gpu": {
+          "w": 7.64,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 119048,
+        "inference_frames": 1,
+        "program_clk": 73023,
+        "silicon_ms_batch": 0.3968,
+        "silicon_ms": 0.3968,
+        "overhead_ms_batch": 0.9679,
+        "overhead_ms": 0.9679,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b8": {
+        "n": 20,
+        "wall_ms": 0.3495,
+        "wall_p50_ms": 0.2918,
+        "wall_p95_ms": 0.5808,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          28
+        ],
+        "gpu": {
+          "w": 7.82,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b8": {
+        "n": 20,
+        "wall_ms": 4.0804,
+        "wall_p50_ms": 3.9424,
+        "wall_p95_ms": 4.5618,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          28
+        ],
+        "gpu": {
+          "w": 7.95,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 891650,
+        "inference_frames": 8,
+        "program_clk": 73023,
+        "silicon_ms_batch": 2.9722,
+        "silicon_ms": 0.3715,
+        "overhead_ms_batch": 1.1082,
+        "overhead_ms": 0.1385,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b32": {
+        "n": 20,
+        "wall_ms": 5.7043,
+        "wall_p50_ms": 5.8046,
+        "wall_p95_ms": 6.0861,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          28
+        ],
+        "gpu": {
+          "w": 7.84,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b32": {
+        "n": 20,
+        "wall_ms": 13.0304,
+        "wall_p50_ms": 12.7716,
+        "wall_p95_ms": 14.1116,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          28
+        ],
+        "gpu": {
+          "w": 7.85,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 3541592,
+        "inference_frames": 32,
+        "program_clk": 73023,
+        "silicon_ms_batch": 11.8053,
+        "silicon_ms": 0.3689,
+        "overhead_ms_batch": 1.2251,
+        "overhead_ms": 0.0383,
+        "seq_backend": "BackendType.Hardware"
+      }
+    },
+    {
+      "name": "kws",
+      "file": "ds-cnn-kws-v1.fbz",
+      "input_shape": [
+        49,
+        10,
+        1
+      ],
+      "input_bytes": 490,
+      "output_shape": [
+        1,
+        1,
+        33
+      ],
+      "pcie_x1_us": 0.98,
+      "pcie_x2_us": 0.49,
+      "cpu_b1": {
+        "n": 60,
+        "wall_ms": 0.7764,
+        "wall_p50_ms": 0.7341,
+        "wall_p95_ms": 0.871,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          33
+        ],
+        "gpu": {
+          "w": 7.93,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b1": {
+        "n": 60,
+        "wall_ms": 1.1872,
+        "wall_p50_ms": 1.1265,
+        "wall_p95_ms": 1.6578,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          33
+        ],
+        "gpu": {
+          "w": 7.72,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 83933,
+        "inference_frames": 1,
+        "program_clk": 153354,
+        "silicon_ms_batch": 0.2798,
+        "silicon_ms": 0.2798,
+        "overhead_ms_batch": 0.9074,
+        "overhead_ms": 0.9074,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b8": {
+        "n": 20,
+        "wall_ms": 1.005,
+        "wall_p50_ms": 0.9971,
+        "wall_p95_ms": 1.1321,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          33
+        ],
+        "gpu": {
+          "w": 7.68,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b8": {
+        "n": 20,
+        "wall_ms": 3.5329,
+        "wall_p50_ms": 3.2417,
+        "wall_p95_ms": 4.2451,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          33
+        ],
+        "gpu": {
+          "w": 7.67,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 575573,
+        "inference_frames": 8,
+        "program_clk": 153354,
+        "silicon_ms_batch": 1.9186,
+        "silicon_ms": 0.2398,
+        "overhead_ms_batch": 1.6143,
+        "overhead_ms": 0.2018,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b32": {
+        "n": 20,
+        "wall_ms": 2.4331,
+        "wall_p50_ms": 2.4246,
+        "wall_p95_ms": 2.4779,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          33
+        ],
+        "gpu": {
+          "w": 7.52,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b32": {
+        "n": 20,
+        "wall_ms": 11.8823,
+        "wall_p50_ms": 11.7689,
+        "wall_p95_ms": 12.5651,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          33
+        ],
+        "gpu": {
+          "w": 7.28,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 2143265,
+        "inference_frames": 32,
+        "program_clk": 153354,
+        "silicon_ms_batch": 7.1442,
+        "silicon_ms": 0.2233,
+        "overhead_ms_batch": 4.7381,
+        "overhead_ms": 0.1481,
+        "seq_backend": "BackendType.Hardware"
+      }
+    },
+    {
+      "name": "mnist",
+      "file": "gxnor-mnist-v1.fbz",
+      "input_shape": [
+        28,
+        28,
+        1
+      ],
+      "input_bytes": 784,
+      "output_shape": [
+        1,
+        1,
+        10
+      ],
+      "pcie_x1_us": 1.568,
+      "pcie_x2_us": 0.784,
+      "cpu_b1": {
+        "n": 60,
+        "wall_ms": 0.2493,
+        "wall_p50_ms": 0.249,
+        "wall_p95_ms": 0.253,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          10
+        ],
+        "gpu": {
+          "w": 7.28,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b1": {
+        "n": 60,
+        "wall_ms": 1.5577,
+        "wall_p50_ms": 1.4991,
+        "wall_p95_ms": 1.9197,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          10
+        ],
+        "gpu": {
+          "w": 7.39,
+          "util": 28.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 196368,
+        "inference_frames": 1,
+        "program_clk": 129872,
+        "silicon_ms_batch": 0.6546,
+        "silicon_ms": 0.6546,
+        "overhead_ms_batch": 0.9031,
+        "overhead_ms": 0.9031,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b8": {
+        "n": 20,
+        "wall_ms": 0.5106,
+        "wall_p50_ms": 0.3077,
+        "wall_p95_ms": 1.4188,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          10
+        ],
+        "gpu": {
+          "w": 7.55,
+          "util": 28.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b8": {
+        "n": 20,
+        "wall_ms": 5.6205,
+        "wall_p50_ms": 5.464,
+        "wall_p95_ms": 6.0207,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          10
+        ],
+        "gpu": {
+          "w": 7.45,
+          "util": 28.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 1342047,
+        "inference_frames": 8,
+        "program_clk": 129872,
+        "silicon_ms_batch": 4.4735,
+        "silicon_ms": 0.5592,
+        "overhead_ms_batch": 1.147,
+        "overhead_ms": 0.1434,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b32": {
+        "n": 20,
+        "wall_ms": 0.8212,
+        "wall_p50_ms": 0.7266,
+        "wall_p95_ms": 1.2269,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          10
+        ],
+        "gpu": {
+          "w": 7.45,
+          "util": 28.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b32": {
+        "n": 20,
+        "wall_ms": 18.7604,
+        "wall_p50_ms": 18.5991,
+        "wall_p95_ms": 19.0879,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          10
+        ],
+        "gpu": {
+          "w": 7.32,
+          "util": 28.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 5275060,
+        "inference_frames": 32,
+        "program_clk": 129872,
+        "silicon_ms_batch": 17.5835,
+        "silicon_ms": 0.5495,
+        "overhead_ms_batch": 1.1769,
+        "overhead_ms": 0.0368,
+        "seq_backend": "BackendType.Hardware"
+      }
+    },
+    {
+      "name": "ffn16",
+      "file": "ffn-hw-distill-16x16x64-v1.fbz",
+      "input_shape": [
+        16,
+        16,
+        1
+      ],
+      "input_bytes": 256,
+      "output_shape": [
+        1,
+        1,
+        64
+      ],
+      "pcie_x1_us": 0.512,
+      "pcie_x2_us": 0.256,
+      "cpu_b1": {
+        "n": 60,
+        "wall_ms": 0.1703,
+        "wall_p50_ms": 0.1656,
+        "wall_p95_ms": 0.2228,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          64
+        ],
+        "gpu": {
+          "w": 7.38,
+          "util": 28.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b1": {
+        "n": 60,
+        "wall_ms": 1.3924,
+        "wall_p50_ms": 1.249,
+        "wall_p95_ms": 2.2623,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          64
+        ],
+        "gpu": {
+          "w": 7.25,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 71700,
+        "inference_frames": 1,
+        "program_clk": 27014,
+        "silicon_ms_batch": 0.239,
+        "silicon_ms": 0.239,
+        "overhead_ms_batch": 1.1534,
+        "overhead_ms": 1.1534,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b8": {
+        "n": 20,
+        "wall_ms": 0.1472,
+        "wall_p50_ms": 0.1606,
+        "wall_p95_ms": 0.1798,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          64
+        ],
+        "gpu": {
+          "w": 7.25,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b8": {
+        "n": 20,
+        "wall_ms": 4.3638,
+        "wall_p50_ms": 3.8619,
+        "wall_p95_ms": 6.3069,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          64
+        ],
+        "gpu": {
+          "w": 7.2,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 544739,
+        "inference_frames": 8,
+        "program_clk": 27014,
+        "silicon_ms_batch": 1.8158,
+        "silicon_ms": 0.227,
+        "overhead_ms_batch": 2.548,
+        "overhead_ms": 0.3185,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b32": {
+        "n": 20,
+        "wall_ms": 0.3051,
+        "wall_p50_ms": 0.1993,
+        "wall_p95_ms": 1.0565,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          64
+        ],
+        "gpu": {
+          "w": 7.15,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b32": {
+        "n": 20,
+        "wall_ms": 12.5583,
+        "wall_p50_ms": 11.9399,
+        "wall_p95_ms": 15.1,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          64
+        ],
+        "gpu": {
+          "w": 7.17,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 2155660,
+        "inference_frames": 32,
+        "program_clk": 27014,
+        "silicon_ms_batch": 7.1855,
+        "silicon_ms": 0.2245,
+        "overhead_ms_batch": 5.3728,
+        "overhead_ms": 0.1679,
+        "seq_backend": "BackendType.Hardware"
+      }
+    },
+    {
+      "name": "ffn64",
+      "file": "ffn-hw-64x64x256-v1.fbz",
+      "input_shape": [
+        64,
+        64,
+        1
+      ],
+      "input_bytes": 4096,
+      "output_shape": [
+        1,
+        1,
+        256
+      ],
+      "pcie_x1_us": 8.192,
+      "pcie_x2_us": 4.096,
+      "cpu_b1": {
+        "n": 60,
+        "wall_ms": 0.361,
+        "wall_p50_ms": 0.3633,
+        "wall_p95_ms": 0.376,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          256
+        ],
+        "gpu": {
+          "w": 7.17,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b1": {
+        "n": 60,
+        "wall_ms": 7.7107,
+        "wall_p50_ms": 7.6388,
+        "wall_p95_ms": 8.1094,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          256
+        ],
+        "gpu": {
+          "w": 7.07,
+          "util": 6.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 1961537,
+        "inference_frames": 1,
+        "program_clk": 33547,
+        "silicon_ms_batch": 6.5385,
+        "silicon_ms": 6.5385,
+        "overhead_ms_batch": 1.1722,
+        "overhead_ms": 1.1722,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b8": {
+        "n": 20,
+        "wall_ms": 0.5416,
+        "wall_p50_ms": 0.5558,
+        "wall_p95_ms": 0.593,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          256
+        ],
+        "gpu": {
+          "w": 7.07,
+          "util": 6.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b8": {
+        "n": 20,
+        "wall_ms": 52.8696,
+        "wall_p50_ms": 52.804,
+        "wall_p95_ms": 53.2951,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          256
+        ],
+        "gpu": {
+          "w": 6.95,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 15436482,
+        "inference_frames": 8,
+        "program_clk": 33547,
+        "silicon_ms_batch": 51.4549,
+        "silicon_ms": 6.4319,
+        "overhead_ms_batch": 1.4147,
+        "overhead_ms": 0.1768,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b32": {
+        "n": 20,
+        "wall_ms": 5.46,
+        "wall_p50_ms": 5.5961,
+        "wall_p95_ms": 6.0186,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          256
+        ],
+        "gpu": {
+          "w": 6.99,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b32": {
+        "n": 20,
+        "wall_ms": 207.3251,
+        "wall_p50_ms": 207.1275,
+        "wall_p95_ms": 207.9072,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          256
+        ],
+        "gpu": {
+          "w": 6.89,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 61569220,
+        "inference_frames": 32,
+        "program_clk": 33547,
+        "silicon_ms_batch": 205.2307,
+        "silicon_ms": 6.4135,
+        "overhead_ms_batch": 2.0944,
+        "overhead_ms": 0.0654,
+        "seq_backend": "BackendType.Hardware"
+      }
+    },
+    {
+      "name": "mobilenet",
+      "file": "mobilenet-imagenet-a025-v1.fbz",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "input_bytes": 150528,
+      "output_shape": [
+        1,
+        1,
+        1000
+      ],
+      "pcie_x1_us": 301.056,
+      "pcie_x2_us": 150.528,
+      "cpu_b1": {
+        "n": 20,
+        "wall_ms": 17.8931,
+        "wall_p50_ms": 17.404,
+        "wall_p95_ms": 20.2275,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          1000
+        ],
+        "gpu": {
+          "w": 6.98,
+          "util": 2.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b1": {
+        "n": 20,
+        "wall_ms": 21.4436,
+        "wall_p50_ms": 21.3054,
+        "wall_p95_ms": 22.0188,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          1000
+        ],
+        "gpu": {
+          "w": 6.93,
+          "util": 2.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 4808349,
+        "inference_frames": 1,
+        "program_clk": 504418,
+        "silicon_ms_batch": 16.0278,
+        "silicon_ms": 16.0278,
+        "overhead_ms_batch": 5.4158,
+        "overhead_ms": 5.4158,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b8": {
+        "n": 8,
+        "wall_ms": 22.7596,
+        "wall_p50_ms": 22.3459,
+        "wall_p95_ms": 24.5093,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          1000
+        ],
+        "gpu": {
+          "w": 6.88,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b8": {
+        "n": 8,
+        "wall_ms": 80.1205,
+        "wall_p50_ms": 67.9231,
+        "wall_p95_ms": 121.9331,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          1000
+        ],
+        "gpu": {
+          "w": 7.03,
+          "util": 2.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 17772224,
+        "inference_frames": 8,
+        "program_clk": 504418,
+        "silicon_ms_batch": 59.2407,
+        "silicon_ms": 7.4051,
+        "overhead_ms_batch": 20.8798,
+        "overhead_ms": 2.61,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b32": {
+        "n": 8,
+        "wall_ms": 72.8768,
+        "wall_p50_ms": 72.7473,
+        "wall_p95_ms": 80.1413,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          1000
+        ],
+        "gpu": {
+          "w": 6.98,
+          "util": 5.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b32": {
+        "n": 8,
+        "wall_ms": 225.5277,
+        "wall_p50_ms": 217.4976,
+        "wall_p95_ms": 258.4204,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          1000
+        ],
+        "gpu": {
+          "w": 6.71,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 61440578,
+        "inference_frames": 32,
+        "program_clk": 504418,
+        "silicon_ms_batch": 204.8019,
+        "silicon_ms": 6.4001,
+        "overhead_ms_batch": 20.7258,
+        "overhead_ms": 0.6477,
+        "seq_backend": "BackendType.Hardware"
+      }
+    },
+    {
+      "name": "plant",
+      "file": "akidanet-plantvillage-v1.fbz",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "input_bytes": 150528,
+      "output_shape": [
+        1,
+        1,
+        38
+      ],
+      "pcie_x1_us": 301.056,
+      "pcie_x2_us": 150.528,
+      "cpu_b1": {
+        "n": 20,
+        "wall_ms": 48.2123,
+        "wall_p50_ms": 46.8988,
+        "wall_p95_ms": 53.9961,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          38
+        ],
+        "gpu": {
+          "w": 6.84,
+          "util": 0.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b1": {
+        "n": 20,
+        "wall_ms": 54.954,
+        "wall_p50_ms": 54.707,
+        "wall_p95_ms": 56.1625,
+        "cls": 1,
+        "out_shape": [
+          1,
+          1,
+          1,
+          38
+        ],
+        "gpu": {
+          "w": 6.74,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 14779370,
+        "inference_frames": 1,
+        "program_clk": 1007594,
+        "silicon_ms_batch": 49.2646,
+        "silicon_ms": 49.2646,
+        "overhead_ms_batch": 5.6894,
+        "overhead_ms": 5.6894,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b8": {
+        "n": 8,
+        "wall_ms": 60.9404,
+        "wall_p50_ms": 57.6701,
+        "wall_p95_ms": 68.5198,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          38
+        ],
+        "gpu": {
+          "w": 6.82,
+          "util": 6.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b8": {
+        "n": 8,
+        "wall_ms": 153.5157,
+        "wall_p50_ms": 153.0265,
+        "wall_p95_ms": 154.8821,
+        "cls": 8,
+        "out_shape": [
+          8,
+          1,
+          1,
+          38
+        ],
+        "gpu": {
+          "w": 6.83,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 43880317,
+        "inference_frames": 8,
+        "program_clk": 1007594,
+        "silicon_ms_batch": 146.2677,
+        "silicon_ms": 18.2835,
+        "overhead_ms_batch": 7.248,
+        "overhead_ms": 0.906,
+        "seq_backend": "BackendType.Hardware"
+      },
+      "cpu_b32": {
+        "n": 8,
+        "wall_ms": 171.376,
+        "wall_p50_ms": 168.8362,
+        "wall_p95_ms": 184.155,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          38
+        ],
+        "gpu": {
+          "w": 7.14,
+          "util": 1.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        }
+      },
+      "npu_b32": {
+        "n": 8,
+        "wall_ms": 491.2793,
+        "wall_p50_ms": 490.1326,
+        "wall_p95_ms": 496.5123,
+        "cls": 32,
+        "out_shape": [
+          32,
+          1,
+          1,
+          38
+        ],
+        "gpu": {
+          "w": 6.97,
+          "util": 3.0,
+          "pstate": "P8",
+          "mem_mib": 4160.0
+        },
+        "inference_clk": 143510475,
+        "inference_frames": 32,
+        "program_clk": 1007594,
+        "silicon_ms_batch": 478.3682,
+        "silicon_ms": 14.949,
+        "overhead_ms_batch": 12.9111,
+        "overhead_ms": 0.4035,
+        "seq_backend": "BackendType.Hardware"
+      }
+    }
+  ],
+  "clock_proof": [
+    {
+      "model": "kws",
+      "mode": "Performance",
+      "hz": 300000000,
+      "wall_ms": 2.4941,
+      "inference_clk": 84084,
+      "silicon_ms": 0.2803,
+      "overhead_ms": 2.2138
+    },
+    {
+      "model": "kws",
+      "mode": "Economy",
+      "hz": 100000000,
+      "wall_ms": 1.5513,
+      "inference_clk": 83936,
+      "silicon_ms": 0.8394,
+      "overhead_ms": 0.7119
+    },
+    {
+      "model": "kws",
+      "mode": "Performance",
+      "hz": 300000000,
+      "wall_ms": 0.9713,
+      "inference_clk": 84002,
+      "silicon_ms": 0.28,
+      "overhead_ms": 0.6913
+    },
+    {
+      "model": "plant",
+      "mode": "Performance",
+      "hz": 300000000,
+      "wall_ms": 54.7944,
+      "inference_clk": 14778788,
+      "silicon_ms": 49.2626,
+      "overhead_ms": 5.5318
+    },
+    {
+      "model": "plant",
+      "mode": "Economy",
+      "hz": 100000000,
+      "wall_ms": 152.6693,
+      "inference_clk": 14747746,
+      "silicon_ms": 147.4775,
+      "overhead_ms": 5.1919
+    },
+    {
+      "model": "plant",
+      "mode": "Performance",
+      "hz": 300000000,
+      "wall_ms": 55.4917,
+      "inference_clk": 14779339,
+      "silicon_ms": 49.2645,
+      "overhead_ms": 6.2272
+    }
+  ],
+  "power": {
+    "idle_events": null,
+    "kws": {
+      "n": 1713,
+      "seconds": 2.0,
+      "events": {
+        "n": 100,
+        "mW_min": 739.0,
+        "mW_avg": 978.3,
+        "mW_max": 1345.0,
+        "V_avg": 0.9,
+        "mA_avg": 1087.7
+      },
+      "gpu": {
+        "w": 6.97,
+        "util": 0.0,
+        "pstate": "P8",
+        "mem_mib": 4160.0
+      }
+    },
+    "mobilenet": {
+      "n": 99,
+      "seconds": 2.217,
+      "events": {
+        "n": 100,
+        "mW_min": 775.0,
+        "mW_avg": 919.7,
+        "mW_max": 1005.0,
+        "V_avg": 0.9,
+        "mA_avg": 1022.1
+      },
+      "gpu": {
+        "w": 7.28,
+        "util": 5.0,
+        "pstate": "P8",
+        "mem_mib": 4160.0
+      }
+    },
+    "plant": {
+      "n": 44,
+      "seconds": 2.449,
+      "events": {
+        "n": 100,
+        "mW_min": 870.0,
+        "mW_avg": 973.7,
+        "mW_max": 1012.0,
+        "V_avg": 0.9,
+        "mA_avg": 1082.3
+      },
+      "gpu": {
+        "w": 7.05,
+        "util": 1.0,
+        "pstate": "P8",
+        "mem_mib": 4160.0
+      }
+    }
+  },
+  "concurrent": {
+    "gpu_during_start": {
+      "w": 92.18,
+      "util": 87.0,
+      "pstate": "P2",
+      "mem_mib": 4160.0
+    },
+    "kws": {
+      "n": 80,
+      "wall_ms": 1.0431,
+      "wall_p50_ms": 0.9881,
+      "wall_p95_ms": 1.3829,
+      "cls": 1,
+      "out_shape": [
+        1,
+        1,
+        1,
+        33
+      ],
+      "gpu": {
+        "w": 122.31,
+        "util": 87.0,
+        "pstate": "P2",
+        "mem_mib": 4160.0
+      },
+      "inference_clk": 84002,
+      "inference_frames": 1,
+      "program_clk": 153113,
+      "silicon_ms_batch": 0.28,
+      "silicon_ms": 0.28,
+      "overhead_ms_batch": 0.7631,
+      "overhead_ms": 0.7631,
+      "seq_backend": "BackendType.Hardware"
+    },
+    "mobilenet": {
+      "n": 20,
+      "wall_ms": 21.656,
+      "wall_p50_ms": 21.5213,
+      "wall_p95_ms": 22.3457,
+      "cls": 1,
+      "out_shape": [
+        1,
+        1,
+        1,
+        1000
+      ],
+      "gpu": {
+        "w": 147.58,
+        "util": 1.0,
+        "pstate": "P2",
+        "mem_mib": 4160.0
+      },
+      "inference_clk": 4808292,
+      "inference_frames": 1,
+      "program_clk": 504291,
+      "silicon_ms_batch": 16.0276,
+      "silicon_ms": 16.0276,
+      "overhead_ms_batch": 5.6284,
+      "overhead_ms": 5.6284,
+      "seq_backend": "BackendType.Hardware"
+    },
+    "ollama": {
+      "gens": 3
+    },
+    "gpu_after": {
+      "w": 147.57,
+      "util": 1.0,
+      "pstate": "P2",
+      "mem_mib": 4160.0
+    }
+  },
+  "fits": {
+    "overhead_ms": {
+      "fixed_ms": 0.9505,
+      "ms_per_byte": 3.058080963601914e-05,
+      "effective_MBps": 32.7,
+      "note": "overhead = wall - silicon; silicon = inference_clk / 300 MHz"
+    }
+  },
+  "host_copy": [
+    {
+      "name": "kws",
+      "bytes": 490,
+      "copy_us": 0.195
+    },
+    {
+      "name": "img",
+      "bytes": 150528,
+      "copy_us": 3.18
+    },
+    {
+      "name": "img8",
+      "bytes": 1204224,
+      "copy_us": 31.894
+    }
+  ],
+  "gpu_after": {
+    "w": 147.57,
+    "util": 98.0,
+    "pstate": "P2",
+    "mem_mib": 4160.0
+  },
+  "ts_done": "2026-12-21T12:04:54-0500",
+  "cpu_util": [
+    {
+      "name": "kws",
+      "backend": "cpu",
+      "n": 1403,
+      "wall_ms": 0.856,
+      "cpu_pct_one_core": 99.9,
+      "gpu": {
+        "w": 7.19,
+        "util": 1.0,
+        "pstate": "P8",
+        "mem_mib": 4160.0
+      }
+    },
+    {
+      "name": "kws",
+      "backend": "npu",
+      "n": 1071,
+      "wall_ms": 1.121,
+      "cpu_pct_one_core": 55.0,
+      "gpu": {
+        "w": 7.26,
+        "util": 1.0,
+        "pstate": "P8",
+        "mem_mib": 4160.0
+      }
+    },
+    {
+      "name": "mobilenet",
+      "backend": "cpu",
+      "n": 68,
+      "wall_ms": 17.679,
+      "cpu_pct_one_core": 99.8,
+      "gpu": {
+        "w": 7.26,
+        "util": 1.0,
+        "pstate": "P8",
+        "mem_mib": 4160.0
+      }
+    },
+    {
+      "name": "mobilenet",
+      "backend": "npu",
+      "n": 57,
+      "wall_ms": 21.301,
+      "cpu_pct_one_core": 42.0,
+      "gpu": {
+        "w": 6.98,
+        "util": 1.0,
+        "pstate": "P8",
+        "mem_mib": 4160.0
+      }
+    },
+    {
+      "name": "plant",
+      "backend": "cpu",
+      "n": 25,
+      "wall_ms": 48.149,
+      "cpu_pct_one_core": 100.5,
+      "gpu": {
+        "w": 7.01,
+        "util": 0.0,
+        "pstate": "P8",
+        "mem_mib": 4160.0
+      }
+    },
+    {
+      "name": "plant",
+      "backend": "npu",
+      "n": 22,
+      "wall_ms": 54.701,
+      "cpu_pct_one_core": 44.0,
+      "gpu": {
+        "w": 7.2,
+        "util": 1.0,
+        "pstate": "P8",
+        "mem_mib": 4160.0
+      }
+    }
+  ],
+  "gpu_bench": {
+    "gpus": [
+      "/physical_device:GPU:0"
+    ],
+    "gpu_before": {
+      "w": 7.1,
+      "util": 0.0,
+      "pstate": "P8",
+      "mem_mib": 4160.0
+    },
+    "runs": [
+      {
+        "name": "kws",
+        "batch": 1,
+        "wall_ms_batch": 30.306,
+        "wall_ms_cls": 30.306,
+        "cls_per_s": 33.0,
+        "gpu": {
+          "w": 28.85,
+          "util": 1.0,
+          "pstate": "P2",
+          "mem_mib": 10353.0
+        }
+      },
+      {
+        "name": "kws",
+        "batch": 8,
+        "wall_ms_batch": 29.751,
+        "wall_ms_cls": 3.719,
+        "cls_per_s": 268.9,
+        "gpu": {
+          "w": 29.05,
+          "util": 1.0,
+          "pstate": "P2",
+          "mem_mib": 10353.0
+        }
+      },
+      {
+        "name": "kws",
+        "batch": 32,
+        "wall_ms_batch": 28.989,
+        "wall_ms_cls": 0.906,
+        "cls_per_s": 1103.9,
+        "gpu": {
+          "w": 29.52,
+          "util": 2.0,
+          "pstate": "P2",
+          "mem_mib": 10353.0
+        }
+      },
+      {
+        "name": "mobilenet",
+        "batch": 1,
+        "wall_ms_batch": 30.793,
+        "wall_ms_cls": 30.793,
+        "cls_per_s": 32.5,
+        "gpu": {
+          "w": 28.89,
+          "util": 1.0,
+          "pstate": "P2",
+          "mem_mib": 10353.0
+        }
+      },
+      {
+        "name": "mobilenet",
+        "batch": 8,
+        "wall_ms_batch": 35.209,
+        "wall_ms_cls": 4.401,
+        "cls_per_s": 227.2,
+        "gpu": {
+          "w": 29.68,
+          "util": 4.0,
+          "pstate": "P2",
+          "mem_mib": 10353.0
+        }
+      },
+      {
+        "name": "mobilenet",
+        "batch": 32,
+        "wall_ms_batch": 44.543,
+        "wall_ms_cls": 1.392,
+        "cls_per_s": 718.4,
+        "gpu": {
+          "w": 33.53,
+          "util": 19.0,
+          "pstate": "P2",
+          "mem_mib": 10353.0
+        }
+      }
+    ],
+    "gpu_after": {
+      "w": 33.53,
+      "util": 19.0,
+      "pstate": "P2",
+      "mem_mib": 10353.0
+    }
+  },
+  "derived": {
+    "equation": "T_wall = inference_clk/300e6 + T_lag; T_lag = T_wall - T_silicon",
+    "pcie_ideal": "T_ideal_us = (in_bytes + out_bytes) / 500 MB/s on Gen2 x1",
+    "tiny_fixed_lag_ms": 0.9,
+    "vision_lag_ms": 5.5,
+    "vision_effective_MBps": 33.3,
+    "vision_link_efficiency": 0.067,
+    "clock_proof_plant_delta_wall_ms": 97.875,
+    "clock_proof_plant_delta_silicon_ms": 98.215,
+    "rows": [
+      {
+        "name": "ffn8",
+        "input_bytes": 64,
+        "output_bytes_f32": 128,
+        "pcie_ideal_us": 0.384,
+        "lag_us": 782.2,
+        "lag_over_ideal": 2037.0,
+        "silicon_ms": 0.0296,
+        "cpu_ms": 0.0235,
+        "npu_wall_ms": 0.8118,
+        "silicon_beats_cpu": false,
+        "npu_b32_ms_cls": 0.3876,
+        "cpu_b32_ms_cls": 0.1633,
+        "npu_b32_lag_ms_cls": 0.3579
+      },
+      {
+        "name": "charlm",
+        "input_bytes": 224,
+        "output_bytes_f32": 112,
+        "pcie_ideal_us": 0.672,
+        "lag_us": 967.9,
+        "lag_over_ideal": 1440.3,
+        "silicon_ms": 0.3968,
+        "cpu_ms": 0.1169,
+        "npu_wall_ms": 1.3647,
+        "silicon_beats_cpu": false,
+        "npu_b32_ms_cls": 0.4072,
+        "cpu_b32_ms_cls": 0.1783,
+        "npu_b32_lag_ms_cls": 0.0383
+      },
+      {
+        "name": "kws",
+        "input_bytes": 490,
+        "output_bytes_f32": 132,
+        "pcie_ideal_us": 1.244,
+        "lag_us": 907.4,
+        "lag_over_ideal": 729.4,
+        "silicon_ms": 0.2798,
+        "cpu_ms": 0.7764,
+        "npu_wall_ms": 1.1872,
+        "silicon_beats_cpu": true,
+        "npu_b32_ms_cls": 0.3713,
+        "cpu_b32_ms_cls": 0.076,
+        "npu_b32_lag_ms_cls": 0.1481
+      },
+      {
+        "name": "mnist",
+        "input_bytes": 784,
+        "output_bytes_f32": 40,
+        "pcie_ideal_us": 1.648,
+        "lag_us": 903.1,
+        "lag_over_ideal": 548.0,
+        "silicon_ms": 0.6546,
+        "cpu_ms": 0.2493,
+        "npu_wall_ms": 1.5577,
+        "silicon_beats_cpu": false,
+        "npu_b32_ms_cls": 0.5863,
+        "cpu_b32_ms_cls": 0.0257,
+        "npu_b32_lag_ms_cls": 0.0368
+      },
+      {
+        "name": "ffn16",
+        "input_bytes": 256,
+        "output_bytes_f32": 256,
+        "pcie_ideal_us": 1.024,
+        "lag_us": 1153.4,
+        "lag_over_ideal": 1126.4,
+        "silicon_ms": 0.239,
+        "cpu_ms": 0.1703,
+        "npu_wall_ms": 1.3924,
+        "silicon_beats_cpu": false,
+        "npu_b32_ms_cls": 0.3924,
+        "cpu_b32_ms_cls": 0.0095,
+        "npu_b32_lag_ms_cls": 0.1679
+      },
+      {
+        "name": "ffn64",
+        "input_bytes": 4096,
+        "output_bytes_f32": 1024,
+        "pcie_ideal_us": 10.24,
+        "lag_us": 1172.2,
+        "lag_over_ideal": 114.5,
+        "silicon_ms": 6.5385,
+        "cpu_ms": 0.361,
+        "npu_wall_ms": 7.7107,
+        "silicon_beats_cpu": false,
+        "npu_b32_ms_cls": 6.4789,
+        "cpu_b32_ms_cls": 0.1706,
+        "npu_b32_lag_ms_cls": 0.0654
+      },
+      {
+        "name": "mobilenet",
+        "input_bytes": 150528,
+        "output_bytes_f32": 4000,
+        "pcie_ideal_us": 309.056,
+        "lag_us": 5415.8,
+        "lag_over_ideal": 17.5,
+        "silicon_ms": 16.0278,
+        "cpu_ms": 17.8931,
+        "npu_wall_ms": 21.4436,
+        "silicon_beats_cpu": true,
+        "npu_b32_ms_cls": 7.0477,
+        "cpu_b32_ms_cls": 2.2774,
+        "npu_b32_lag_ms_cls": 0.6477
+      },
+      {
+        "name": "plant",
+        "input_bytes": 150528,
+        "output_bytes_f32": 152,
+        "pcie_ideal_us": 301.36,
+        "lag_us": 5689.4,
+        "lag_over_ideal": 18.9,
+        "silicon_ms": 49.2646,
+        "cpu_ms": 48.2123,
+        "npu_wall_ms": 54.954,
+        "silicon_beats_cpu": false,
+        "npu_b32_ms_cls": 15.3525,
+        "cpu_b32_ms_cls": 5.3555,
+        "npu_b32_lag_ms_cls": 0.4035
+      }
+    ]
+  },
+  "energy_mJ": {
+    "kws_npu": 1.161,
+    "kws_gpu_b1": 874.328,
+    "mobilenet_npu": 19.722,
+    "mobilenet_gpu_b1": 889.61,
+    "mobilenet_gpu_b32_cls": 46.674,
+    "npu_power_W": {
+      "kws": 0.978,
+      "mobilenet": 0.92,
+      "plant": 0.974
+    }
+  },
+  "ts_full": "2026-12-21T12:06:06-0500"
+}

@@ -75,6 +75,7 @@ module required — and published it as this repository.
 |----------|-------------|
 | [`TECHNICAL_BRIEF.md`](TECHNICAL_BRIEF.md) | Full technical findings: production results, 10 SDK discoveries, AKD1500 analysis, roadmap, Phase D/E driver story |
 | [`BENCHMARK_DATASHEET.md`](BENCHMARK_DATASHEET.md) | Raw numbers: latency, throughput, power, precision parity, production (Exp 022) |
+| [`SILICON_COMPARISON.md`](SILICON_COMPARISON.md) | 21 Dec 2026 eastGate silicon comparison: CPU controller, PCIe lag stripped, NPU on-die vs i9 and RTX 4070 |
 | `../../docs/BEYOND_SDK.md` | 10 hardware discoveries with methodology and reference values |
 | `../../docs/HARDWARE.md` | NP mesh architecture, BAR layout, register map deep-dive |
 

@@ -1,6 +1,7 @@
 # What If an NPU Were Part of a GPU Die?
 
 **Date:** 2026-04-30
+**Measured follow-on:** 2026-12-21 — see [`SILICON_COMPARISON.md`](SILICON_COMPARISON.md)
 **Context:** rustChip + coralReef (ecoPrimals infra)
 
 ## The Question
@@ -107,6 +108,28 @@ not compute. With on-die integration:
 
 The NP mesh itself is fast (sub-microsecond for small models).
 Almost all measured latency today is data movement.
+
+### 1b. Measured on eastGate, 21 December 2026
+
+The April table used a 500 ns PCIe estimate and the February rustChip
+VFIO 54 µs ESN row. The December rerun kept the i9 as controller and
+scored the NPU by `inference_clk / 300 MHz`, which is the on-die seat.
+
+| Graph | CPU ms | NPU wall ms | NPU on-die ms | Lag ms |
+|-------|-------:|------------:|--------------:|-------:|
+| DS-CNN KWS | 0.867 | 1.090 | **0.280** | 0.810 |
+| MobileNet | 20.90 | 22.40 | **16.03** | 6.38 |
+| PlantVillage | 49.11 | 54.53 | 49.26 | 5.27 |
+
+KWS stream: CPU 1290/s, NPU wall 943/s, NPU on-die **3571/s**.
+MobileNet stream: CPU 55.4/s, NPU wall 44.5/s, NPU on-die **62.4/s**.
+Tiny-frame lag is **~0.81 ms**, not 500 ns, on the Python Akida path.
+224×224 lag is **~5.5 ms**. Clock proof: 300 → 100 MHz moved PlantVillage
+silicon **+98.2 ms** and left lag near 5.5 ms.
+
+On-die seating flips KWS and MobileNet to the NPU against the i9 Akida
+path. The 4070 torch kernels stay in the 0.3–0.4 ms class. Full tables:
+[`SILICON_COMPARISON.md`](SILICON_COMPARISON.md).
 
 ### 2. Ensemble Becomes Free
 
