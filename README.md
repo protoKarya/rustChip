@@ -1,6 +1,6 @@
 # rustChip — Pure Rust Neuromorphic Inference
 
-**Date:** October 20, 2026
+**Date:** December 21, 2026
 **License:** AGPL-3.0-or-later (scyBorg triple)
 **MSRV:** Rust 2024 edition
 **Status:** 376 tests passing | 28-model zoo | 5 crates | AKD1000/AKD1500/AKD2500/Pico chip models | pure Rust conversion pipeline | guideStone validated | Phase D sovereign driver | glowplug VFIO lifecycle | HW/SW backends | 5 science demos | CI enabled | **membrane immunity gate exploration active**
@@ -10,6 +10,42 @@ No Python. No C++ SDK. No MetaTF. No kernel module required.
 Forked from [Brainchip-Inc/akida_dw_edma](https://github.com/Brainchip-Inc/akida_dw_edma).
 C kernel module → deprecated (see [docs/DEPRECATED.md](docs/DEPRECATED.md)).
 All active development is in the crates and directories below.
+
+---
+
+## Latest measured silicon — eastGate, 21 December 2026
+
+CPU controller. AKD1000 on chipset PCIe Gen2 x1. NPU scored on its own
+clocks so the comparison is silicon against silicon.
+
+```
+T_silicon = inference_clk / 300 MHz
+T_lag     = T_wall - T_silicon
+T_ondie   = T_silicon
+```
+
+| Model | CPU ms | NPU wall ms | Lag ms | NPU on-die ms |
+|-------|-------:|------------:|-------:|--------------:|
+| DS-CNN KWS | 0.867 | 1.090 | 0.810 | **0.280** |
+| MNIST | **0.254** | 1.523 | 0.869 | 0.654 |
+| MobileNet | 20.90 | 22.40 | 6.38 | **16.03** |
+| PlantVillage | 49.11 | 54.53 | 5.27 | 49.26 |
+
+On the seated card, wall time loses to the i9. With lag stripped, KWS is
+**3.1×** the i9 Akida path and MobileNet is **1.3×**. Live 20 ms KWS ear:
+**49.99 Hz**, RTX 4070 asleep at **7.4 W P8**. Tiny-frame lag **~0.81 ms**.
+224×224 lag **~5.5 ms**.
+
+These are AKD1000 numbers on Python Akida 2.19.1. Classify power
+**1.00–1.07 W** is card-rail telemetry, idle not subtracted. February
+rustChip VFIO **54 µs / 1.4 µJ** rows are a different ESN model and a
+different driver stack — keep them separate.
+
+Start here:
+- [`whitePaper/outreach/akida/SILICON_COMPARISON.md`](whitePaper/outreach/akida/SILICON_COMPARISON.md) — BrainChip brief
+- [`whitePaper/explorations/SILICON_COMPARISON.md`](whitePaper/explorations/SILICON_COMPARISON.md) — full comparison
+- [`whitePaper/data/README.md`](whitePaper/data/README.md) — plates
+- [`whitePaper/data/eastgate-silicon-summary-2026-12-21.json`](whitePaper/data/eastgate-silicon-summary-2026-12-21.json) — compact numbers
 
 ---
 
