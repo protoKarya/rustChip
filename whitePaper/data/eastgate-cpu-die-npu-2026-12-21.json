@@ -1,0 +1,15 @@
+{
+  "ts": "2026-12-21T19:45:00-05:00",
+  "published": true,
+  "host": "eastGate i9-12900K",
+  "npu": "Akida model sequence backend=Software, unmapped, no hardware device",
+  "pcores": "logical 0,2,4,6,8,10,12,14",
+  "ecores": "logical 16-23",
+  "one_pcore_ms": {"kws": 0.8469, "mnist": 0.2761, "mobilenet": 17.7783, "plant": 48.9430},
+  "eight_pcore_mean_ms": {"kws": 0.899, "mnist": 0.337, "mobilenet": 20.869, "plant": 52.383},
+  "one_ecore_kws_ms": 1.2694,
+  "eight_ecore_kws_mean_ms": 1.226,
+  "whole_die_kws_together": {"p_ms": 1.212, "e_ms": 1.930, "die_fps": 10743.7},
+  "akida_ondie_ms": {"kws": 0.280, "mnist": 0.652, "mobilenet": 16.02, "plant": 49.26},
+  "note": "Per-core times are steady predict loops after warmup. Zeros differed from a 255 frame. Output widths 33, 10, 1000, 38."
+}

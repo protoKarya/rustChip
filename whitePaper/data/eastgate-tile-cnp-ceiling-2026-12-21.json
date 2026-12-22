@@ -1,0 +1,34 @@
+{
+  "ts": "2026-12-21T19:40:00-05:00",
+  "published": true,
+  "device": "eastGate AKD1000 v1",
+  "clock_hz": 300000000,
+  "recipe": "v1 Convolutional 1x1, padding Same, activation off, weights filled with 1, input_bits 4",
+  "seated_4bit": [
+    {"in": 64, "out": 32, "clk": 1461, "silicon_ms": 0.0049},
+    {"in": 128, "out": 64, "clk": 2365, "silicon_ms": 0.0079},
+    {"in": 256, "out": 64, "clk": 3685, "silicon_ms": 0.0123},
+    {"in": 256, "out": 128, "clk": 3833, "silicon_ms": 0.0128},
+    {"in": 288, "out": 32, "clk": 3701, "silicon_ms": 0.0123},
+    {"in": 320, "out": 32, "clk": 4020, "silicon_ms": 0.0134},
+    {"in": 352, "out": 32, "clk": 4382, "silicon_ms": 0.0146},
+    {"in": 384, "out": 32, "clk": 4745, "silicon_ms": 0.0158},
+    {"in": 416, "out": 32, "clk": 4984, "silicon_ms": 0.0166},
+    {"in": 448, "out": 32, "clk": 5311, "silicon_ms": 0.0177}
+  ],
+  "cnp_ceiling": {
+    "weights_bits_4": {"fits": 448, "refuses": 449},
+    "weights_bits_2": {"fits": 896, "refuses": 897},
+    "weights_bits_1": {"fits": 896, "refuses": 897},
+    "refusal": "Cannot map layer 'gemv'. Filter size is too big to fit in a CNP: try decreasing the input channels or the bitwidth."
+  },
+  "kws_power_200": {
+    "n": 9,
+    "avg_mw": 927.78,
+    "min_mw": 865.0,
+    "max_mw": 958.0,
+    "inference_clk": 97887,
+    "program_clk": 154051,
+    "mesh_energy_mJ_at_inference_clk": 0.3027
+  }
+}

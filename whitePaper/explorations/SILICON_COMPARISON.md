@@ -54,6 +54,11 @@ Seated on PCIe, the NPU wall loses to the i9 on every one of these graphs.
 On-die, KWS and MobileNet flip to the NPU. MNIST stays with the i9.
 PlantVillage is a tie.
 
+The i9 column above is that same Software sequence, now pinned. One performance
+core: KWS 0.847 ms, MNIST 0.276 ms, MobileNet 17.78 ms, PlantVillage 48.94 ms.
+Sixteen physical cores at once hold 10,744 KWS frames/s. One AKD1000 mesh holds
+3,571. The chip still wins a single keyword frame (0.280 ms).
+
 ---
 
 ## Stream, lag stripped

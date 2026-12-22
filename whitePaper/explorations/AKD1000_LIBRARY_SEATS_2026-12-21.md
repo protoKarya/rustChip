@@ -93,8 +93,39 @@ The refusal is the file. The chip runs a 4-bit 1×1 convolution with Same paddin
 
 The SoC power meter was enabled. This card has no PCI `power1_average` rail. During a KWS burst the meter returned 3 samples, 864 to 946 mW, average 891 mW. At 84,062 cycles that is **0.250 mJ** of mesh energy for one frame. Three samples are a range, not a scope trace.
 
+## The CNP width
+
+The same legal convolution, swept wider, has a hard edge. The device error is: filter size is too big to fit in a CNP.
+
+| Weights | Fits | Refuses |
+|---|---:|---:|
+| 4-bit | 448 inputs | 449 |
+| 2-bit | 896 inputs | 897 |
+| 1-bit | 896 inputs | 897 |
+
+4-bit to 2-bit doubles the channels that fit. 1-bit does not go past 896. 1024 channels do not map. Seated 4-bit clocks: 64→32 is 1,461 cycles, 128→64 is 2,365, 256→64 is 3,685, 256→128 is 3,833. A frame of 15s differed from zeros on every shape that mapped.
+
+## The i9 die is a software NPU
+
+`akida.AKD1000()` returns a virtual device, version BC.00.000.002, IP v1. Mapping it raises `An actual hardware device is required.` The unmapped model already holds a sequence whose backend is `Software`. That sequence predicts on the CPU. The AKD1000 stayed on its own loop.
+
+One performance core, pinned:
+
+| Graph | One P-core | AKD1000 mesh |
+|---|---:|---:|
+| DS-CNN KWS | 0.847 ms | 0.280 ms |
+| MNIST | 0.276 ms | 0.652 ms |
+| MobileNet α0.25 | 17.78 ms | 16.02 ms |
+| PlantVillage | 48.94 ms | 49.26 ms |
+
+Output widths are 33, 10, 1000, and 38. A frame of 255s differs from zeros.
+
+Eight performance cores keep those times (KWS 0.90 ms each). Eight efficiency cores run KWS at 1.23 ms each. All sixteen physical cores together: performance cores 1.21 ms, efficiency cores 1.93 ms, **10,744 KWS frames/s**. One AKD1000 mesh is 3,571 frames/s. The chip still finishes one keyword frame sooner. The die wins as sixteen copies of the software mesh.
+
+A later KWS power burst, meter armed, returned 9 samples, 865 to 958 mW, average 928 mW. That run's inference window was 97,887 cycles, which is 0.303 mJ. The program clock on that run was 154,051, next to 153,014 when the window read 84,062.
+
 ## What this does not claim
 
-On-die seating deletes host lag and seats whichever image was mapped. The host chooses the image. On this v1 AKD1000 the choice that changes the clock is the wide-convolution split. HwPr does not find a faster one. The shipped dense GEMV files and the v2 KWS file do not seat. A rebuilt 64→32 convolution with Same padding and 4-bit weights does.
+On-die seating deletes host lag and seats whichever image was mapped. The host chooses the image. On this v1 AKD1000 the choice that changes the clock is the wide-convolution split. HwPr does not find a faster one. The shipped dense GEMV files and the v2 KWS file do not seat. A rebuilt convolution with Same padding and 4-bit weights seats through 448 inputs. The software sequence on the i9 is a second NPU. This pass did not compare its output values with the chip.
 
-Plates: `whitePaper/data/eastgate-library-seats-2026-12-21.json`, `whitePaper/data/eastgate-clk-tile-energy-2026-12-21.json`.
+Plates: `whitePaper/data/eastgate-library-seats-2026-12-21.json`, `whitePaper/data/eastgate-clk-tile-energy-2026-12-21.json`, `whitePaper/data/eastgate-tile-cnp-ceiling-2026-12-21.json`, `whitePaper/data/eastgate-cpu-die-npu-2026-12-21.json`.

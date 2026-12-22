@@ -44,7 +44,7 @@ PCI `power1_average` rail. The kernel host now returns `inference_clk`:
 KWS 83,926 cycles (0.280 ms), MNIST 195,442 (0.652 ms), MobileNet
 4,807,326 (16.02 ms), PlantVillage 14,778,775 (49.26 ms). A rebuilt
 64→32 tile (v1 convolution, padding Same, 4-bit weights, activation off)
-maps in **1,466 cycles**. February
+maps in **1,466 cycles**. The CNP edge on that recipe is 448 inputs at 4-bit and 896 at 2-bit or 1-bit. The unmapped Software sequence on one i9 performance core is 0.847 ms for KWS. Sixteen physical cores together hold 10,744 KWS frames/s, beside one AKD1000 mesh at 3,571. February
 rustChip VFIO **54 µs / 1.4 µJ** rows are a different ESN model and a
 different driver stack — keep them separate.
 
