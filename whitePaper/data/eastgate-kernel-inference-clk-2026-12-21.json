@@ -1,0 +1,309 @@
+{
+  "ts": "2026-12-21T18:52:13-05:00",
+  "host": "eastgate",
+  "device": "/dev/akida0",
+  "published": true,
+  "clock_hz": 300000000,
+  "method": {
+    "silicon": "inference_clk / 300e6",
+    "lag": "wall - silicon",
+    "inference_clk": "HardwareDeviceImpl::read_clock_counter delta across HardwareDeviceImpl::forward_loop. On the Python Hardware path this delta equals model.statistics.inference_clk (KWS batch 1: forward_loop 84064, statistics 84064).",
+    "kernel_path": "akida::Model::map(hw_only) + Model::predict, same libakida the rustChip Kernel host calls",
+    "ones_check": "uint8 255 frame differs from zeros on every kernel graph",
+    "driver": "akida-pcie stayed bound. No VFIO."
+  },
+  "rows": [
+    {
+      "name": "kws",
+      "path": "python-hardware",
+      "batch": 1,
+      "wall_ms_batch": 1.6873,
+      "wall_ms_cls": 1.6873,
+      "inference_clk": 84009,
+      "silicon_ms_batch": 0.28,
+      "silicon_ms_cls": 0.28,
+      "lag_ms_cls": 1.4073,
+      "out_len": 33
+    },
+    {
+      "name": "kws",
+      "path": "rustchip-kernel",
+      "batch": 1,
+      "wall_ms_batch": 1.8688,
+      "wall_ms_cls": 1.8688,
+      "inference_clk": 390487,
+      "silicon_ms_batch": 1.3016,
+      "silicon_ms_cls": 1.3016,
+      "lag_ms_cls": 0.5672,
+      "out_len": 33,
+      "reps_wall_ms": [
+        1.86979,
+        1.87959,
+        1.84708,
+        1.86779
+      ],
+      "reps_clk": [
+        390488,
+        390487,
+        390487,
+        390487
+      ],
+      "ones_differ_from_zeros": true
+    },
+    {
+      "name": "kws",
+      "path": "python-hardware",
+      "batch": 8,
+      "wall_ms_batch": 3.3977,
+      "wall_ms_cls": 0.4247,
+      "inference_clk": 563583,
+      "silicon_ms_batch": 1.8786,
+      "silicon_ms_cls": 0.2348,
+      "lag_ms_cls": 0.1899,
+      "out_len": 264
+    },
+    {
+      "name": "kws",
+      "path": "rustchip-kernel",
+      "batch": 8,
+      "wall_ms_batch": 5.5568,
+      "wall_ms_cls": 0.6946,
+      "inference_clk": 1401299,
+      "silicon_ms_batch": 4.671,
+      "silicon_ms_cls": 0.5839,
+      "lag_ms_cls": 0.1107,
+      "out_len": 264,
+      "reps_wall_ms": [
+        6.13389,
+        5.37761,
+        5.26099,
+        5.736
+      ],
+      "reps_clk": [
+        1401505,
+        1401506,
+        1400955,
+        1401093
+      ]
+    },
+    {
+      "name": "mnist",
+      "path": "python-hardware",
+      "batch": 1,
+      "wall_ms_batch": 2.0157,
+      "wall_ms_cls": 2.0157,
+      "inference_clk": 195902,
+      "silicon_ms_batch": 0.653,
+      "silicon_ms_cls": 0.653,
+      "lag_ms_cls": 1.3627,
+      "out_len": 10
+    },
+    {
+      "name": "mnist",
+      "path": "rustchip-kernel",
+      "batch": 1,
+      "wall_ms_batch": 1.2129,
+      "wall_ms_cls": 1.2129,
+      "inference_clk": 196158,
+      "silicon_ms_batch": 0.6539,
+      "silicon_ms_cls": 0.6539,
+      "lag_ms_cls": 0.559,
+      "out_len": 10,
+      "reps_wall_ms": [
+        1.21144,
+        1.21251,
+        1.21331,
+        1.21526
+      ],
+      "reps_clk": [
+        196070,
+        196245,
+        196254,
+        195081
+      ],
+      "ones_differ_from_zeros": true
+    },
+    {
+      "name": "mnist",
+      "path": "python-hardware",
+      "batch": 8,
+      "wall_ms_batch": 5.9092,
+      "wall_ms_cls": 0.7387,
+      "inference_clk": 1341348,
+      "silicon_ms_batch": 4.4712,
+      "silicon_ms_cls": 0.5589,
+      "lag_ms_cls": 0.1798,
+      "out_len": 80
+    },
+    {
+      "name": "mnist",
+      "path": "rustchip-kernel",
+      "batch": 8,
+      "wall_ms_batch": 5.1551,
+      "wall_ms_cls": 0.6444,
+      "inference_clk": 1341032,
+      "silicon_ms_batch": 4.4701,
+      "silicon_ms_cls": 0.5588,
+      "lag_ms_cls": 0.0856,
+      "out_len": 80,
+      "reps_wall_ms": [
+        12.1111,
+        5.15507,
+        5.49021,
+        5.04113
+      ],
+      "reps_clk": [
+        1500375,
+        1341032,
+        1340520,
+        1342047
+      ]
+    },
+    {
+      "name": "mobilenet",
+      "path": "python-hardware",
+      "batch": 1,
+      "wall_ms_batch": 21.7983,
+      "wall_ms_cls": 21.7983,
+      "inference_clk": 4810616,
+      "silicon_ms_batch": 16.0354,
+      "silicon_ms_cls": 16.0354,
+      "lag_ms_cls": 5.7629,
+      "out_len": 1000
+    },
+    {
+      "name": "mobilenet",
+      "path": "rustchip-kernel",
+      "batch": 1,
+      "wall_ms_batch": 47.1561,
+      "wall_ms_cls": 47.1561,
+      "inference_clk": 12522180,
+      "silicon_ms_batch": 41.7406,
+      "silicon_ms_cls": 41.7406,
+      "lag_ms_cls": 5.4155,
+      "out_len": 1000,
+      "reps_wall_ms": [
+        46.5544,
+        47.1974,
+        48.652,
+        47.1148
+      ],
+      "reps_clk": [
+        12522091,
+        12522336,
+        12522270,
+        12522019
+      ],
+      "ones_differ_from_zeros": true
+    },
+    {
+      "name": "mobilenet",
+      "path": "python-hardware",
+      "batch": 8,
+      "wall_ms_batch": 67.8464,
+      "wall_ms_cls": 8.4808,
+      "inference_clk": 17823124,
+      "silicon_ms_batch": 59.4104,
+      "silicon_ms_cls": 7.4263,
+      "lag_ms_cls": 1.0545,
+      "out_len": 8000
+    },
+    {
+      "name": "mobilenet",
+      "path": "rustchip-kernel",
+      "batch": 8,
+      "wall_ms_batch": 110.1945,
+      "wall_ms_cls": 13.7743,
+      "inference_clk": 31111996,
+      "silicon_ms_batch": 103.7067,
+      "silicon_ms_cls": 12.9633,
+      "lag_ms_cls": 0.811,
+      "out_len": 8000,
+      "reps_wall_ms": [
+        109.951,
+        110.237,
+        110.152,
+        110.297
+      ],
+      "reps_clk": [
+        31110751,
+        31113240,
+        31110594,
+        31115949
+      ]
+    },
+    {
+      "name": "plant",
+      "path": "python-hardware",
+      "batch": 1,
+      "wall_ms_batch": 54.5034,
+      "wall_ms_cls": 54.5034,
+      "inference_clk": 14778848,
+      "silicon_ms_batch": 49.2628,
+      "silicon_ms_cls": 49.2628,
+      "lag_ms_cls": 5.2406,
+      "out_len": 38
+    },
+    {
+      "name": "plant",
+      "path": "rustchip-kernel",
+      "batch": 1,
+      "wall_ms_batch": 120.241,
+      "wall_ms_cls": 120.241,
+      "inference_clk": 34617730,
+      "silicon_ms_batch": 115.3924,
+      "silicon_ms_cls": 115.3924,
+      "lag_ms_cls": 4.8486,
+      "out_len": 38,
+      "reps_wall_ms": [
+        120.004,
+        120.269,
+        120.213,
+        120.427
+      ],
+      "reps_clk": [
+        34617848,
+        34617578,
+        34617613,
+        34618211
+      ],
+      "ones_differ_from_zeros": true
+    },
+    {
+      "name": "plant",
+      "path": "python-hardware",
+      "batch": 8,
+      "wall_ms_batch": 152.5836,
+      "wall_ms_cls": 19.0729,
+      "inference_clk": 43872497,
+      "silicon_ms_batch": 146.2417,
+      "silicon_ms_cls": 18.2802,
+      "lag_ms_cls": 0.7927,
+      "out_len": 304
+    },
+    {
+      "name": "plant",
+      "path": "rustchip-kernel",
+      "batch": 8,
+      "wall_ms_batch": 336.2705,
+      "wall_ms_cls": 42.0338,
+      "inference_clk": 98986470,
+      "silicon_ms_batch": 329.9549,
+      "silicon_ms_cls": 41.2444,
+      "lag_ms_cls": 0.7894,
+      "out_len": 304,
+      "reps_wall_ms": [
+        339.207,
+        335.867,
+        336.674,
+        335.83
+      ],
+      "reps_clk": [
+        98986585,
+        98986153,
+        98986354,
+        98986633
+      ]
+    }
+  ]
+}

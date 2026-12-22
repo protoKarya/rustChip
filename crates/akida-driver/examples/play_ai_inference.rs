@@ -117,7 +117,6 @@ fn main() {
         println!(
             "  HW burst {iters}×490-feat → out_len={}  {hz:.0} Hz  p50={}µs  p99={}µs",
             last.len(),
-            hz,
             hw_lat[hw_lat.len() / 2],
             hw_lat[(hw_lat.len() as f64 * 0.99) as usize]
         );

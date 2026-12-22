@@ -1,0 +1,238 @@
+{
+  "ts": "2026-12-21T19:12:00-05:00",
+  "published": true,
+  "clock_hz": 300000000,
+  "device": "eastGate AKD1000 /dev/akida0",
+  "driver": "akida-pcie bound",
+  "directory": "/opt/Gaia/data/akida",
+  "count": 23,
+  "mapped": 13,
+  "refused": 10,
+  "note": "min is map(device, hw_only) at the default 504-filter cap. all is the cnp_max_filters search. Batch 1. ones is a uint8 255 frame against zeros on the wide seat. Silicon is forward_loop cycles / 300 MHz.",
+  "mapped_models": [
+    {
+      "name": "akidanet-plantvillage-v1",
+      "min_clk": 34617657,
+      "min_ms": 115.392,
+      "min_data": 1042624,
+      "min_nps": 33,
+      "all_clk": 14779167,
+      "all_ms": 49.2639,
+      "all_data": 1172832,
+      "all_filters": 64,
+      "all_nps": 69,
+      "out": 38,
+      "ones": 1
+    },
+    {
+      "name": "charlm-conv-v1",
+      "min_clk": 119104,
+      "min_ms": 0.397013,
+      "min_data": 352608,
+      "min_nps": 3,
+      "all_clk": 118566,
+      "all_ms": 0.39522,
+      "all_data": 420992,
+      "all_filters": 1,
+      "all_nps": 34,
+      "out": 28,
+      "ones": 1
+    },
+    {
+      "name": "ds-cnn-kws-v1",
+      "min_clk": 390487,
+      "min_ms": 1.30162,
+      "min_data": 22940,
+      "min_nps": 5,
+      "all_clk": 84004,
+      "all_ms": 0.280013,
+      "all_data": 88060,
+      "all_filters": 4,
+      "all_nps": 65,
+      "out": 33,
+      "ones": 1
+    },
+    {
+      "name": "ffn-hw-16x16x64-v1",
+      "min_clk": 71515,
+      "min_ms": 0.238383,
+      "min_data": 204096,
+      "min_nps": 3,
+      "all_clk": 72214,
+      "all_ms": 0.240713,
+      "all_data": 222816,
+      "all_filters": 1,
+      "all_nps": 18,
+      "out": 64,
+      "ones": 1
+    },
+    {
+      "name": "ffn-hw-16x32x128-v1",
+      "min_clk": 261652,
+      "min_ms": 0.872173,
+      "min_data": 805184,
+      "min_nps": 3,
+      "all_clk": 261413,
+      "all_ms": 0.871377,
+      "all_data": 823904,
+      "all_filters": 1,
+      "all_nps": 18,
+      "out": 128,
+      "ones": 1
+    },
+    {
+      "name": "ffn-hw-32x32x128-v1",
+      "min_clk": 501760,
+      "min_ms": 1.67253,
+      "min_data": 1591616,
+      "min_nps": 3,
+      "all_clk": 503041,
+      "all_ms": 1.6768,
+      "all_data": 1610336,
+      "all_filters": 1,
+      "all_nps": 18,
+      "out": 128,
+      "ones": 1
+    },
+    {
+      "name": "ffn-hw-32x32x256-v1",
+      "min_clk": 1012202,
+      "min_ms": 3.37401,
+      "min_data": 3205452,
+      "min_nps": 3,
+      "all_clk": 1012248,
+      "all_ms": 3.37416,
+      "all_data": 3224172,
+      "all_filters": 1,
+      "all_nps": 18,
+      "out": 256,
+      "ones": 1
+    },
+    {
+      "name": "ffn-hw-64x64x128-v1",
+      "min_clk": 983090,
+      "min_ms": 3.27697,
+      "min_data": 3164624,
+      "min_nps": 4,
+      "all_clk": 985772,
+      "all_ms": 3.28591,
+      "all_data": 3174928,
+      "all_filters": 1,
+      "all_nps": 18,
+      "out": 128,
+      "ones": 1
+    },
+    {
+      "name": "ffn-hw-64x64x256-v1",
+      "min_clk": 1958766,
+      "min_ms": 6.52922,
+      "min_data": 6351324,
+      "min_nps": 4,
+      "all_clk": 1961835,
+      "all_ms": 6.53945,
+      "all_data": 6361628,
+      "all_filters": 1,
+      "all_nps": 18,
+      "out": 256,
+      "ones": 1
+    },
+    {
+      "name": "ffn-hw-8x8x32-v1",
+      "min_clk": 8981,
+      "min_ms": 0.0299367,
+      "min_data": 28708,
+      "min_nps": 3,
+      "all_clk": 8910,
+      "all_ms": 0.0297,
+      "all_data": 47428,
+      "all_filters": 1,
+      "all_nps": 18,
+      "out": 32,
+      "ones": 1
+    },
+    {
+      "name": "ffn-hw-distill-16x16x64-v1",
+      "min_clk": 71871,
+      "min_ms": 0.23957,
+      "min_data": 204096,
+      "min_nps": 3,
+      "all_clk": 72096,
+      "all_ms": 0.24032,
+      "all_data": 222816,
+      "all_filters": 1,
+      "all_nps": 18,
+      "out": 64,
+      "ones": 1
+    },
+    {
+      "name": "gxnor-mnist-v1",
+      "min_clk": 195672,
+      "min_ms": 0.65224,
+      "min_data": 422256,
+      "min_nps": 3,
+      "all_clk": 195688,
+      "all_ms": 0.652293,
+      "all_data": 559248,
+      "all_filters": 1,
+      "all_nps": 66,
+      "out": 10,
+      "ones": 1
+    },
+    {
+      "name": "mobilenet-imagenet-a025-v1",
+      "min_clk": 12526278,
+      "min_ms": 41.7543,
+      "min_data": 378336,
+      "min_nps": 22,
+      "all_clk": 4806969,
+      "all_ms": 16.0232,
+      "all_data": 489680,
+      "all_filters": 26,
+      "all_nps": 76,
+      "out": 1000,
+      "ones": 1
+    }
+  ],
+  "refused_models": [
+    {
+      "name": "ds-cnn-kws",
+      "reason": "The IP version of the model and device must be identical."
+    },
+    {
+      "name": "ffn-tile-1024x128-v1",
+      "reason": "Cannot map layer gemv. Only padding same is supported."
+    },
+    {
+      "name": "ffn-tile-1024x256-v1",
+      "reason": "Cannot map layer gemv. Only padding same is supported."
+    },
+    {
+      "name": "ffn-tile-128x64-v1",
+      "reason": "Cannot map layer gemv. Only padding same is supported."
+    },
+    {
+      "name": "ffn-tile-256x128-v1",
+      "reason": "Cannot map layer gemv. Only padding same is supported."
+    },
+    {
+      "name": "ffn-tile-256x64-v1",
+      "reason": "Cannot map layer gemv. Only padding same is supported."
+    },
+    {
+      "name": "ffn-tile-512x128-v1",
+      "reason": "Cannot map layer gemv. Only padding same is supported."
+    },
+    {
+      "name": "ffn-tile-512x256-v1",
+      "reason": "Cannot map layer gemv. Only padding same is supported."
+    },
+    {
+      "name": "ffn-tile-64x32-v1",
+      "reason": "Cannot map layer gemv. Only padding same is supported."
+    },
+    {
+      "name": "onehot-char-lm-v1",
+      "reason": "Cannot map layer fc0. Weight bits should be between 1 and 4 inclusive."
+    }
+  ]
+}

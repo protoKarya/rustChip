@@ -55,6 +55,7 @@
 #![allow(clippy::module_name_repetitions)]
 #![allow(clippy::must_use_candidate)]
 
+mod akida_host;
 mod backend;
 pub mod backends;
 mod capabilities;

@@ -12,7 +12,6 @@
 //! - Comprehensive error handling
 //! - Graceful fallbacks
 
-#[path = "../../../../../../ecoPrimals/toadStool/crates/neuromorphic/akida-driver/src/backends/kernel.rs"]
 pub mod kernel;
 pub mod mmap;
 pub mod software;

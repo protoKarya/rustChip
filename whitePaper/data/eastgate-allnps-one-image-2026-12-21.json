@@ -1,0 +1,244 @@
+{
+  "ts": "2026-12-21T19:15:00-05:00",
+  "published": true,
+  "clock_hz": 300000000,
+  "device": "eastGate AKD1000 /dev/akida0",
+  "driver": "akida-pcie bound",
+  "image": "AllNps cnp_max_filters binary search, hw_only true",
+  "minimal_map": "map(device, hw_only) with the default 504-filter cap. That is the slower kernel column in eastgate-kernel-inference-clk-2026-12-21.json.",
+  "note": "forward_loop_sum counts every mesh run. calls equals batch. Python inference_clk matches that sum at batch 1 and reads low at larger batches. PlantVillage batch 100 wall 5404.57 ms holds the 4926.32 ms sum and does not hold the 1419.42 ms Python statistic.",
+  "models": {
+    "kws": {
+      "file": "ds-cnn-kws-v1.fbz",
+      "cnp_max_filters": 4,
+      "program_data_bytes": 88060,
+      "mapped_components": 65,
+      "forward_loop": [
+        {
+          "batch": 1,
+          "calls": 1,
+          "clk": 84008,
+          "silicon_ms": 0.280027,
+          "wall_ms": 0.843089
+        },
+        {
+          "batch": 8,
+          "calls": 8,
+          "clk": 672051,
+          "silicon_ms": 2.24017,
+          "wall_ms": 5.88667
+        },
+        {
+          "batch": 32,
+          "calls": 32,
+          "clk": 2688374,
+          "silicon_ms": 8.96125,
+          "wall_ms": 34.4568
+        },
+        {
+          "batch": 100,
+          "calls": 100,
+          "clk": 8401402,
+          "silicon_ms": 28.0047,
+          "wall_ms": 77.4454
+        }
+      ],
+      "python_inference_clk": [
+        {
+          "batch": 1,
+          "clk": 84003,
+          "silicon_ms": 0.28
+        },
+        {
+          "batch": 8,
+          "clk": 533131,
+          "silicon_ms": 1.7771
+        },
+        {
+          "batch": 32,
+          "clk": 2120738,
+          "silicon_ms": 7.0691
+        },
+        {
+          "batch": 100,
+          "clk": 6509850,
+          "silicon_ms": 21.6995
+        }
+      ]
+    },
+    "mnist": {
+      "file": "gxnor-mnist-v1.fbz",
+      "cnp_max_filters": 1,
+      "program_data_bytes": 559248,
+      "mapped_components": 66,
+      "forward_loop": [
+        {
+          "batch": 1,
+          "calls": 1,
+          "clk": 196246,
+          "silicon_ms": 0.654153,
+          "wall_ms": 1.17965
+        },
+        {
+          "batch": 8,
+          "calls": 8,
+          "clk": 1569091,
+          "silicon_ms": 5.2303,
+          "wall_ms": 10.3189
+        },
+        {
+          "batch": 32,
+          "calls": 32,
+          "clk": 6267680,
+          "silicon_ms": 20.8923,
+          "wall_ms": 37.8994
+        },
+        {
+          "batch": 100,
+          "calls": 100,
+          "clk": 19603965,
+          "silicon_ms": 65.3465,
+          "wall_ms": 115.667
+        }
+      ],
+      "python_inference_clk": [
+        {
+          "batch": 1,
+          "clk": 195388,
+          "silicon_ms": 0.6513
+        },
+        {
+          "batch": 8,
+          "clk": 1344008,
+          "silicon_ms": 4.48
+        },
+        {
+          "batch": 32,
+          "clk": 5270137,
+          "silicon_ms": 17.5671
+        },
+        {
+          "batch": 100,
+          "clk": 16411840,
+          "silicon_ms": 54.7061
+        }
+      ]
+    },
+    "mobilenet": {
+      "file": "mobilenet-imagenet-a025-v1.fbz",
+      "cnp_max_filters": 26,
+      "program_data_bytes": 489680,
+      "mapped_components": 76,
+      "forward_loop": [
+        {
+          "batch": 1,
+          "calls": 1,
+          "clk": 4808105,
+          "silicon_ms": 16.027,
+          "wall_ms": 20.7791
+        },
+        {
+          "batch": 8,
+          "calls": 8,
+          "clk": 38466254,
+          "silicon_ms": 128.221,
+          "wall_ms": 166.896
+        },
+        {
+          "batch": 32,
+          "calls": 32,
+          "clk": 153850835,
+          "silicon_ms": 512.836,
+          "wall_ms": 676.432
+        },
+        {
+          "batch": 100,
+          "calls": 100,
+          "clk": 480797757,
+          "silicon_ms": 1602.66,
+          "wall_ms": 2114.03
+        }
+      ],
+      "python_inference_clk": [
+        {
+          "batch": 1,
+          "clk": 4807263,
+          "silicon_ms": 16.0242
+        },
+        {
+          "batch": 8,
+          "clk": 17820800,
+          "silicon_ms": 59.4027
+        },
+        {
+          "batch": 32,
+          "clk": 61557820,
+          "silicon_ms": 205.1927
+        },
+        {
+          "batch": 100,
+          "clk": 185345947,
+          "silicon_ms": 617.8198
+        }
+      ]
+    },
+    "plant": {
+      "file": "akidanet-plantvillage-v1.fbz",
+      "cnp_max_filters": 64,
+      "program_data_bytes": 1172832,
+      "mapped_components": 69,
+      "forward_loop": [
+        {
+          "batch": 1,
+          "calls": 1,
+          "clk": 14778914,
+          "silicon_ms": 49.263,
+          "wall_ms": 55.6548
+        },
+        {
+          "batch": 8,
+          "calls": 8,
+          "clk": 118235848,
+          "silicon_ms": 394.119,
+          "wall_ms": 432.659
+        },
+        {
+          "batch": 32,
+          "calls": 32,
+          "clk": 472923582,
+          "silicon_ms": 1576.41,
+          "wall_ms": 1730.48
+        },
+        {
+          "batch": 100,
+          "calls": 100,
+          "clk": 1477896816,
+          "silicon_ms": 4926.32,
+          "wall_ms": 5404.57
+        }
+      ],
+      "python_inference_clk": [
+        {
+          "batch": 1,
+          "clk": 14779174,
+          "silicon_ms": 49.2639
+        },
+        {
+          "batch": 8,
+          "clk": 43875060,
+          "silicon_ms": 146.2502
+        },
+        {
+          "batch": 32,
+          "clk": 143511800,
+          "silicon_ms": 478.3727
+        },
+        {
+          "batch": 100,
+          "clk": 425824519,
+          "silicon_ms": 1419.4151
+        }
+      ]
+    }
+  }
+}

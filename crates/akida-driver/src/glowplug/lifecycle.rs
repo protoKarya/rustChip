@@ -82,7 +82,7 @@ impl NpuLifecycle for BrainChipLifecycle {
     }
 
     fn native_driver_sysfs(&self) -> &str {
-        "akida"
+        "akida-pcie"
     }
 }
 

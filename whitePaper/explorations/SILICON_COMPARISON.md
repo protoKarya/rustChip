@@ -103,6 +103,57 @@ graphs (KWS batch-100: CPU **8049/s**, NPU wall **2845/s**, NPU on-die
 
 ---
 
+## Two hosts, one counter
+
+The December tables above are the Python Hardware program image.
+rustChip's kernel host, calling the same libakida `map` and `predict`
+on the same `.fbz` files, does not get the same `forward_loop` clock
+except on MNIST.
+
+`inference_clk` is that `forward_loop` delta. KWS batch 1 on the Python
+path moved the counter 84,064 cycles and the statistics field read
+84,064. The timer reads zero until the window is enabled.
+
+Batch 1, milliseconds:
+
+| Graph | Python silicon | Kernel silicon | Python lag | Kernel lag |
+|-------|---------------:|---------------:|-----------:|-----------:|
+| DS-CNN KWS | 0.280 | 1.302 | 1.407 | 0.567 |
+| MNIST | 0.653 | 0.654 | 1.363 | 0.559 |
+| MobileNet α0.25 | 16.04 | 41.74 | 5.76 | 5.42 |
+| PlantVillage | 49.26 | 115.39 | 5.24 | 4.85 |
+
+PlantVillage batch 8: both lags are 0.79 ms per image. Kernel silicon is
+41.24 ms, Python silicon is 18.28 ms. The gap is on the counter, inside
+`forward_loop`, not in the host lag that on-die seating would delete.
+
+The mapped images are not the same bytes. Both are one pass, dense input,
+sparse output. Program-info length matches and the bytes do not. Weight-image
+lengths differ (KWS 88,060 vs 22,940). MNIST's images differ as well and
+its clock matches, so image length alone does not set the mesh time.
+`get_macs()` is 0. The die reports clocks.
+
+Plate: `whitePaper/data/eastgate-kernel-inference-clk-2026-12-21.json`.
+
+The kernel column above is Minimal: one `map(device, hw_only)` and no
+filter search. Python's default searches `cnp_max_filters` and keeps the
+wider NP split. Running that search on the kernel map lands on the Python
+image. Batch-1 `forward_loop`: KWS 84,008 cycles (0.280 ms, 4 filters),
+MNIST 196,246 (0.654 ms), MobileNet 4,808,105 (16.027 ms), PlantVillage
+14,778,914 (49.263 ms). Program data lengths match the Python image
+(88,060 / 559,248 / 489,680 / 1,172,832).
+
+A larger batch does not shorten the program. Each frame is one
+`forward_loop`, so batch 100 is 100 times the batch-1 clock. Python's
+`inference_clk` agrees at batch 1 and reads low at larger batches. The
+PlantVillage batch-100 wall was 5.40 s; the hundred runs sum to 4.93 s.
+On-die seating deletes the lag and seats this image. The host still
+chooses which clock that is.
+
+Plate: `whitePaper/data/eastgate-allnps-one-image-2026-12-21.json`.
+
+---
+
 ## What on-die seating unlocks
 
 April 2026 estimated a 500 ns PCIe round-trip. December measurement on
@@ -118,8 +169,8 @@ lag is latency. Large-frame lag is a slow path, not the 500 MB/s wire.
 
 If the same NP mesh sat on the CPU die or the GPU die:
 
-- KWS batch-1 becomes **0.28 ms**, ahead of the i9 Akida path.
-- MobileNet batch-1 becomes **16.0 ms**, ahead of the i9 Akida path.
+- KWS batch-1 becomes **0.28 ms** on the Python program image, ahead of the i9 Akida path. The kernel host's image of that same file measures **1.30 ms** on the same counter. Seating removes lag for the image that was mapped.
+- MobileNet batch-1 becomes **16.0 ms** on the Python image. The kernel image measures **41.7 ms**.
 - KWS stream becomes **3571 Hz**.
 - MobileNet stream becomes **62.4 Hz**.
 - The 4070 can stay in P8 while the NPU hears, because the NPU no longer
