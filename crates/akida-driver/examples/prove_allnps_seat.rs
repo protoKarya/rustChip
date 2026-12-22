@@ -12,5 +12,12 @@ fn main() {
     hw.load_model(&bytes).expect("map kws");
     let frame = vec![0.0f32; 49 * 10];
     let out = hw.infer(&frame).expect("infer");
-    println!("PROVE out={} bytes={}", out.len(), bytes.len());
+    let clk = hw.last_inference_clk().unwrap_or(0);
+    println!(
+        "PROVE out={} bytes={} inference_clk={} silicon_ms={:.6}",
+        out.len(),
+        bytes.len(),
+        clk,
+        clk as f64 / 300_000.0
+    );
 }

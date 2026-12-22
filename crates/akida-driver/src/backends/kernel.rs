@@ -22,6 +22,7 @@ pub struct KernelBackend {
     in_elems: u32,
     out_elems: u32,
     mapped: bool,
+    inference_clk: u32,
 }
 
 fn read_varint(data: &[u8]) -> Option<(usize, usize)> {
@@ -132,6 +133,7 @@ impl NpuBackend for KernelBackend {
             in_elems: 0,
             out_elems: 0,
             mapped: false,
+            inference_clk: 0,
         })
     }
 
@@ -179,7 +181,8 @@ impl NpuBackend for KernelBackend {
         }
         let batch = input.len() / self.in_elems as usize;
         let bytes = f32_to_u8(input);
-        let output = akida_host::infer_u8(&bytes, batch * self.out_elems as usize)?;
+        let (output, clk) = akida_host::infer_u8(&bytes, batch * self.out_elems as usize)?;
+        self.inference_clk = clk;
         if output.len() != batch * self.out_elems as usize {
             return Err(AkidaError::hardware_error(format!(
                 "class vector len {} != {}",
@@ -193,6 +196,10 @@ impl NpuBackend for KernelBackend {
             ));
         }
         Ok(output)
+    }
+
+    fn last_inference_clk(&self) -> Option<u64> {
+        self.mapped.then_some(u64::from(self.inference_clk))
     }
 
     fn measure_power(&self) -> Result<f32> {

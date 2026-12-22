@@ -37,7 +37,14 @@ On the seated card, wall time loses to the i9. With lag stripped, KWS is
 224×224 lag **~5.5 ms**.
 
 These are AKD1000 numbers on Python Akida 2.19.1. Classify power
-**1.00–1.07 W** is card-rail telemetry, idle not subtracted. February
+**1.00–1.07 W** was the earlier path figure. The SoC meter on the fast
+KWS image later read **864–946 mW** (average 891 mW, three samples).
+At 84,062 cycles that is **0.250 mJ** of mesh energy. This card has no
+PCI `power1_average` rail. The kernel host now returns `inference_clk`:
+KWS 83,926 cycles (0.280 ms), MNIST 195,442 (0.652 ms), MobileNet
+4,807,326 (16.02 ms), PlantVillage 14,778,775 (49.26 ms). A rebuilt
+64→32 tile (v1 convolution, padding Same, 4-bit weights, activation off)
+maps in **1,466 cycles**. February
 rustChip VFIO **54 µs / 1.4 µJ** rows are a different ESN model and a
 different driver stack — keep them separate.
 

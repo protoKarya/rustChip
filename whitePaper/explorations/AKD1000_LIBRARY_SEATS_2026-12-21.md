@@ -68,12 +68,33 @@ IP v1. Input 1×1×224, 4-bit. `fc0` is 64 units at **`weights_bits` 8**. `fc1` 
 
 That process entered `forward_loop` twice and the timer advanced **84,194** cycles, 0.281 ms. The minimal seat on the same file is 390,554 cycles, 1.302 ms. The rebuilt binary is on the fast image.
 
-`KernelBackend` still has no `inference_clk` field. The bench JSON it writes leaves silicon empty on purpose. The clock above is the hardware counter around `forward_loop`, not a new Rust field.
+`akida_k_infer` now toggles that same buffer timer around `Model::predict` and stores the delta. `KernelBackend::last_inference_clk` returns it. `kbench_kernel_measure` writes silicon from that field. Batch 1 on the fast image:
+
+| Graph | inference_clk | silicon ms | wall ms |
+|---|---:|---:|---:|
+| DS-CNN KWS | 83,926 | 0.280 | 1.266 |
+| MNIST | 195,442 | 0.652 | 1.811 |
+| MobileNet α0.25 | 4,807,326 | 16.02 | 21.84 |
+| PlantVillage | 14,778,775 | 49.26 | 55.12 |
+
+`prove_allnps_seat` printed 83,927 cycles on KWS. At batch 8 the same field is the outer timer (KWS 534,091 cycles). That is Python's shorter `inference_clk`, not the sum of eight `forward_loop` calls. The sum is still the mesh occupancy of the batch. The field is the outer sample.
 
 `play_ai_inference.rs` passed `hz` both inside the format string and as an extra argument, so `cargo build --examples` stopped there. That extra argument is removed. The release build of the library and every example now finishes.
 
+## A legal 64→32 tile seats
+
+The eight `ffn-tile-*` files stay refused. Their `gemv` layer is padding Valid and 8-bit weights, and the loaded parameters cannot be rewritten.
+
+A new v1 model of the same 64→32 shape does seat. Input 1×1×64 at 4 bits, one convolution, kernel 1×1, 32 filters, padding Same, weights 4-bit, activation off, weights filled with 1. It mapped. One frame took **1,466 cycles, 0.0049 ms**, 32 outputs, and a frame of 15s differed from zeros. A fully connected layer, 32 units, 4-bit, activation off, mapped at **1,395 cycles**.
+
+The refusal is the file. The chip runs a 4-bit 1×1 convolution with Same padding.
+
+## Mesh energy on the fast KWS image
+
+The SoC power meter was enabled. This card has no PCI `power1_average` rail. During a KWS burst the meter returned 3 samples, 864 to 946 mW, average 891 mW. At 84,062 cycles that is **0.250 mJ** of mesh energy for one frame. Three samples are a range, not a scope trace.
+
 ## What this does not claim
 
-On-die seating deletes host lag and seats whichever image was mapped. The host chooses the image. On this v1 AKD1000 the choice that changes the clock is the wide-convolution split. HwPr does not find a faster one. The dense GEMV tiles and the v2 KWS file do not seat here at all.
+On-die seating deletes host lag and seats whichever image was mapped. The host chooses the image. On this v1 AKD1000 the choice that changes the clock is the wide-convolution split. HwPr does not find a faster one. The shipped dense GEMV files and the v2 KWS file do not seat. A rebuilt 64→32 convolution with Same padding and 4-bit weights does.
 
-Plate: `whitePaper/data/eastgate-library-seats-2026-12-21.json`.
+Plates: `whitePaper/data/eastgate-library-seats-2026-12-21.json`, `whitePaper/data/eastgate-clk-tile-energy-2026-12-21.json`.

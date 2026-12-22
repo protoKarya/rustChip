@@ -1,0 +1,31 @@
+{
+  "ts": "2026-12-21T19:25:00-05:00",
+  "published": true,
+  "clock_hz": 300000000,
+  "kernel_inference_clk": {
+    "source": "KernelBackend last_inference_clk, buffer timer around predict",
+    "kws_batch1_clk": 83926,
+    "kws_batch1_silicon_ms": 0.2798,
+    "kws_batch1_wall_ms": 1.266,
+    "mnist_batch1_clk": 195442,
+    "mnist_batch1_silicon_ms": 0.6515,
+    "mobilenet_batch1_clk": 4807326,
+    "mobilenet_batch1_silicon_ms": 16.0244,
+    "plant_batch1_clk": 14778775,
+    "plant_batch1_silicon_ms": 49.2626
+  },
+  "tile_64x32": {
+    "conv_same_4bit_activation_off": {"clk": 1466, "silicon_ms": 0.0049, "out": 32, "ones_differ": true},
+    "fully_connected_4bit_activation_off": {"clk": 1395, "silicon_ms": 0.0046, "out": 32, "ones_differ": true},
+    "original_file_refusal": "gemv padding Valid and weights_bits 8"
+  },
+  "kws_power": {
+    "meter": "device.soc power meter",
+    "avg_mw": 891.33,
+    "min_mw": 864.0,
+    "max_mw": 946.0,
+    "n": 3,
+    "inference_clk": 84062,
+    "mesh_energy_mJ": 0.2498
+  }
+}

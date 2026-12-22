@@ -1,6 +1,7 @@
 #include "akida_kernel_host.h"
 
 #include <akida/dense.h>
+#include <akida/hardware_device.h>
 #include <akida/layer.h>
 #include <akida/map_constraints.h>
 #include <akida/model.h>
@@ -27,6 +28,7 @@ std::mutex g_mu;
 akida::ModelPtr g_model;
 uint32_t g_in_elems = 0;
 uint32_t g_out_elems = 0;
+uint32_t g_inference_clk = 0;
 
 void set_err(char* err, size_t err_len, const std::string& msg) {
   if (!err || err_len == 0) {
@@ -251,6 +253,7 @@ extern "C" int akida_k_load(const uint8_t* fb, size_t fb_len, uint32_t* in_elems
     g_model.reset();
     g_in_elems = 0;
     g_out_elems = 0;
+    g_inference_clk = 0;
     set_err(err, err_len, e.what());
     return -1;
   }
@@ -286,7 +289,18 @@ extern "C" int akida_k_infer(const uint8_t* input, size_t input_len, float* outp
     akida::DenseConstPtr dense = akida::Dense::create_view(
         reinterpret_cast<const char*>(input), akida::TensorType::uint8, batch_shape,
         akida::Dense::Layout::RowMajor);
+    auto dev = hardware_device();
+    auto* hw = dev->hardware();
+    if (!hw) {
+      throw std::runtime_error("kernel device has no hardware clock");
+    }
+    hw->toggle_clock_counter(false);
+    hw->toggle_clock_counter(true);
+    const uint32_t before = hw->read_clock_counter();
     auto out = g_model->predict(dense, batch);
+    const uint32_t after = hw->read_clock_counter();
+    hw->toggle_clock_counter(false);
+    g_inference_clk = after - before;
     if (out->size() != need) {
       throw std::runtime_error("predict size " + std::to_string(out->size()) +
                                " != class vector " + std::to_string(need));
@@ -322,9 +336,15 @@ extern "C" int akida_k_infer(const uint8_t* input, size_t input_len, float* outp
   }
 }
 
+extern "C" uint32_t akida_k_inference_clk(void) {
+  std::lock_guard<std::mutex> lock(g_mu);
+  return g_inference_clk;
+}
+
 extern "C" void akida_k_unload(void) {
   std::lock_guard<std::mutex> lock(g_mu);
   g_model.reset();
   g_in_elems = 0;
   g_out_elems = 0;
+  g_inference_clk = 0;
 }

@@ -24,6 +24,7 @@ unsafe extern "C" {
         err: *mut c_char,
         err_len: usize,
     ) -> c_int;
+    fn akida_k_inference_clk() -> u32;
     fn akida_k_unload();
 }
 
@@ -64,7 +65,7 @@ pub fn load_flatbuffer(fb: &[u8]) -> Result<(u32, u32)> {
     Ok((in_elems, out_elems))
 }
 
-pub fn infer_u8(input: &[u8], output_len: usize) -> Result<Vec<f32>> {
+pub fn infer_u8(input: &[u8], output_len: usize) -> Result<(Vec<f32>, u32)> {
     let mut err = [0u8; 512];
     let mut output = vec![0.0f32; output_len];
     let mut written = 0usize;
@@ -83,7 +84,8 @@ pub fn infer_u8(input: &[u8], output_len: usize) -> Result<Vec<f32>> {
         return Err(AkidaError::hardware_error(take_err(&err)));
     }
     output.truncate(written);
-    Ok(output)
+    let clk = unsafe { akida_k_inference_clk() };
+    Ok((output, clk))
 }
 
 pub fn unload() {

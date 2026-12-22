@@ -45,7 +45,7 @@ KWS on-die stream: **3571 Hz**. MobileNet on-die stream: **62.4 Hz**.
 ## What the card already does
 
 - Live 20 ms KWS: **49.99 Hz**, RTX 4070 **7.4 W P8**
-- NPU power **1.00–1.07 W**
+- NPU power on the fast KWS image, SoC meter: **864–946 mW** (average 891 mW). Mesh energy at 84,062 cycles: **0.250 mJ**. The earlier path figure was 1.00–1.07 W.
 - Concert KWS **1.18 ms** while the 4070 drew **168 W**
 - Tiny-frame lag **~0.81 ms**; 224×224 lag **~5.5 ms**
 - Large-frame effective path **~33 MB/s** (6.7% of Gen2 x1)

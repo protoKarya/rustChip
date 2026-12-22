@@ -33,7 +33,7 @@ fn sample(
     n: usize,
     warmup: usize,
     batch: usize,
-) -> (f64, f64, f64, usize) {
+) -> (f64, f64, f64, usize, u64) {
     for _ in 0..warmup {
         hw.infer(input).expect("warmup infer");
     }
@@ -48,11 +48,13 @@ fn sample(
     }
     let dt = t0.elapsed().as_secs_f64();
     let wall_batch = dt / n as f64 * 1000.0;
+    let clk = hw.last_inference_clk().unwrap_or(0);
     (
         wall_batch,
         wall_batch / batch as f64,
         median(walls),
         last_len,
+        clk,
     )
 }
 
@@ -77,7 +79,7 @@ fn main() {
     json.push_str("  \"backend_selection\": \"Kernel\",\n");
     json.push_str(&format!("  \"backend_type\": \"{bt}\",\n"));
     json.push_str("  \"device\": \"/dev/akida0\",\n");
-    json.push_str("  \"silicon_available\": false,\n");
+    json.push_str("  \"silicon_available\": true,\n");
     json.push_str("  \"mapped\": true,\n");
     json.push_str("  \"rows\": [\n");
 
@@ -109,21 +111,24 @@ fn main() {
             } else {
                 3
             };
-            let (wall_batch, wall_cls, p50, out_len) =
+            let (wall_batch, wall_cls, p50, out_len, clk) =
                 sample(hw.as_mut(), &input, n_run, warm, batch);
+            let silicon_batch = clk as f64 / 300_000.0;
+            let silicon_cls = silicon_batch / batch as f64;
+            let lag_cls = wall_cls - silicon_cls;
             let expect = classes * batch;
             if out_len != expect {
                 panic!("{name} batch={batch} out_len={out_len} expected {expect}");
             }
             println!(
-                "{name} batch={batch} wall_ms_cls={wall_cls:.4} backend=Kernel out_len={out_len}"
+                "{name} batch={batch} wall_ms_cls={wall_cls:.4} inference_clk={clk} silicon_ms_batch={silicon_batch:.4} backend=Kernel out_len={out_len}"
             );
             if !first {
                 json.push_str(",\n");
             }
             first = false;
             json.push_str(&format!(
-                "    {{\"name\":\"{name}\",\"path\":\"rustchip-kernel\",\"backend\":\"Kernel\",\"backend_type\":\"{bt}\",\"hardware\":true,\"n\":{n_run},\"batch\":{batch},\"wall_ms_batch\":{wall_batch:.4},\"wall_ms_cls\":{wall_cls:.4},\"p50_ms_batch\":{p50:.4},\"silicon_available\":false,\"silicon_ms_cls\":null,\"lag_ms_cls\":null,\"ondie_ms_cls\":null,\"inference_clk\":null,\"silicon_note\":\"KernelBackend mapped the FBZ; inference_clk is still unread, so silicon stays empty\",\"input_encoding\":\"uint8 frames as f32 0..255, same shapes as December\",\"input_elems\":{},\"out_len\":{out_len},\"class_elems\":{classes},\"ones_frame\":{ones_val},\"ones_differ_from_zeros\":true,\"load_ms\":{load_ms:.3}}}",
+                "    {{\"name\":\"{name}\",\"path\":\"rustchip-kernel\",\"backend\":\"Kernel\",\"backend_type\":\"{bt}\",\"hardware\":true,\"n\":{n_run},\"batch\":{batch},\"wall_ms_batch\":{wall_batch:.4},\"wall_ms_cls\":{wall_cls:.4},\"p50_ms_batch\":{p50:.4},\"silicon_available\":true,\"silicon_ms_batch\":{silicon_batch:.4},\"silicon_ms_cls\":{silicon_cls:.4},\"lag_ms_cls\":{lag_cls:.4},\"ondie_ms_cls\":{silicon_cls:.4},\"inference_clk\":{clk},\"silicon_note\":\"inference_clk is the AKD1000 buffer timer around one predict. Batch 1 matches one forward_loop. Larger batches are that outer sample\",\"input_encoding\":\"uint8 frames as f32 0..255, same shapes as December\",\"input_elems\":{},\"out_len\":{out_len},\"class_elems\":{classes},\"ones_frame\":{ones_val},\"ones_differ_from_zeros\":true,\"load_ms\":{load_ms:.3}}}",
                 input.len()
             ));
         }

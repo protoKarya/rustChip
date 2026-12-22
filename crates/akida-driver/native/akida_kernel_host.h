@@ -16,6 +16,8 @@ int akida_k_load(const uint8_t* fb, size_t fb_len, uint32_t* in_elems,
 int akida_k_infer(const uint8_t* input, size_t input_len, float* output,
                   size_t output_len, size_t* written, char* err, size_t err_len);
 
+uint32_t akida_k_inference_clk(void);
+
 void akida_k_unload(void);
 
 #ifdef __cplusplus

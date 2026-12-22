@@ -88,8 +88,10 @@ NPU's chipset Gen2 x1 tax.
 These wins do not need on-die integration:
 
 - **Always-on sense.** Live KWS at 50 Hz with the 4070 asleep in P8.
-- **Energy.** NPU classify power **1.00–1.07 W**. KWS energy about
-  **1.16 mJ** on the NPU path.
+- **Energy.** An earlier path figure was **1.00–1.07 W** and about
+  **1.16 mJ**. The SoC meter on the fast KWS image read **864–946 mW**
+  (average 891 mW, three samples). At 84,062 cycles that is **0.250 mJ**
+  of mesh energy. This card has no PCI `power1_average` rail.
 - **Concert.** KWS stayed **1.18 ms** while the 4070 drew **168 W**.
   MobileNet silicon stayed **16.03 ms** under GPU load; wall lag grew
   because the controller and DMI were busy.
@@ -169,8 +171,8 @@ lag is latency. Large-frame lag is a slow path, not the 500 MB/s wire.
 
 If the same NP mesh sat on the CPU die or the GPU die:
 
-- KWS batch-1 becomes **0.28 ms** on the Python program image, ahead of the i9 Akida path. The kernel host's image of that same file measures **1.30 ms** on the same counter. Seating removes lag for the image that was mapped.
-- MobileNet batch-1 becomes **16.0 ms** on the Python image. The kernel image measures **41.7 ms**.
+- KWS batch-1 becomes **0.28 ms**. The rebuilt kernel host maps the same fast image and returns **83,926 cycles** (0.280 ms) from its own buffer-timer read. The earlier Minimal map of that file was 1.30 ms. Seating removes lag for the image that was mapped.
+- MobileNet batch-1 becomes **16.02 ms**. The kernel host now returns **4,807,326 cycles**. The earlier Minimal map was 41.7 ms.
 - KWS stream becomes **3571 Hz**.
 - MobileNet stream becomes **62.4 Hz**.
 - The 4070 can stay in P8 while the NPU hears, because the NPU no longer

@@ -60,6 +60,15 @@ pub trait NpuBackend: Debug + Send + Sync {
     /// Returns error if inference fails (hardware error, timeout).
     fn infer(&mut self, input: &[f32]) -> Result<Vec<f32>>;
 
+    /// Mesh cycles from the last `infer`, read off the AKD1000 buffer timer.
+    ///
+    /// `None` when the backend has no hardware counter. On the kernel path this
+    /// is the timer delta around `predict`, which matches Python `inference_clk`
+    /// at batch 1.
+    fn last_inference_clk(&self) -> Option<u64> {
+        None
+    }
+
     /// Measure current power draw
     ///
     /// Returns actual measurement, not estimate
