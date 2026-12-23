@@ -8,6 +8,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **Software NPU seat, eastGate 23 Dec 2026** — pure-Rust `.fbz` executor
+  beside the AKD1000, the same split bearDog uses for software and hardware
+  HSM. `akida infer --backend software` never opens `/dev/akida0`.
+  `--backend auto` falls back to software when the device is busy. MNIST
+  and KWS matched Akida `predict` exactly. Charlm argmax stayed 17.
+  Paper: `whitePaper/explorations/SOFTWARE_NPU_SEAT_2026-12-23.md`.
+  Plate: `whitePaper/data/eastgate-software-npu-2026-12-23.json`.
+
 - **AKD1000 capability, eastGate 23 Dec 2026** — live kernel-path infer
   through rustChip and toadStool. The chip classifies KWS sound, PlantVillage
   and MobileNet images, and MNIST digits, and the character LM writes

@@ -72,5 +72,7 @@ cargo test --workspace
 | Understand the ecosystem | [LEVERAGE.md](LEVERAGE.md) |
 | Run on real Akida hardware | [specs/INTEGRATION_GUIDE.md](specs/INTEGRATION_GUIDE.md) |
 | Map a `.fbz` on the kernel driver | `akida infer model.fbz in.bin out.bin` |
+| Run a `.fbz` on the software NPU | `akida infer model.fbz in.bin out.bin --backend software` |
 | Read the 23 Dec capability | [whitePaper/explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md](whitePaper/explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md) |
+| Read the software NPU seat | [whitePaper/explorations/SOFTWARE_NPU_SEAT_2026-12-23.md](whitePaper/explorations/SOFTWARE_NPU_SEAT_2026-12-23.md) |
 | Verify reproducibility | `cargo run -p akida-cli -- guidestone` |

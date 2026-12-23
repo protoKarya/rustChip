@@ -36,6 +36,7 @@ For the broader project, see [primals.eco](https://primals.eco).
 | [`explorations/AKD1000_LIBRARY_SEATS_2026-12-21.md`](explorations/AKD1000_LIBRARY_SEATS_2026-12-21.md) | Measured library seats: KWS, MNIST, MobileNet, PlantVillage, charlm, FFN tiles. |
 | [`explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md`](explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md) | Character LM on the AKD1000, rustChip `infer`, toadStool NPU seat. |
 | [`explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md`](explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md) | **NPU capability** — sound and image ingest, character generate, mapped seat, honest media limits. |
+| [`explorations/SOFTWARE_NPU_SEAT_2026-12-23.md`](explorations/SOFTWARE_NPU_SEAT_2026-12-23.md) | **Software NPU** — pure-Rust `.fbz` executor beside the AKD1000, with hardware / software / auto seats. |
 
 ---
 

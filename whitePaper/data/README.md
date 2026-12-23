@@ -9,6 +9,7 @@ These plates are the reproduction data for:
 - [`../explorations/SILICON_COMPARISON.md`](../explorations/SILICON_COMPARISON.md)
 - [`../explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md`](../explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md)
 - [`../explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md`](../explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md)
+- [`../explorations/SOFTWARE_NPU_SEAT_2026-12-23.md`](../explorations/SOFTWARE_NPU_SEAT_2026-12-23.md)
 - [`../explorations/NPU_ON_GPU_DIE.md`](../explorations/NPU_ON_GPU_DIE.md)
 - [`../outreach/akida/SILICON_COMPARISON.md`](../outreach/akida/SILICON_COMPARISON.md)
 
@@ -24,6 +25,7 @@ These plates are the reproduction data for:
 | [`akida-toad-npu-lm-reuse-2026-12-23.json`](akida-toad-npu-lm-reuse-2026-12-23.json) | Mapped seat + `reuse_model` character LM |
 | [`eastgate-npu-media-play-2026-12-23.json`](eastgate-npu-media-play-2026-12-23.json) | Sound, image, digit ingest and text generate play |
 | [`eastgate-mnist-retry-2026-12-23.json`](eastgate-mnist-retry-2026-12-23.json) | Font-drawn MNIST 0/1/2/7 on the mapped seat |
+| [`eastgate-software-npu-2026-12-23.json`](eastgate-software-npu-2026-12-23.json) | CPU software NPU `.fbz` seat beside the AKD1000 |
 
 ## Accounting
 

@@ -36,12 +36,17 @@ speech, diffusion images, and video models are not on this SRAM.
 | toadStool, reship `.fbz` every token | same sentence | 208.317 | 121088 |
 | toadStool mapped seat + `reuse_model` | same sentence | **4.766** | 120936 |
 
-`akida infer` is the kernel-path CLI. Seed `gaia hea` returns next char `r`.
+`akida infer` defaults to the kernel path. `--backend software` runs the
+same `.fbz` on the pure-Rust CPU NPU and never opens `/dev/akida0`.
+`--backend auto` prefers hardware and falls back to software when the
+device is busy. Seed `gaia hea` returns next char `r` on both seats.
+MNIST and KWS matched Akida `predict` exactly on the software seat.
 Longer context 16 mapped and matched software on 8834 / 8834 windows; after
 quantize the greedy text left the corpus. Host melody, score sheet, and
 video are renders of the NPU sentence. Full notes:
 [`whitePaper/explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md`](whitePaper/explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md),
-[`whitePaper/explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md`](whitePaper/explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md).
+[`whitePaper/explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md`](whitePaper/explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md),
+[`whitePaper/explorations/SOFTWARE_NPU_SEAT_2026-12-23.md`](whitePaper/explorations/SOFTWARE_NPU_SEAT_2026-12-23.md).
 
 ---
 

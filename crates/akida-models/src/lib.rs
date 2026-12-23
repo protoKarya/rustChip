@@ -60,6 +60,7 @@ mod parser;
 pub mod quantize;
 pub mod schema;
 pub mod schema_parser;
+pub mod software_npu;
 mod shapes;
 mod weights;
 pub mod guidestone;

@@ -95,6 +95,10 @@ The chip classifies sound and images and writes characters. Full note:
 | MNIST font digits | 0, 1, 2, 7 correct |
 | charlm-conv | `gaia hears the room and sees the screen. kevin walks the` |
 | Mapped seat later token | **4.766 ms** RPC, clk 120936 |
+| Software NPU, MNIST/KWS | exact `predict` match on the CPU seat |
+
+The software NPU runs the same `.fbz` on the CPU when the AKD1000 is busy.
+Note: [`../../explorations/SOFTWARE_NPU_SEAT_2026-12-23.md`](../../explorations/SOFTWARE_NPU_SEAT_2026-12-23.md).
 
 ## Key Numbers (AKD1000, eastGate, 21 Dec 2026)
 

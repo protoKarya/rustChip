@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-23",
+  "published": true,
+  "host": "eastGate",
+  "seat": "software-npu",
+  "driver": "cpu",
+  "hardware_held_by_kws_pid": 528911,
+  "device_opened_by_software": false,
+  "vfio": false,
+  "compare": "akida.Model.predict",
+  "runs": [
+    {
+      "model": "charlm-conv-v1.fbz",
+      "frame": "gaia hea",
+      "backend": "software",
+      "argmax": 17,
+      "python_argmax": 17,
+      "maxabs_predict": 0.12961578369140625,
+      "wall_ms": 0.664
+    },
+    {
+      "model": "charlm-conv-v1.fbz",
+      "frame": "gaia hea",
+      "backend": "auto",
+      "seat": "auto-software",
+      "argmax": 17,
+      "python_argmax": 17,
+      "maxabs_predict": 0.12961578369140625,
+      "wall_ms": 0.675
+    },
+    {
+      "model": "gxnor-mnist-v1.fbz",
+      "frame": "stroke",
+      "backend": "software",
+      "argmax": 1,
+      "python_argmax": 1,
+      "maxabs_predict": 0.0,
+      "wall_ms": 4.100
+    },
+    {
+      "model": "gxnor-mnist-v1.fbz",
+      "frame": "random seed 7",
+      "backend": "software",
+      "argmax": 8,
+      "python_argmax": 8,
+      "maxabs_predict": 0.0,
+      "wall_ms": 4.320
+    },
+    {
+      "model": "ds-cnn-kws-v1.fbz",
+      "frame": "random seed 7",
+      "backend": "software",
+      "argmax": 20,
+      "python_argmax": 20,
+      "maxabs_predict": 0.0,
+      "wall_ms": 1.882
+    },
+    {
+      "model": "mobilenet-imagenet-a025-v1.fbz",
+      "frame": "random seed 7",
+      "backend": "software",
+      "argmax": 533,
+      "python_argmax": 533,
+      "maxabs_predict": 1.2065365314483643,
+      "wall_ms": 31.257
+    }
+  ],
+  "limits": {
+    "charlm": "argmax match; two fc0 ceil-boundary neurons; logits not bit-identical",
+    "mobilenet": "argmax match on this frame; two conv0 activation boundary samples; later logits not exact",
+    "gpu": "coralReef shaders are not a .fbz NPU seat yet"
+  }
+}

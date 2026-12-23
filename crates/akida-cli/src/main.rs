@@ -9,7 +9,7 @@
 //!   akida bind-vfio <pcie-addr>      Bind device to vfio-pci (root)
 //!   akida unbind-vfio <pcie-addr>    Unbind from vfio-pci (root)
 //!   akida parse <file.fbz>           Parse and inspect an Akida model file
-//!   akida infer <fbz> <in> <out>     Map a .fbz on the kernel driver and infer
+//!   akida infer <fbz> <in> <out>     Run a .fbz on hardware, software, or auto
 //!   akida zoo-status [dir]           Show model zoo cache status
 //!   akida guidestone [dir]           Run guideStone self-leveling validation
 //! ```
@@ -58,10 +58,13 @@ enum Cmd {
         /// Path to .fbz model file.
         file: String,
     },
-    /// Map a `.fbz` through `akida-pcie` (`/dev/akida0`) and write the class vector.
+    /// Run a `.fbz` and write the class vector.
     ///
     /// Input is raw `uint8` bytes. Output is little-endian `float32` logits.
-    /// VFIO is not used.
+    /// `--backend hardware` maps through `akida-pcie` (`/dev/akida0`).
+    /// `--backend software` runs the pure-Rust CPU NPU and never opens the device.
+    /// `--backend auto` prefers hardware and falls back to software when the
+    /// device is missing or busy. VFIO is not used.
     Infer {
         /// Path to .fbz model file.
         model: String,
@@ -69,6 +72,9 @@ enum Cmd {
         input: String,
         /// Path to write float32 output.
         output: String,
+        /// Seat: hardware (default), software, or auto.
+        #[arg(long, default_value = "hardware")]
+        backend: String,
     },
     /// Show model zoo cache status.
     ZooStatus {
@@ -135,7 +141,8 @@ fn main() -> Result<()> {
             model,
             input,
             output,
-        } => cmd_infer(&model, &input, &output)?,
+            backend,
+        } => cmd_infer(&model, &input, &output, &backend)?,
         Cmd::ZooStatus { dir } => cmd_zoo_status(&dir)?,
         Cmd::Guidestone { dir } => cmd_guidestone(&dir)?,
         Cmd::Convert {
@@ -289,7 +296,9 @@ fn cmd_setup() -> Result<()> {
     println!("Akida NPU Setup");
     println!("================");
     let mut setup = akida_driver::setup::NpuSetup::new();
-    setup.run().map_err(|e| anyhow::anyhow!("Setup failed: {e}"))?;
+    setup
+        .run()
+        .map_err(|e| anyhow::anyhow!("Setup failed: {e}"))?;
     println!("\nSetup complete. Run `akida verify` to confirm.");
     Ok(())
 }
@@ -386,44 +395,107 @@ fn cmd_verify() -> Result<()> {
     Ok(())
 }
 
-fn cmd_infer(model: &str, input: &str, output: &str) -> Result<()> {
+fn write_logits(output: &str, logits: &[f32]) -> Result<usize> {
+    let mut out = Vec::with_capacity(logits.len() * 4);
+    for v in logits {
+        out.extend_from_slice(&v.to_le_bytes());
+    }
+    std::fs::write(output, out)?;
+    Ok(logits
+        .iter()
+        .enumerate()
+        .max_by(|a, b| a.1.partial_cmp(b.1).unwrap_or(std::cmp::Ordering::Equal))
+        .map(|(i, _)| i)
+        .unwrap_or(0))
+}
+
+fn infer_software(model_bytes: &[u8], input_bytes: &[u8]) -> Result<(Vec<f32>, f64)> {
+    let npu = akida_models::software_npu::SoftwareNpu::from_fbz(model_bytes)
+        .map_err(|e| anyhow::anyhow!("software npu: {e}"))?;
+    let started = std::time::Instant::now();
+    let logits = npu
+        .infer_u8(input_bytes)
+        .map_err(|e| anyhow::anyhow!("software infer: {e}"))?;
+    Ok((logits, started.elapsed().as_secs_f64() * 1000.0))
+}
+
+fn infer_hardware(model_bytes: &[u8], input_bytes: &[u8]) -> Result<(Vec<f32>, u64, f64)> {
     use akida_driver::NpuBackend;
     use akida_driver::backends::kernel::KernelBackend;
 
-    let model_bytes = std::fs::read(model)?;
-    let input_bytes = std::fs::read(input)?;
-    if input_bytes.is_empty() {
-        anyhow::bail!("input buffer is empty");
-    }
-    let mut backend = KernelBackend::init("/dev/akida0")
-        .map_err(|e| anyhow::anyhow!("kernel backend: {e}"))?;
+    let mut backend =
+        KernelBackend::init("/dev/akida0").map_err(|e| anyhow::anyhow!("kernel backend: {e}"))?;
     backend
-        .load_model(&model_bytes)
+        .load_model(model_bytes)
         .map_err(|e| anyhow::anyhow!("map .fbz: {e}"))?;
     let frame: Vec<f32> = input_bytes.iter().map(|&b| f32::from(b)).collect();
     let started = std::time::Instant::now();
     let logits = backend
         .infer(&frame)
         .map_err(|e| anyhow::anyhow!("infer: {e}"))?;
-    let wall_ms = started.elapsed().as_secs_f64() * 1000.0;
-    let mut out = Vec::with_capacity(logits.len() * 4);
-    for v in &logits {
-        out.extend_from_slice(&v.to_le_bytes());
-    }
-    std::fs::write(output, out)?;
-    let argmax = logits
-        .iter()
-        .enumerate()
-        .max_by(|a, b| a.1.partial_cmp(b.1).unwrap_or(std::cmp::Ordering::Equal))
-        .map(|(i, _)| i)
-        .unwrap_or(0);
-    println!(
-        "{{\"dispatch_path\":\"rustChip\",\"driver\":\"akida-pcie\",\"output_elems\":{},\"argmax\":{},\"inference_clk\":{},\"wall_ms\":{:.3}}}",
-        logits.len(),
-        argmax,
+    Ok((
+        logits,
         backend.last_inference_clk().unwrap_or(0),
-        wall_ms
-    );
+        started.elapsed().as_secs_f64() * 1000.0,
+    ))
+}
+
+fn cmd_infer(model: &str, input: &str, output: &str, backend: &str) -> Result<()> {
+    let model_bytes = std::fs::read(model)?;
+    let input_bytes = std::fs::read(input)?;
+    if input_bytes.is_empty() {
+        anyhow::bail!("input buffer is empty");
+    }
+    let mode =
+        akida_models::software_npu::NpuMode::parse(backend).map_err(|e| anyhow::anyhow!("{e}"))?;
+    match mode {
+        akida_models::software_npu::NpuMode::Software => {
+            let (logits, wall_ms) = infer_software(&model_bytes, &input_bytes)?;
+            let argmax = write_logits(output, &logits)?;
+            println!(
+                "{{\"dispatch_path\":\"software-npu\",\"driver\":\"cpu\",\"output_elems\":{},\"argmax\":{},\"wall_ms\":{:.3}}}",
+                logits.len(),
+                argmax,
+                wall_ms
+            );
+        }
+        akida_models::software_npu::NpuMode::Hardware => {
+            let (logits, clk, wall_ms) = infer_hardware(&model_bytes, &input_bytes)?;
+            let argmax = write_logits(output, &logits)?;
+            println!(
+                "{{\"dispatch_path\":\"rustChip\",\"driver\":\"akida-pcie\",\"output_elems\":{},\"argmax\":{},\"inference_clk\":{},\"wall_ms\":{:.3}}}",
+                logits.len(),
+                argmax,
+                clk,
+                wall_ms
+            );
+        }
+        akida_models::software_npu::NpuMode::Auto => {
+            match infer_hardware(&model_bytes, &input_bytes) {
+                Ok((logits, clk, wall_ms)) => {
+                    let argmax = write_logits(output, &logits)?;
+                    println!(
+                        "{{\"dispatch_path\":\"rustChip\",\"driver\":\"akida-pcie\",\"seat\":\"auto-hardware\",\"output_elems\":{},\"argmax\":{},\"inference_clk\":{},\"wall_ms\":{:.3}}}",
+                        logits.len(),
+                        argmax,
+                        clk,
+                        wall_ms
+                    );
+                }
+                Err(hw_err) => {
+                    eprintln!("hardware seat unavailable, falling back to software NPU: {hw_err}");
+                    let (logits, wall_ms) = infer_software(&model_bytes, &input_bytes)?;
+                    let argmax = write_logits(output, &logits)?;
+                    println!(
+                        "{{\"dispatch_path\":\"software-npu\",\"driver\":\"cpu\",\"seat\":\"auto-software\",\"output_elems\":{},\"argmax\":{},\"wall_ms\":{:.3}}}",
+                        logits.len(),
+                        argmax,
+                        wall_ms
+                    );
+                }
+            }
+        }
+    }
     Ok(())
 }
 
@@ -441,7 +513,10 @@ fn cmd_parse(file: &str) -> Result<()> {
 
     println!("Akida Model: {file}");
     println!("{}", "=".repeat(60));
-    println!("File size         : {file_size} bytes ({:.2} KB)", file_size as f64 / 1024.0);
+    println!(
+        "File size         : {file_size} bytes ({:.2} KB)",
+        file_size as f64 / 1024.0
+    );
     println!(
         "Decompressed      : {} bytes ({:.2} KB)",
         model.program_size(),
@@ -532,8 +607,7 @@ fn cmd_convert(weights_src: &str, arch: &str, output: &str, bits: u8) -> Result<
             .with_int("weights_bits", i64::from(bits));
 
         for (k, v) in props {
-            ld.properties
-                .push((k.clone(), PropertyValue::Int(*v)));
+            ld.properties.push((k.clone(), PropertyValue::Int(*v)));
         }
 
         // Attach weight data to final layer (or split across layers in future)
@@ -580,7 +654,9 @@ fn import_weights(src: &str) -> Result<Vec<f32>> {
         let mut weights = Vec::with_capacity(n);
         let mut state = 42u64;
         for _ in 0..n {
-            state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            state = state
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             let val = ((state >> 33) as f32 / u32::MAX as f32) * 2.0 - 1.0;
             weights.push(val);
         }
@@ -592,10 +668,7 @@ fn import_weights(src: &str) -> Result<Vec<f32>> {
         anyhow::bail!("Weight file not found: {src}");
     }
 
-    let ext = path
-        .extension()
-        .and_then(|e| e.to_str())
-        .unwrap_or("");
+    let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("");
 
     match ext {
         "npy" => {
@@ -615,13 +688,13 @@ fn import_weights(src: &str) -> Result<Vec<f32>> {
     }
 }
 
-fn parse_arch_spec(
-    arch: &str,
-) -> Result<Vec<(String, String, Vec<(String, i64)>)>> {
+fn parse_arch_spec(arch: &str) -> Result<Vec<(String, String, Vec<(String, i64)>)>> {
     let mut layers = Vec::new();
 
     for (i, token) in arch.split_whitespace().enumerate() {
-        if let Some(args_str) = token.strip_prefix("InputConv(").and_then(|s| s.strip_suffix(')'))
+        if let Some(args_str) = token
+            .strip_prefix("InputConv(")
+            .and_then(|s| s.strip_suffix(')'))
         {
             let args: Vec<&str> = args_str.split(',').collect();
             let channels: i64 = args
@@ -642,8 +715,7 @@ fn parse_arch_spec(
                     ("stride".to_string(), stride),
                 ],
             ));
-        } else if let Some(args_str) = token.strip_prefix("FC(").and_then(|s| s.strip_suffix(')'))
-        {
+        } else if let Some(args_str) = token.strip_prefix("FC(").and_then(|s| s.strip_suffix(')')) {
             let neurons: i64 = args_str
                 .trim()
                 .parse()
@@ -654,16 +726,12 @@ fn parse_arch_spec(
                 "FullyConnected".to_string(),
                 vec![("units".to_string(), neurons)],
             ));
-        } else if let Some(args_str) =
-            token.strip_prefix("SepConv(").and_then(|s| s.strip_suffix(')'))
+        } else if let Some(args_str) = token
+            .strip_prefix("SepConv(")
+            .and_then(|s| s.strip_suffix(')'))
         {
             let args: Vec<&str> = args_str.split(',').collect();
-            let filters: i64 = args
-                .first()
-                .unwrap_or(&"32")
-                .trim()
-                .parse()
-                .unwrap_or(32);
+            let filters: i64 = args.first().unwrap_or(&"32").trim().parse().unwrap_or(32);
             let kernel: i64 = args.get(1).unwrap_or(&"3").trim().parse().unwrap_or(3);
             let stride: i64 = args.get(2).unwrap_or(&"1").trim().parse().unwrap_or(1);
 
@@ -728,8 +796,12 @@ fn cmd_import_onnx(onnx_path: &str, output: Option<&str>) -> Result<()> {
 
     let report = onnx::compatibility_report(&import);
     println!("  Akida Compatibility:");
-    println!("    Supported ops   : {}/{} ({:.0}%)",
-        report.supported_ops, report.total_ops, report.coverage * 100.0);
+    println!(
+        "    Supported ops   : {}/{} ({:.0}%)",
+        report.supported_ops,
+        report.total_ops,
+        report.coverage * 100.0
+    );
     if !report.unsupported_op_types.is_empty() {
         let mut unique: Vec<String> = report.unsupported_op_types.clone();
         unique.sort();
@@ -751,7 +823,12 @@ fn cmd_import_onnx(onnx_path: &str, output: Option<&str>) -> Result<()> {
     if !import.weights.is_empty() {
         println!("  Weight tensors (top 10):");
         for w in import.weights.iter().take(10) {
-            println!("    {:>40} : {:?} ({} params)", w.name, w.shape, w.data.len());
+            println!(
+                "    {:>40} : {:?} ({} params)",
+                w.name,
+                w.shape,
+                w.data.len()
+            );
         }
         if import.weights.len() > 10 {
             println!("    ... and {} more", import.weights.len() - 10);
