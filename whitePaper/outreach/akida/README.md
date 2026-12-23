@@ -81,6 +81,21 @@ module required — and published it as this repository.
 
 ---
 
+
+## Key Numbers (AKD1000, eastGate, 23 December 2026)
+
+Kernel driver `akida-pcie`. rustChip `infer` and toadStool `science.npu.dispatch`.
+The chip classifies sound and images and writes characters. Full note:
+[`../../explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md`](../../explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md).
+
+| Sense | Result |
+|-------|--------|
+| KWS mic frame | `_silence_`, conf 0.794 |
+| PlantVillage | healthy 31, septoria 27, apple 4 |
+| MNIST font digits | 0, 1, 2, 7 correct |
+| charlm-conv | `gaia hears the room and sees the screen. kevin walks the` |
+| Mapped seat later token | **4.766 ms** RPC, clk 120936 |
+
 ## Key Numbers (AKD1000, eastGate, 21 Dec 2026)
 
 CPU controller, PCIe lag stripped, NPU scored on-die. Full brief:

@@ -1,0 +1,65 @@
+{
+  "published": true,
+  "date": "2026-12-23",
+  "device": "eastGate AKD1000",
+  "bdf": "0000:07:00.0",
+  "dev_node": "/dev/akida0",
+  "driver": "akida-pcie",
+  "ip": "v1",
+  "nps": 80,
+  "clock_mhz": 300,
+  "vfio": false,
+  "seat": "toadStool science.npu.dispatch",
+  "bind": "127.0.0.1:7795",
+  "persistent_map": "/tmp/akida-npu.sock",
+  "native": {
+    "sound_in": "ds-cnn-kws classify",
+    "image_in": "PlantVillage and MobileNet classify",
+    "digit_in": "MNIST classify",
+    "text_out": "charlm-conv generate"
+  },
+  "host_from_npu": [
+    "pentatonic melody wav",
+    "score png",
+    "score mp4"
+  ],
+  "not_on_npu": [
+    "speech synthesis",
+    "diffusion image",
+    "native video model",
+    "qwen-class llm"
+  ],
+  "charlm": {
+    "model": "charlm-conv-v1.fbz",
+    "seed": "gaia hea",
+    "generate": "gaia hears the room and sees the screen. kevin walks the",
+    "spawn_rpc_ms": 208.317,
+    "mapped_reship_later_rpc_ms": 59.677,
+    "reuse_mean_rpc_ms": 8.518,
+    "reuse_first_rpc_ms": 184.839,
+    "reuse_later_rpc_ms": 4.766,
+    "reuse_cached_hits": 47,
+    "reuse_cached_wall_ms": 1.67,
+    "reuse_clk": 120936,
+    "reuse_silicon_ms": 0.403
+  },
+  "play": {
+    "kws_class": "_silence_",
+    "kws_conf": 0.794,
+    "kws_clk": 87667,
+    "kws_silicon_ms": 0.292,
+    "plant_healthy_class": 31,
+    "plant_septoria_class": 27,
+    "plant_apple_class": 4,
+    "mobilenet_class": 325,
+    "mnist_retry": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "7": 7
+    },
+    "melody_seconds": 8.62,
+    "video_frames": 68,
+    "video_fps": 8
+  }
+}

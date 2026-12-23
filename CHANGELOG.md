@@ -8,6 +8,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **AKD1000 capability, eastGate 23 Dec 2026** — live kernel-path infer
+  through rustChip and toadStool. The chip classifies KWS sound, PlantVillage
+  and MobileNet images, and MNIST digits, and the character LM writes
+  `gaia hears the room and sees the screen. kevin walks the`. A persistent
+  mapped seat plus `reuse_model` brought later tokens to **4.766 ms** RPC.
+  Paper: `whitePaper/explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md`.
+  Compact plate: `whitePaper/data/eastgate-npu-capability-2026-12-23.json`.
+
 - **Silicon comparison, eastGate 21 Dec 2026** — measured CPU / GPU / NPU
   comparison with PCIe lag stripped so the AKD1000 is scored on-die.
   Papers: `whitePaper/explorations/SILICON_COMPARISON.md`, BrainChip brief

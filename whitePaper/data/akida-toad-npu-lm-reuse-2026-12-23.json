@@ -1,0 +1,37 @@
+{
+  "ts": "2026-12-23T09:24:50-0500",
+  "published": true,
+  "seat": "toadStool science.npu.dispatch reuse",
+  "bind": "127.0.0.1:7795",
+  "model": "charlm-conv-v1.fbz",
+  "seed": "gaia hea",
+  "generate": "gaia hears the room and sees the screen. kevin walks the",
+  "mean_rpc_ms": 8.518,
+  "first_rpc_ms": 184.839,
+  "later_mean_rpc_ms": 4.766,
+  "cached_hits": 47,
+  "first_adapter": {
+    "dispatch_path": "akida-seat",
+    "device": "PCIe/NSoC_v2/0",
+    "driver": "akida-pcie",
+    "cached": false,
+    "input_shape": [8, 28, 1],
+    "output_elems": 28,
+    "argmax": 17,
+    "inference_clk": 120936,
+    "wall_ms": 21.514
+  },
+  "second_adapter": {
+    "dispatch_path": "akida-seat",
+    "device": "PCIe/NSoC_v2/0",
+    "driver": "akida-pcie",
+    "cached": true,
+    "input_shape": [8, 28, 1],
+    "output_elems": 28,
+    "argmax": 18,
+    "inference_clk": 120936,
+    "wall_ms": 1.67
+  },
+  "dispatch_modes": ["drm", "akida", "npu"],
+  "npu_count": 1
+}

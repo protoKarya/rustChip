@@ -15,17 +15,32 @@ All active development is in the crates and directories below.
 
 ## Latest measured silicon — eastGate, 23 December 2026
 
-Character LM on the live AKD1000, kernel driver `akida-pcie`. toadStool
-enumerates the chip and dispatches `.fbz` through rustChip `infer`.
+AKD1000 capability on the live kernel driver `akida-pcie`. rustChip `infer`
+maps a `.fbz` on `/dev/akida0`. toadStool enumerates the chip and dispatches
+through `science.npu.dispatch`. VFIO was not used.
 
-| Path | Generate | HW/SW agree | silicon ms | clk |
-|---|---|---:|---:|---:|
-| Python Akida map | `gaia hears the room and sees the screen. kevin walks the` | 4552 / 4552 | 0.4027 | 120806.7 |
-| toadStool NPU seat | same sentence | — | — | 121088 |
+The chip classifies sound and images, and it writes characters. Native
+speech, diffusion images, and video models are not on this SRAM.
+
+| Sense | Result |
+|---|---|
+| Sound in, DS-CNN KWS | mic frame `_silence_`, conf 0.794, clk 87667 |
+| Image in, PlantVillage | healthy 31, septoria 27, apple 4 |
+| Image in, MobileNet | tomato leaf class 325 |
+| Digit in, MNIST | 0, 1, 2, 7 correct |
+| Text out, charlm-conv | `gaia hears the room and sees the screen. kevin walks the` |
+
+| Path | Generate | later RPC ms | clk |
+|---|---|---:|---:|
+| Python Akida map | same sentence | — | 120806.7 |
+| toadStool, reship `.fbz` every token | same sentence | 208.317 | 121088 |
+| toadStool mapped seat + `reuse_model` | same sentence | **4.766** | 120936 |
 
 `akida infer` is the kernel-path CLI. Seed `gaia hea` returns next char `r`.
 Longer context 16 mapped and matched software on 8834 / 8834 windows; after
-quantize the greedy text left the corpus. Full note:
+quantize the greedy text left the corpus. Host melody, score sheet, and
+video are renders of the NPU sentence. Full notes:
+[`whitePaper/explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md`](whitePaper/explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md),
 [`whitePaper/explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md`](whitePaper/explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md).
 
 ---

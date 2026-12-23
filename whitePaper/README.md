@@ -33,6 +33,9 @@ For the broader project, see [primals.eco](https://primals.eco).
 | [`explorations/RUST_AT_SILICON.md`](explorations/RUST_AT_SILICON.md) | What would it take to go full Rust from application to silicon? What's the timeline? |
 | [`explorations/VFIO_VS_KMOD.md`](explorations/VFIO_VS_KMOD.md) | VFIO userspace driver vs C kernel module — tradeoffs and migration strategy |
 | [`explorations/TANH_CONSTRAINT.md`](explorations/TANH_CONSTRAINT.md) | The bounded ReLU finding: AKD1000 does not implement tanh — impact on ESN architectures |
+| [`explorations/AKD1000_LIBRARY_SEATS_2026-12-21.md`](explorations/AKD1000_LIBRARY_SEATS_2026-12-21.md) | Measured library seats: KWS, MNIST, MobileNet, PlantVillage, charlm, FFN tiles. |
+| [`explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md`](explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md) | Character LM on the AKD1000, rustChip `infer`, toadStool NPU seat. |
+| [`explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md`](explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md) | **NPU capability** — sound and image ingest, character generate, mapped seat, honest media limits. |
 
 ---
 

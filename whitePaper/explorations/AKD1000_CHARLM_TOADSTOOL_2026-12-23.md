@@ -27,6 +27,11 @@ Burst on the Python map: **782 Hz**. Seed: `gaia hea`.
 The toadStool RPC ships the whole `.fbz` on every token, so the 208 ms figure
 is the seat plus JSON, not the mesh.
 
+Later the same morning a persistent mapped seat held the `.fbz` and
+`reuse_model` sent only the frame. Later tokens then ran at **4.766 ms**
+RPC, with cached silicon wall **1.670 ms**. Full capability note:
+[`AKD1000_NPU_CAPABILITY_2026-12-23.md`](AKD1000_NPU_CAPABILITY_2026-12-23.md).
+
 ## Longer context
 
 `charlm-conv-ctx16-v1.fbz` mapped. Input `16×28×1`. Hardware agreed with

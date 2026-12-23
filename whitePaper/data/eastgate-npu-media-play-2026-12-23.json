@@ -1,0 +1,50 @@
+{
+  "published": true,
+  "ts": "2026-12-23T09:27:18-0500",
+  "seat": "toadStool science.npu.dispatch",
+  "bind": "127.0.0.1:7795",
+  "driver": "akida-pcie",
+  "sound_live_before": {
+    "class": "_silence_",
+    "conf": 0.343,
+    "infer_ms": 1.84
+  },
+  "sound_in": {
+    "class": "_silence_",
+    "idx": 0,
+    "conf": 0.794,
+    "rms": 523.0,
+    "rpc_ms": 76.772,
+    "inference_clk": 87667,
+    "wall_ms": 13.613,
+    "input_shape": [49, 10, 1]
+  },
+  "image_in": [
+    {"name": "tomato_healthy", "kind": "plant", "argmax": 31, "rpc_ms": 283.067, "inference_clk": 14915396, "wall_ms": 98.877, "cached": false},
+    {"name": "tomato_septoria", "kind": "plant", "argmax": 27, "rpc_ms": 74.414, "inference_clk": 14901958, "wall_ms": 55.088, "cached": true},
+    {"name": "apple_leaf", "kind": "plant", "argmax": 4, "rpc_ms": 74.651, "inference_clk": 14911687, "wall_ms": 55.434, "cached": true},
+    {"name": "mobilenet_tomato", "kind": "mobilenet", "argmax": 325, "rpc_ms": 119.626, "inference_clk": 5190724, "wall_ms": 55.857, "cached": false},
+    {"name": "digit7_blocky", "kind": "mnist", "argmax": 2, "rpc_ms": 121.395, "inference_clk": 199225, "wall_ms": 23.927, "cached": false, "note": "blocky hand drawing; font-drawn 7 later classified as 7"}
+  ],
+  "text_out": {
+    "seed": "gaia hea",
+    "generate": "gaia hears the room and sees the screen. kevin walks the",
+    "first_rpc_ms": 65.879,
+    "later_mean_rpc_ms": 3.659
+  },
+  "music_out": {
+    "seconds": 8.62,
+    "source": "charlm sentence mapped to pentatonic notes",
+    "native_npu": false
+  },
+  "video_out": {
+    "frames": 68,
+    "fps": 8,
+    "native_npu": false
+  },
+  "limits": {
+    "npu_native": ["kws sound classify", "image classify", "digit classify", "char text generate"],
+    "host_from_npu": ["melody wav", "score png", "score mp4"],
+    "not_on_npu": ["speech synthesis", "diffusion image", "native video model", "qwen-class llm"]
+  }
+}

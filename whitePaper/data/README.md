@@ -1,4 +1,4 @@
-# eastGate silicon plates — 21 December 2026
+# eastGate silicon plates — 21–23 December 2026
 
 Measured CPU / GPU / NPU numbers from eastGate. The i9-12900K is the
 controller. The AKD1000 sits on chipset PCIe Gen2 x1. The RTX 4070 is the
@@ -7,6 +7,8 @@ GPU die. NPU silicon time is `inference_clk / 300 MHz` in Performance mode.
 These plates are the reproduction data for:
 
 - [`../explorations/SILICON_COMPARISON.md`](../explorations/SILICON_COMPARISON.md)
+- [`../explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md`](../explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md)
+- [`../explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md`](../explorations/AKD1000_NPU_CAPABILITY_2026-12-23.md)
 - [`../explorations/NPU_ON_GPU_DIE.md`](../explorations/NPU_ON_GPU_DIE.md)
 - [`../outreach/akida/SILICON_COMPARISON.md`](../outreach/akida/SILICON_COMPARISON.md)
 
@@ -18,6 +20,10 @@ These plates are the reproduction data for:
 | [`eastgate-ondie-silicon-2026-12-21.json`](eastgate-ondie-silicon-2026-12-21.json) | Full CPU / NPU / GPU rerun, clock proof, live ear, concert |
 | [`eastgate-pcie-lag-2026-12-21.json`](eastgate-pcie-lag-2026-12-21.json) | Link seat, ideal Gen2 wire time, measured lag, energy |
 | [`eastgate-charlm-toadstool-2026-12-23.json`](eastgate-charlm-toadstool-2026-12-23.json) | Character LM, rustChip infer, toadStool NPU seat |
+| [`eastgate-npu-capability-2026-12-23.json`](eastgate-npu-capability-2026-12-23.json) | Compact 23 Dec capability: ingest, generate, mapped seat |
+| [`akida-toad-npu-lm-reuse-2026-12-23.json`](akida-toad-npu-lm-reuse-2026-12-23.json) | Mapped seat + `reuse_model` character LM |
+| [`eastgate-npu-media-play-2026-12-23.json`](eastgate-npu-media-play-2026-12-23.json) | Sound, image, digit ingest and text generate play |
+| [`eastgate-mnist-retry-2026-12-23.json`](eastgate-mnist-retry-2026-12-23.json) | Font-drawn MNIST 0/1/2/7 on the mapped seat |
 
 ## Accounting
 

@@ -1,0 +1,13 @@
+{
+  "published": true,
+  "ts": "2026-12-23T09:27:47-0500",
+  "model": "gxnor-mnist-v1.fbz",
+  "seat": "toadStool science.npu.dispatch",
+  "driver": "akida-pcie",
+  "rows": [
+    {"digit": 0, "pred": 0, "ok": true, "rpc_ms": 166.67, "inference_clk": 198918, "wall_ms": 25.818, "cached": false},
+    {"digit": 1, "pred": 1, "ok": true, "rpc_ms": 3.872, "inference_clk": 197733, "wall_ms": 1.521, "cached": true},
+    {"digit": 2, "pred": 2, "ok": true, "rpc_ms": 4.452, "inference_clk": 198220, "wall_ms": 1.653, "cached": true},
+    {"digit": 7, "pred": 7, "ok": true, "rpc_ms": 4.837, "inference_clk": 197435, "wall_ms": 1.874, "cached": true}
+  ]
+}
