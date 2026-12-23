@@ -5,6 +5,8 @@
 **MSRV:** Rust 2024 edition
 **Status:** 376 tests passing | 28-model zoo | 5 crates | AKD1000/AKD1500/AKD2500/Pico chip models | pure Rust conversion pipeline | guideStone validated | Phase D sovereign driver | glowplug VFIO lifecycle | HW/SW backends | 5 science demos | CI enabled | **membrane immunity gate exploration active**
 
+[![Collaboration Network](https://img.shields.io/badge/Collaboration_Network-Open_Neuromorphic-blue)](https://open-neuromorphic.org/neuromorphic-computing/)
+
 No Python. No C++ SDK. No MetaTF. No kernel module required.
 
 Forked from [Brainchip-Inc/akida_dw_edma](https://github.com/Brainchip-Inc/akida_dw_edma).
