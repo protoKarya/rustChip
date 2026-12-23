@@ -17,6 +17,7 @@ These plates are the reproduction data for:
 | [`eastgate-silicon-summary-2026-12-21.json`](eastgate-silicon-summary-2026-12-21.json) | Compact key numbers for the comparison |
 | [`eastgate-ondie-silicon-2026-12-21.json`](eastgate-ondie-silicon-2026-12-21.json) | Full CPU / NPU / GPU rerun, clock proof, live ear, concert |
 | [`eastgate-pcie-lag-2026-12-21.json`](eastgate-pcie-lag-2026-12-21.json) | Link seat, ideal Gen2 wire time, measured lag, energy |
+| [`eastgate-charlm-toadstool-2026-12-23.json`](eastgate-charlm-toadstool-2026-12-23.json) | Character LM, rustChip infer, toadStool NPU seat |
 
 ## Accounting
 

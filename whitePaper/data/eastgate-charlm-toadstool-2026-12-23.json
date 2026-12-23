@@ -1,0 +1,44 @@
+{
+  "ts": "2026-12-23T09:16:00-0500",
+  "published": true,
+  "device": "AKD1000",
+  "bdf": "0000:07:00.0",
+  "driver": "akida-pcie",
+  "clock_hz": 300000000,
+  "python_map": {
+    "model": "charlm-conv-v1.fbz",
+    "hw_acc": 0.9912,
+    "sw_hw_agree": 4552,
+    "n_windows": 4552,
+    "generate": "gaia hears the room and sees the screen. kevin walks the",
+    "hw_infer_ms": 2.575,
+    "burst_hz": 782.0,
+    "inference_clk": 120806.7,
+    "silicon_ms": 0.4027
+  },
+  "rustchip_infer": {
+    "seed_window": "gaia hea",
+    "argmax": 17,
+    "next_char": "r",
+    "inference_clk": 120941,
+    "wall_ms": 23.067
+  },
+  "toadstool": {
+    "bind": "127.0.0.1:7795",
+    "dispatch_modes": ["drm", "akida", "npu"],
+    "npu_count": 1,
+    "generate": "gaia hears the room and sees the screen. kevin walks the",
+    "mean_rpc_ms": 208.317,
+    "adapter_clk": 121088
+  },
+  "ctx16": {
+    "model": "charlm-conv-ctx16-v1.fbz",
+    "mapped": true,
+    "train_acc": 1.0,
+    "hw_acc": 0.4405,
+    "sw_hw_agree": 8834,
+    "n_windows": 8834,
+    "match": true,
+    "hw_infer_ms": 6.06
+  }
+}

@@ -9,6 +9,7 @@
 //!   akida bind-vfio <pcie-addr>      Bind device to vfio-pci (root)
 //!   akida unbind-vfio <pcie-addr>    Unbind from vfio-pci (root)
 //!   akida parse <file.fbz>           Parse and inspect an Akida model file
+//!   akida infer <fbz> <in> <out>     Map a .fbz on the kernel driver and infer
 //!   akida zoo-status [dir]           Show model zoo cache status
 //!   akida guidestone [dir]           Run guideStone self-leveling validation
 //! ```
@@ -56,6 +57,18 @@ enum Cmd {
     Parse {
         /// Path to .fbz model file.
         file: String,
+    },
+    /// Map a `.fbz` through `akida-pcie` (`/dev/akida0`) and write the class vector.
+    ///
+    /// Input is raw `uint8` bytes. Output is little-endian `float32` logits.
+    /// VFIO is not used.
+    Infer {
+        /// Path to .fbz model file.
+        model: String,
+        /// Path to raw uint8 input frame.
+        input: String,
+        /// Path to write float32 output.
+        output: String,
     },
     /// Show model zoo cache status.
     ZooStatus {
@@ -118,6 +131,11 @@ fn main() -> Result<()> {
         Cmd::Setup => cmd_setup()?,
         Cmd::Verify => cmd_verify()?,
         Cmd::Parse { file } => cmd_parse(&file)?,
+        Cmd::Infer {
+            model,
+            input,
+            output,
+        } => cmd_infer(&model, &input, &output)?,
         Cmd::ZooStatus { dir } => cmd_zoo_status(&dir)?,
         Cmd::Guidestone { dir } => cmd_guidestone(&dir)?,
         Cmd::Convert {
@@ -365,6 +383,47 @@ fn cmd_verify() -> Result<()> {
         println!("Some checks failed. Run `akida setup` or see docs/SETUP.md.");
     }
 
+    Ok(())
+}
+
+fn cmd_infer(model: &str, input: &str, output: &str) -> Result<()> {
+    use akida_driver::NpuBackend;
+    use akida_driver::backends::kernel::KernelBackend;
+
+    let model_bytes = std::fs::read(model)?;
+    let input_bytes = std::fs::read(input)?;
+    if input_bytes.is_empty() {
+        anyhow::bail!("input buffer is empty");
+    }
+    let mut backend = KernelBackend::init("/dev/akida0")
+        .map_err(|e| anyhow::anyhow!("kernel backend: {e}"))?;
+    backend
+        .load_model(&model_bytes)
+        .map_err(|e| anyhow::anyhow!("map .fbz: {e}"))?;
+    let frame: Vec<f32> = input_bytes.iter().map(|&b| f32::from(b)).collect();
+    let started = std::time::Instant::now();
+    let logits = backend
+        .infer(&frame)
+        .map_err(|e| anyhow::anyhow!("infer: {e}"))?;
+    let wall_ms = started.elapsed().as_secs_f64() * 1000.0;
+    let mut out = Vec::with_capacity(logits.len() * 4);
+    for v in &logits {
+        out.extend_from_slice(&v.to_le_bytes());
+    }
+    std::fs::write(output, out)?;
+    let argmax = logits
+        .iter()
+        .enumerate()
+        .max_by(|a, b| a.1.partial_cmp(b.1).unwrap_or(std::cmp::Ordering::Equal))
+        .map(|(i, _)| i)
+        .unwrap_or(0);
+    println!(
+        "{{\"dispatch_path\":\"rustChip\",\"driver\":\"akida-pcie\",\"output_elems\":{},\"argmax\":{},\"inference_clk\":{},\"wall_ms\":{:.3}}}",
+        logits.len(),
+        argmax,
+        backend.last_inference_clk().unwrap_or(0),
+        wall_ms
+    );
     Ok(())
 }
 

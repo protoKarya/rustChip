@@ -1,0 +1,27 @@
+{
+  "ts": "2026-12-23T08:52:44-0500",
+  "published": true,
+  "device": "PCIe/NSoC_v2/0",
+  "ip": "IpVersion.v1",
+  "driver": "akida-pcie",
+  "model": "charlm-conv-v1.fbz",
+  "input": [
+    8,
+    28,
+    1
+  ],
+  "vocab": "abcdefghijklmnopqrstuvwxyz .",
+  "seed": "gaia hea",
+  "n_windows": 4552,
+  "hw_acc": 0.9912,
+  "sw_hw_agree": 4552,
+  "sw_generate": "gaia hears the room and sees the screen. kevin walks the",
+  "hw_generate": "gaia hears the room and sees the screen. kevin walks the",
+  "match": true,
+  "sw_infer_ms": 0.125,
+  "hw_infer_ms": 2.575,
+  "burst_hz": 782.0,
+  "inference_clk": 120806.7,
+  "silicon_ms": 0.4027,
+  "clock_hz": 300000000
+}

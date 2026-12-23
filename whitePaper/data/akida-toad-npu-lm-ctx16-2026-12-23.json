@@ -1,0 +1,18 @@
+{
+  "ts": "2026-12-23T09:15:30-0500",
+  "published": true,
+  "model": "charlm-conv-ctx16-v1.fbz",
+  "ctx": 16,
+  "vocab": "abcdefghijklmnopqrstuvwxyz .",
+  "train_acc": 1.0,
+  "hw_acc": 0.4405,
+  "sw_hw_agree": 8834,
+  "n_windows": 8834,
+  "sw_generate": "gaia hears the room andassehh akkdtac ian. lhea  helssthe neeati",
+  "hw_generate": "gaia hears the room andassehh akkdtac ian. lhea  helssthe neeati",
+  "match": true,
+  "hw_infer_ms": 6.06,
+  "sw_infer_ms": 0.372,
+  "device": "PCIe/NSoC_v2/0",
+  "driver": "akida-pcie"
+}

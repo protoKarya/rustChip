@@ -1,0 +1,17 @@
+{
+  "ts": "2026-12-23T09:14:01-0500",
+  "published": true,
+  "seat": "toadStool science.npu.dispatch",
+  "bind": "127.0.0.1:7795",
+  "model": "charlm-conv-v1.fbz",
+  "seed": "gaia hea",
+  "generate": "gaia hears the room and sees the screen. kevin walks the",
+  "mean_rpc_ms": 208.317,
+  "first_adapter": "{\"dispatch_path\":\"rustChip\",\"driver\":\"akida-pcie\",\"output_elems\":28,\"argmax\":17,\"inference_clk\":121088,\"wall_ms\":25.210}",
+  "dispatch_modes": [
+    "drm",
+    "akida",
+    "npu"
+  ],
+  "npu_count": 1
+}

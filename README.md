@@ -1,6 +1,6 @@
 # rustChip — Pure Rust Neuromorphic Inference
 
-**Date:** December 21, 2026
+**Date:** December 23, 2026
 **License:** AGPL-3.0-or-later (scyBorg triple)
 **MSRV:** Rust 2024 edition
 **Status:** 376 tests passing | 28-model zoo | 5 crates | AKD1000/AKD1500/AKD2500/Pico chip models | pure Rust conversion pipeline | guideStone validated | Phase D sovereign driver | glowplug VFIO lifecycle | HW/SW backends | 5 science demos | CI enabled | **membrane immunity gate exploration active**
@@ -10,6 +10,23 @@ No Python. No C++ SDK. No MetaTF. No kernel module required.
 Forked from [Brainchip-Inc/akida_dw_edma](https://github.com/Brainchip-Inc/akida_dw_edma).
 C kernel module → deprecated (see [docs/DEPRECATED.md](docs/DEPRECATED.md)).
 All active development is in the crates and directories below.
+
+---
+
+## Latest measured silicon — eastGate, 23 December 2026
+
+Character LM on the live AKD1000, kernel driver `akida-pcie`. toadStool
+enumerates the chip and dispatches `.fbz` through rustChip `infer`.
+
+| Path | Generate | HW/SW agree | silicon ms | clk |
+|---|---|---:|---:|---:|
+| Python Akida map | `gaia hears the room and sees the screen. kevin walks the` | 4552 / 4552 | 0.4027 | 120806.7 |
+| toadStool NPU seat | same sentence | — | — | 121088 |
+
+`akida infer` is the kernel-path CLI. Seed `gaia hea` returns next char `r`.
+Longer context 16 mapped and matched software on 8834 / 8834 windows; after
+quantize the greedy text left the corpus. Full note:
+[`whitePaper/explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md`](whitePaper/explorations/AKD1000_CHARLM_TOADSTOOL_2026-12-23.md).
 
 ---
 
